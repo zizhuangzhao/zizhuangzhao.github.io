@@ -7,8 +7,9 @@ Public static copies for the personal website:
 - [VLA Guide](vla-guide/): VLA 与具身智能学习知识库，包含基础、模型实践、评测部署、学习路线、岗位探索与原创面试练习。
 - [银行数据 × 大模型应用](bank-llm-learning.html): 知识图谱、银行业务专题、15 个学习模块（M0–M14）、4 个项目练习与 7 个阶段路线，覆盖零基础入门到在岗进阶。
 - [Agent Hub 项目展示](agent-hub/): 双机器人联调工作台的公开脱敏说明，覆盖共享只读视图、八条采集流、按需起停、分级权限与负载控制；内部汇报、源码、在线入口与设备细节不公开。
+- [机器人是怎么学会动手的](robotics-explainer/): 具身智能科普首篇，用指令到动作、动作分块和评测小测三个互动示例，解释机器人如何从示教中学习、VLA 如何把视觉与语言映射为动作，以及真机评测为什么重要。
 
-The snapshot contains 83 HTML pages: Linux and AI networking indexes, a banking LLM workbench, an Agent Hub project showcase and 79 VLA pages. VLA includes 11 modules, 63 chapters, 24 role profiles and 80 interview practice questions. [manifest.json](manifest.json) lists 94 distributed files with byte sizes and SHA-256 hashes.
+The snapshot contains 84 HTML pages: Linux and AI networking indexes, a banking LLM workbench, a robotics explainer, an Agent Hub project showcase and 79 VLA pages. VLA includes 11 modules, 63 chapters, 24 role profiles and 80 interview practice questions. [manifest.json](manifest.json) lists 96 distributed files with byte sizes and SHA-256 hashes.
 
 ## Integration
 

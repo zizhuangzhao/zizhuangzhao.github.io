@@ -138,7 +138,7 @@ test('classic browser factory has no DOM dependency and loads all three actual s
   assert.deepEqual(Object.keys(engine).sort(), ['context', 'loadData', 'reply', 'reset']);
   await Promise.all([engine.loadData(), engine.loadData()]);
   assert.equal(paths.length, 3);
-  assert.ok(paths.every(path => path.endsWith('?v=20261126-linux')));
+  assert.ok(paths.every(path => path.endsWith('?v=20261129-explainer')));
   technicalSources(engine.reply('VLM 是什么？'));
   await engine.loadData();
   assert.equal(paths.length, 3);

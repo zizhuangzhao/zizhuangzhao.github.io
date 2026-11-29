@@ -1495,6 +1495,31 @@
       "urlType": "source"
     },
     {
+      "id": "robotics-explainer",
+      "name": "机器人是怎么学会动手的 · 具身智能科普 01",
+      "aliases": [
+        "机器人是怎么学会动手的",
+        "机器人科普",
+        "具身智能科普",
+        "VLA 科普",
+        "机器人怎么学习",
+        "创享艺苑科普"
+      ],
+      "summary": "创享艺苑具身智能科普系列首篇，用互动示例解释机器人如何从示教中学习、VLA 如何把视觉与语言映射为动作，以及真机评测为什么重要。",
+      "details": "长页包含三个互动小实验：指令到动作的末端路径演示、动作分块滑块和评测小测；并解释传统编程与学习型方法的差异、ACT 与 Diffusion Policy 的思路，以及成功率、泛化、鲁棒性、恢复和安全等评测维度。页面为科普示意，动画与数值均为简化表达，不构成产品能力承诺。",
+      "website": "https://zizhuangzhao.github.io/resources/robotics-explainer/",
+      "sourceLocation": "个人主页 · Projects & Explorations · How Robots Learn to Move；创享艺苑原创科普",
+      "sourceType": "owner-provided-public-explainer",
+      "topics": [
+        "机器人科普",
+        "具身智能",
+        "VLA",
+        "动作分块",
+        "真机评测"
+      ],
+      "urlType": "source"
+    },
+    {
       "id": "profile-spirit-v1-5-study",
       "name": "Spirit V1.5 · 自主研究与验证",
       "aliases": [

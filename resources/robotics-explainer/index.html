@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="具身智能科普首篇：用三个互动小实验讲清机器人如何从示教中学习、VLA 如何把看到和听到变成动作，以及为什么真机评测比演示视频更重要。">
+  <meta name="theme-color" content="#fbf8f2">
+  <script src="../../scroll-init.js?v=20261105-reset2"></script>
+  <script src="../../theme-init.js?v=20261105-reset2"></script>
+  <title>机器人是怎么学会动手的？｜具身智能科普 01 · 创享艺苑</title>
+  <link rel="icon" type="image/png" href="../../assets/favicon.png?v=rounded-3">
+  <link rel="stylesheet" href="../../style.css?v=20261129-agent-layout2">
+  <script src="../../theme.js" defer></script>
+  <script src="../../disclosures.js?v=20261108-hover-intent1" defer></script>
+  <script src="explainer.js?v=20261129-01" defer></script>
+  <style>
+    :root {
+      --paper: #fbf8f2;
+      --paper-2: #f5efe4;
+      --ink: #1d2429;
+      --body: #3e474d;
+      --muted: #737c82;
+      --line: #e3dbcb;
+      --accent: #166b57;
+      --accent-soft: #dcefe7;
+      --warm: #c26a1b;
+      --warm-soft: #f7e6d2;
+      --blue: #2f6fb0;
+      --shadow: 0 18px 48px rgba(29, 36, 41, .08);
+    }
+    html[data-theme="dark"] {
+      --paper: #10151a;
+      --paper-2: #171e25;
+      --ink: #f1ece2;
+      --body: #c4cdd5;
+      --muted: #8d99a5;
+      --line: #2b343d;
+      --accent: #63c7a8;
+      --accent-soft: #17332b;
+      --warm: #e0a35c;
+      --warm-soft: #33261a;
+      --blue: #7fb4ea;
+      --shadow: 0 18px 48px rgba(0, 0, 0, .35);
+    }
+    html, body { background: var(--paper); color: var(--body); }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .topbar { background: color-mix(in srgb, var(--paper) 88%, transparent); }
+    .brand span { color: var(--muted); }
+    .reading-progress { position: fixed; inset: 0 0 auto; z-index: 90; height: 3px; background: transparent; pointer-events: none; }
+    .reading-progress i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--accent), var(--warm)); }
+    main { width: min(1020px, calc(100% - 48px)); margin: 0 auto; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); gap: 46px; align-items: center; padding: 58px 0 42px; border-bottom: 1px solid var(--line); }
+    .series { margin: 0 0 14px; color: var(--accent); font-size: 11px; font-weight: 650; letter-spacing: .16em; }
+    h1 { margin: 0 0 18px; color: var(--ink); font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif; font-size: clamp(40px, 6vw, 62px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; }
+    .lede { margin: 0 0 20px; max-width: 56ch; font-size: 16px; line-height: 1.9; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .meta li { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11px; }
+    .hero-figure { margin: 0; padding: 22px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(160deg, var(--paper-2), var(--paper)); box-shadow: var(--shadow); }
+    .vla-loop { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 8px; align-items: center; }
+    .loop-node { padding: 16px 10px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); text-align: center; }
+    .loop-node svg { display: block; width: 34px; height: 34px; margin: 0 auto 8px; color: var(--accent); }
+    .loop-node b { display: block; color: var(--ink); font-size: 15px; }
+    .loop-node span { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .loop-node.is-core { border-color: var(--accent); background: var(--accent-soft); }
+    .loop-arrow { color: var(--warm); font-size: 18px; animation: nudge 2.4s ease-in-out infinite; }
+    .loop-caption { margin: 16px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; text-align: center; }
+    @keyframes nudge { 0%, 100% { transform: translateX(0); opacity: .55; } 50% { transform: translateX(3px); opacity: 1; } }
+    .chapter { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 34px; padding: 48px 0 40px; border-bottom: 1px solid var(--line); }
+    .chapter-index { color: var(--warm); font-family: "Songti SC", "Noto Serif SC", Georgia, serif; font-size: 12px; letter-spacing: .14em; }
+    .chapter-index b { display: block; color: var(--ink); font-size: 34px; font-weight: 600; line-height: 1; letter-spacing: -.03em; }
+    .chapter-body { min-width: 0; }
+    h2 { margin: 0 0 16px; color: var(--ink); font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif; font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
+    h3 { margin: 26px 0 10px; color: var(--ink); font-size: 18px; line-height: 1.4; }
+    p { margin: 0 0 14px; font-size: 15px; line-height: 1.95; }
+    .chapter-body > p, .chapter-body > ul, .chapter-body > ol { max-width: 70ch; }
+    ul, ol { padding-left: 20px; }
+    li { margin-bottom: 9px; line-height: 1.85; font-size: 15px; }
+    strong { color: var(--ink); font-weight: 600; }
+    .callout { margin: 20px 0; padding: 15px 18px; border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; background: var(--accent-soft); color: var(--body); font-size: 14px; line-height: 1.85; }
+    .callout b { color: var(--ink); }
+    .lab { margin: 26px 0 8px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper-2); overflow: hidden; }
+    .lab-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--paper); }
+    .lab-head span { color: var(--muted); font-size: 11px; letter-spacing: .08em; }
+    .lab-head b { color: var(--ink); font-size: 13px; }
+    .lab-body { padding: 18px; }
+    .task-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .task-buttons button, .quiz-option, .quiz-reset {
+      appearance: none; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--body);
+      padding: 8px 14px; font: inherit; font-size: 13px; cursor: pointer; transition: border-color .15s ease, background .15s ease, color .15s ease;
+    }
+    .task-buttons button:hover, .quiz-option:hover { border-color: var(--accent); }
+    .task-buttons button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
+    html[data-theme="dark"] .task-buttons button[aria-pressed="true"],
+    html[data-theme="dark"] .cta a { color: #08211a; }
+    .demo-stage { position: relative; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); overflow: hidden; }
+    .demo-stage svg { display: block; width: 100%; height: auto; }
+    .demo-caption { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; padding: 10px 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .demo-caption b { color: var(--ink); font-weight: 600; }
+    .demo-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; counter-reset: step; }
+    .demo-steps li { margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); font-size: 12px; line-height: 1.55; counter-increment: step; }
+    .demo-steps li::before { content: "0" counter(step); display: block; margin-bottom: 5px; color: var(--warm); font-size: 10px; letter-spacing: .1em; }
+    .demo-steps li.is-active { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+    .demo-note, .lab-note { margin: 12px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .obj { transition: opacity .2s ease; }
+    .obj.is-hidden { opacity: .18; }
+    .obj.is-target .target-ring { animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+    .chunk-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 20px; align-items: center; }
+    .chunk-track { display: grid; grid-template-columns: repeat(32, 1fr); gap: 3px; align-items: end; height: 108px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    .chunk-track i { display: block; height: 34%; border-radius: 3px; background: var(--line); transition: height .2s ease, background .2s ease; }
+    .chunk-track i.on { height: 78%; background: var(--accent); }
+    .chunk-track i.on.alt { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+    .chunk-track i.start.on { height: 100%; background: var(--warm); }
+    .chunk-readout { text-align: center; }
+    .chunk-readout b { display: block; color: var(--ink); font-size: 34px; line-height: 1; letter-spacing: -.03em; }
+    .chunk-readout span { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; }
+    .chunk-readout small { display: block; margin-top: 10px; color: var(--muted); font-size: 12px; }
+    .chunk-control { margin-top: 16px; }
+    .chunk-control label { display: flex; justify-content: space-between; margin-bottom: 8px; color: var(--ink); font-size: 13px; }
+    .chunk-control input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .meters { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    .meter-label { display: flex; justify-content: space-between; margin-bottom: 6px; color: var(--muted); font-size: 11px; }
+    .meter { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+    .meter i { display: block; width: 50%; height: 100%; background: var(--accent); transition: width .2s ease; }
+    .meter.is-warm i { background: var(--warm); }
+    .quiz { margin: 0; padding: 0; list-style: none; counter-reset: q; }
+    .quiz-item { margin: 0 0 16px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); counter-increment: q; }
+    .quiz-item h3 { margin: 0 0 12px; font-size: 15px; }
+    .quiz-item h3::before { content: "Q" counter(q) " · "; color: var(--warm); }
+    .quiz-options { display: grid; gap: 8px; }
+    .quiz-option { border-radius: 10px; text-align: left; }
+    .quiz-option:disabled { cursor: default; opacity: .75; }
+    .quiz-option.is-correct { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); opacity: 1; }
+    .quiz-option.is-wrong { border-color: var(--warm); background: var(--warm-soft); opacity: 1; }
+    .quiz-why { display: none; margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed var(--line); color: var(--body); font-size: 13px; line-height: 1.75; }
+    .quiz-why.is-visible { display: block; }
+    .quiz-foot { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-top: 4px; }
+    .quiz-score { color: var(--muted); font-size: 13px; }
+    .quiz-reset { padding: 7px 13px; font-size: 12px; }
+    details.myth { margin: 0 0 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    details.myth summary { padding: 14px 16px; color: var(--ink); font-size: 14px; font-weight: 600; }
+    details.myth div { padding: 0 16px 14px; font-size: 14px; line-height: 1.85; }
+    .summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 20px 0; }
+    .summary-grid div { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-2); font-size: 14px; line-height: 1.75; }
+    .summary-grid b { display: block; margin-bottom: 4px; color: var(--ink); }
+    .next-links { margin: 0; padding: 0; list-style: none; }
+    .next-links li { margin: 0 0 10px; }
+    .next-links a { color: var(--blue); font-size: 14px; }
+    .next-links span { color: var(--muted); font-size: 12px; }
+    .cta { margin-top: 28px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(150deg, var(--accent-soft), var(--paper)); }
+    .cta h3 { margin: 0 0 8px; }
+    .cta p { margin: 0 0 12px; font-size: 14px; }
+    .cta a { display: inline-block; padding: 9px 16px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 13px; text-decoration: none; }
+    .cta a:hover { text-decoration: none; opacity: .9; }
+    .sources { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .sources a { color: var(--blue); }
+    .reveal { transition: opacity .5s ease, transform .5s ease; }
+    body.reveal-ready .reveal { opacity: 0; transform: translateY(12px); }
+    body.reveal-ready .reveal.is-visible { opacity: 1; transform: none; }
+    footer.page { margin-top: 12px; }
+    @media (max-width: 860px) {
+      main { width: calc(100% - 36px); }
+      .hero { grid-template-columns: 1fr; gap: 26px; padding-top: 40px; }
+      .chapter { grid-template-columns: 1fr; gap: 12px; padding: 38px 0 32px; }
+      .chapter-index b { display: inline; margin-right: 8px; font-size: 26px; }
+      .chapter-index { font-size: 11px; }
+      .chunk-wrap { grid-template-columns: 1fr; }
+      .chunk-readout { display: flex; gap: 14px; align-items: baseline; text-align: left; }
+      .chunk-readout small { margin-top: 0; }
+      .demo-steps { grid-template-columns: repeat(2, 1fr); }
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .vla-loop { grid-template-columns: 1fr; }
+      .loop-arrow { transform: rotate(90deg); text-align: center; animation: none; }
+      h1 { font-size: 36px; }
+      .lab-body { padding: 14px; }
+      .chunk-track { height: 88px; gap: 2px; }
+      .meters { grid-template-columns: 1fr; gap: 10px; }
+      .demo-steps { grid-template-columns: 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .loop-arrow, .obj.is-target .target-ring { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .chunk-track i, .meter i { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-frame" id="site-frame">
+  <div class="reading-progress" aria-hidden="true"><i id="reading-progress-bar"></i></div>
+  <a class="skip-link" href="#article">跳至正文</a>
+  <header class="topbar"><div class="page nav-inner">
+    <a class="brand" href="../../index.html">创享艺苑 <span lang="zh-CN">· 赵子状</span></a>
+    <nav aria-label="页面导航"><a href="../../index.html">主页 ↗</a><a href="../vla-guide/">VLA Guide</a><a href="../../index.html#contact">联系</a></nav>
+    <div class="nav-tools"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Theme: Auto. Activate to switch to Light." title="Theme: Auto">Auto</button></div>
+  </div></header>
+
+  <main id="article">
+    <section class="hero">
+      <div>
+        <p class="series">具身智能科普 · 01 / EMBODIED AI EXPLAINED</p>
+        <h1>机器人是怎么<br>学会动手的？</h1>
+        <p class="lede">叠毛巾、倒水、从一堆东西里找出杯子——这些对人很简单的动作，对机器人却很难。这篇文章用三个互动小实验，讲清机器人如何从示教中学习，以及为什么“会演示”不等于“能干活”。</p>
+        <ul class="meta">
+          <li>约 8 分钟</li>
+          <li>适合中学生、教师与对机器人好奇的你</li>
+          <li>创享艺苑 · 具身智能科普系列</li>
+        </ul>
+      </div>
+      <figure class="hero-figure" aria-label="VLA 简化回路示意">
+        <div class="vla-loop">
+          <div class="loop-node">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+            <b>看</b><span>相机画面</span>
+          </div>
+          <div class="loop-arrow" aria-hidden="true">→</div>
+          <div class="loop-node is-core">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 9h6v6H9zM12 2v3M12 19v3M2 12h3M19 12h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <b>VLA</b><span>视觉—语言—动作</span>
+          </div>
+          <div class="loop-arrow" aria-hidden="true">→</div>
+          <div class="loop-node">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12V6a1.6 1.6 0 0 1 3.2 0v5M9.2 11V4.5a1.6 1.6 0 0 1 3.2 0V11M12.4 11V5.5a1.6 1.6 0 0 1 3.2 0V12M15.6 12V8a1.6 1.6 0 0 1 3.2 0v7.5c0 3.3-2.4 5.5-5.6 5.5h-1.4c-2 0-3.4-.8-4.6-2.5L4 14.3a1.7 1.7 0 0 1 2.7-2L8 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <b>做</b><span>动作序列</span>
+          </div>
+        </div>
+        <figcaption class="loop-caption">一个简化到不能再简化的 VLA 回路：看到画面、听懂指令、输出动作。</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter reveal" id="why" aria-labelledby="why-title">
+      <div class="chapter-index"><b>01</b>WHY HARD</div>
+      <div class="chapter-body">
+        <h2 id="why-title">机器人动手，难在哪？</h2>
+        <p>把人放到餐桌前，让他把杯子拿起来，几乎不需要思考。但同样的任务交给机器人，至少要同时解决三件事：</p>
+        <ul>
+          <li><strong>感知：</strong>桌面上有哪些物体？杯子被挡住了一半，还能认出来吗？</li>
+          <li><strong>决策：</strong>先抓杯柄还是杯身？要不要先移开旁边的瓶子？</li>
+          <li><strong>执行：</strong>抓多紧？滑了怎么办？碰到桌沿怎么办？</li>
+        </ul>
+        <p>传统做法是把每个动作写成程序：移动到某个坐标、闭合夹爪、再移动到另一个坐标。它在固定工位上很可靠，但环境一变——杯子换了位置、桌面多了个障碍、光线暗了一点——程序就可能失效。</p>
+        <p>学习型做法换了一个思路：给机器人大量“人在同样场景下怎么做”的示教数据，让它学习<strong>“看到什么 → 做什么”</strong>的映射。它不是背下每一条指令，而是从数据里归纳出可迁移的模式。数据越多样，遇到新场景就越不容易慌。</p>
+        <div class="callout"><b>一句话理解：</b>传统机器人靠人把规则写全；学习型机器人靠数据自己总结规则。</div>
+      </div>
+    </section>
+
+    <section class="chapter reveal" id="vla" aria-labelledby="vla-title">
+      <div class="chapter-index"><b>02</b>VLA</div>
+      <div class="chapter-body">
+        <h2 id="vla-title">VLA：把“看到的”和“听到的”变成动作</h2>
+        <p>VLA 是 Vision-Language-Action 的缩写，直译就是“视觉—语言—动作”。你可以把它想成一个专门为机器人训练的大脑：</p>
+        <ul>
+          <li><strong>输入：</strong>相机拍到的画面、人说的一句话（“把杯子放到托盘上”）、机器人自身的关节状态。</li>
+          <li><strong>输出：</strong>未来一小段动作——末端执行器往哪走、姿态怎么变、夹爪何时开合。</li>
+        </ul>
+        <p>“端到端”的意思是：从画面和文字直接到动作，中间不需要工程师手工写一套“先识别杯子、再计算抓取点、再规划轨迹”的规则。模型在看到大量示教后，自己学会了把感知和语言接到动作上。</p>
+
+        <div class="lab" data-demo>
+          <div class="lab-head"><b>小实验 01 · 指令 → 动作</b><span>选择任务，观察末端执行器的路线</span></div>
+          <div class="lab-body">
+            <div class="task-buttons" role="group" aria-label="选择演示任务">
+              <button type="button" data-task="cup" aria-pressed="true">拿杯子放到托盘</button>
+              <button type="button" data-task="bottle" aria-pressed="false">绕开障碍拿瓶子</button>
+              <button type="button" data-task="cloth" aria-pressed="false">把毛巾叠好</button>
+            </div>
+            <div class="demo-stage">
+              <svg viewBox="0 0 640 340" role="img" aria-labelledby="demo-svg-title demo-svg-desc">
+                <title id="demo-svg-title">机器人执行抓取任务的示意图</title>
+                <desc id="demo-svg-desc">桌面上的机械臂根据任务选择不同的末端路径。</desc>
+                <defs>
+                  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="currentColor" stop-opacity=".06"/>
+                    <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <rect x="24" y="40" width="592" height="260" rx="18" fill="url(#desk)" stroke="currentColor" stroke-opacity=".12"/>
+                <line x1="24" y1="272" x2="616" y2="272" stroke="currentColor" stroke-opacity=".22" stroke-width="2"/>
+                <g id="obj-tray">
+                  <rect x="464" y="258" width="96" height="10" rx="5" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-opacity=".35"/>
+                  <text x="512" y="294" text-anchor="middle" fill="currentColor" font-size="10" opacity=".5">托盘</text>
+                </g>
+                <g fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="9" stroke-linecap="round">
+                  <path d="M118 250 L168 196 L262 212"/>
+                </g>
+                <rect x="80" y="238" width="76" height="34" rx="9" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-opacity=".3"/>
+                <circle cx="168" cy="196" r="9" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-opacity=".4"/>
+                <circle cx="262" cy="212" r="8" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-opacity=".4"/>
+                <g id="demo-gripper" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+                  <path d="M262 212 L288 204"/><path d="M288 198 L288 210"/>
+                </g>
+                <g class="obj" id="obj-cup">
+                  <circle class="target-ring" cx="424" cy="248" r="30" fill="none" stroke="#166b57" stroke-width="2" stroke-dasharray="4 5" opacity=".35"/>
+                  <path d="M410 232h28v26a6 6 0 0 1-6 6h-16a6 6 0 0 1-6-6z" fill="#166b57" fill-opacity=".2" stroke="#166b57" stroke-width="2"/>
+                  <path d="M438 238h7a7 7 0 0 1 0 14h-7" fill="none" stroke="#166b57" stroke-width="2"/>
+                </g>
+                <g class="obj is-hidden" id="obj-bottle">
+                  <circle class="target-ring" cx="502" cy="240" r="30" fill="none" stroke="#c26a1b" stroke-width="2" stroke-dasharray="4 5" opacity=".35"/>
+                  <rect x="492" y="214" width="22" height="50" rx="6" fill="#c26a1b" fill-opacity=".18" stroke="#c26a1b" stroke-width="2"/>
+                  <rect x="497" y="206" width="12" height="10" rx="3" fill="#c26a1b" fill-opacity=".3" stroke="#c26a1b" stroke-width="2"/>
+                </g>
+                <g class="obj is-hidden" id="obj-cloth">
+                  <circle class="target-ring" cx="438" cy="258" r="34" fill="none" stroke="#7a5bb0" stroke-width="2" stroke-dasharray="4 5" opacity=".35"/>
+                  <path d="M402 246c18-10 34 6 52-2s26 12 12 20-38 12-52 4-24-14-12-22Z" fill="#7a5bb0" fill-opacity=".16" stroke="#7a5bb0" stroke-width="2"/>
+                </g>
+                <g class="obj is-hidden" id="obj-obstacle">
+                  <rect x="360" y="204" width="44" height="68" rx="8" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="5 5"/>
+                  <text x="382" y="294" text-anchor="middle" fill="currentColor" font-size="10" opacity=".55">障碍</text>
+                </g>
+                <path id="demo-path" d="M288 204 C 330 168 386 176 424 232 L 424 190 C 456 176 496 192 512 246" fill="none" stroke="#c26a1b" stroke-width="2.5" stroke-dasharray="6 7" stroke-linecap="round"/>
+                <circle id="demo-dot" cx="288" cy="204" r="6" fill="#c26a1b"/>
+              </svg>
+              <div class="demo-caption"><span id="demo-caption">任务：把杯子放到托盘上</span><span>路径为示意，真实输出是数值动作</span></div>
+            </div>
+            <ol class="demo-steps" id="demo-steps">
+              <li>锁定杯子与托盘位置</li>
+              <li>绕开桌面上的其他物体</li>
+              <li>闭合夹爪并抬升</li>
+              <li>移到托盘上方，放下</li>
+            </ol>
+            <p class="demo-note">动画把动作画成一条线，是为了方便理解。真实模型输出的是每一时刻的数值动作，而不是一张画好的路线图。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter reveal" id="chunking" aria-labelledby="chunk-title">
+      <div class="chapter-index"><b>03</b>CHUNKING</div>
+      <div class="chapter-body">
+        <h2 id="chunk-title">动作为什么要“一段一段”地生成？</h2>
+        <p>如果机器人每一步都单独预测，会发生两件事：小的误差会一步接一步地累积；动作之间缺乏连贯性，看起来就会“抖”。</p>
+        <p>于是有了<strong>动作分块（action chunking）</strong>：一次预测一小段动作，比如连续 8 步、16 步，让机器人先把这一小段执行完，再根据新的画面继续。ACT（Action Chunking Transformer）是这类方法的代表性工作；Diffusion Policy 则用扩散模型一次生成一整条动作轨迹。</p>
+        <p>分块不是越大越好。块越大，动作越连贯，但遇到突发变化时反应越慢；块越小，反应更灵活，但更容易抖。实际系统通常会在块之间重新观察、重新规划，并在失败时及时恢复。</p>
+
+        <div class="lab" data-chunk>
+          <div class="lab-head"><b>小实验 02 · 动作分块</b><span>拖动滑块，改变每次生成的动作步数</span></div>
+          <div class="lab-body">
+            <div class="chunk-wrap">
+              <div class="chunk-track" id="chunk-track" role="img" aria-label="32 个动作步的分块示意"></div>
+              <div class="chunk-readout">
+                <b id="chunk-value">8</b>
+                <span>步 / 每次推理</span>
+                <small id="chunk-count">共 4 次推理</small>
+              </div>
+            </div>
+            <div class="chunk-control">
+              <label for="chunk-range"><span>一次生成的动作步数</span><span id="chunk-hint">8 步</span></label>
+              <input id="chunk-range" type="range" min="1" max="16" step="1" value="8">
+            </div>
+            <div class="meters">
+              <div><div class="meter-label"><span>动作连贯性</span><span id="smooth-value">70%</span></div><div class="meter"><i id="smooth-meter" style="width:70%"></i></div></div>
+              <div><div class="meter-label"><span>反应速度</span><span id="react-value">65%</span></div><div class="meter is-warm"><i id="react-meter" style="width:65%"></i></div></div>
+            </div>
+            <p class="lab-note" id="chunk-note">中等块长：兼顾动作连贯性与反应速度。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter reveal" id="evaluation" aria-labelledby="eval-title">
+      <div class="chapter-index"><b>04</b>EVALUATION</div>
+      <div class="chapter-body">
+        <h2 id="eval-title">会演示 ≠ 会干活</h2>
+        <p>一段丝滑的演示视频很容易让人高估机器人的能力。视频可以挑选成功片段、加速播放，也可以只展示最理想的场景。真实任务关心的是：连续运行十次、一百次，还能不能稳定完成？</p>
+        <p>所以机器人也要“考试”。一次完整的评测通常包含这些维度：</p>
+        <ul>
+          <li><strong>成功率：</strong>同样任务重复多次，成功多少次？</li>
+          <li><strong>稳定性：</strong>换一个物体、换一个位置，表现是否一致？</li>
+          <li><strong>泛化：</strong>换光照、换桌布、换背景，还能不能认出来？</li>
+          <li><strong>鲁棒性：</strong>遮挡、碰撞、干扰出现时，会不会中断？</li>
+          <li><strong>恢复：</strong>失败之后，能不能自己调整并继续？</li>
+          <li><strong>安全与效率：</strong>急停、限力是否可靠？完成时间和人工干预次数是多少？</li>
+        </ul>
+        <p>流程上，通常会先在仿真里筛选，再上真机验证。仿真便宜、可重复，但和真实世界存在光照、摩擦、传感器噪声的差距；真机更真实，但成本高、变量多。两者不能互相替代。</p>
+        <div class="callout"><b>一个经验：</b>失败样例往往比成功视频更有信息量。它直接告诉你，模型卡在了感知、决策还是执行。</div>
+
+        <div class="lab" data-quiz>
+          <div class="lab-head"><b>小实验 03 · 评测小测</b><span>三道题，看看你会怎么判断</span></div>
+          <div class="lab-body">
+            <ol class="quiz" id="quiz-list"></ol>
+            <noscript><p class="lab-note">本小测需要启用 JavaScript。</p></noscript>
+            <div class="quiz-foot"><span class="quiz-score" id="quiz-score" aria-live="polite">已答对 0 / 3</span><button class="quiz-reset" type="button" id="quiz-reset">重新作答</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter reveal" id="myths" aria-labelledby="myths-title">
+      <div class="chapter-index"><b>05</b>MYTHS</div>
+      <div class="chapter-body">
+        <h2 id="myths-title">三个常见误解</h2>
+        <details class="myth"><summary>误解一：视频越丝滑，机器人越强</summary><div>剪辑、加速和挑选成功片段都会影响观感。更有说服力的证据是连续运行的成功率、失败后的恢复能力，以及换场景后的表现。</div></details>
+        <details class="myth"><summary>误解二：VLA 就是“大模型 + 机器人身体”</summary><div>不是把语言模型接上机械臂就结束了。还需要动作数据、实时推理、控制接口、安全约束和评测闭环。模型只是其中一层。</div></details>
+        <details class="myth"><summary>误解三：仿真里成功，真机就没问题</summary><div>仿真和真实世界之间存在差距：光照、摩擦、物体形变、传感器噪声都会改变结果。仿真适合筛选，真机验证不能省。</div></details>
+      </div>
+    </section>
+
+    <section class="chapter reveal" id="summary" aria-labelledby="summary-title">
+      <div class="chapter-index"><b>06</b>SUMMARY</div>
+      <div class="chapter-body">
+        <h2 id="summary-title">一页总结</h2>
+        <div class="summary-grid">
+          <div><b>机器人学的是映射</b>从示教数据中学习“看到什么 → 做什么”，而不是背下每一条指令。</div>
+          <div><b>VLA 把三种信息接在一起</b>视觉、语言、动作进入同一个模型，从画面和指令直接生成动作。</div>
+          <div><b>动作要成块生成</b>分块让动作更连贯，但要在连贯性与反应速度之间做取舍。</div>
+          <div><b>评测决定能否落地</b>演示是起点，成功率、泛化、恢复与安全才说明它能不能真正干活。</div>
+        </div>
+        <p><strong>如果你只记住一句话：</strong>机器人学习的是把看到和听到映射成动作；能不能落地，要靠评测说话。</p>
+
+        <h3>继续往下看</h3>
+        <ul class="next-links">
+          <li><a href="../vla-guide/docs/evaluation/">VLA Guide · 评测协议与结果可信度 ↗</a> <span>怎样定义任务、成功判定与可复现对比</span></li>
+          <li><a href="../vla-guide/docs/diffusion-lab/">VLA Guide · Diffusion Policy 最小实践 ↗</a> <span>用扩散模型生成动作轨迹</span></li>
+          <li><a href="../vla-guide/docs/openvla-lab/">VLA Guide · OpenVLA 复现工作单 ↗</a> <span>开源 VLA 模型的推理与评测</span></li>
+          <li><a href="https://tonyzhaozh.github.io/aloha/" target="_blank" rel="noopener noreferrer">ACT 官方项目页 ↗</a> <span>动作分块与低成本双臂操作</span></li>
+        </ul>
+
+        <div class="cta">
+          <h3>想把这样的科普课带到学校、社区或场馆？</h3>
+          <p>创享艺苑提供具身智能科普讲座、互动课程与演示方案，也可以根据场地和听众调整内容。</p>
+          <a href="../../index.html#contact">联系创享艺苑</a>
+        </div>
+
+        <p class="sources">资料来源：创享艺苑 VLA Guide；ACT、Diffusion Policy、OpenVLA 官方论文与项目页；Spirit V1.5 官方公开资料。本页为科普示意，动画与数值均为简化表达，不构成任何产品能力承诺。引用资料版权归原作者所有。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page"><span>© 创享艺苑 <span lang="zh-CN">· 赵子状</span> · 具身智能科普 01</span><a href="../../index.html">返回主页 ↗</a></footer>
+  </div>
+</body>
+</html>

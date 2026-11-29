@@ -50,6 +50,14 @@
       "description": "双机器人联调工作台的公开脱敏展示：共享只读视图、八条采集流、按需起停、分级权限与负载优化。",
       "source": "Agent 联调工作台项目材料（公开脱敏摘要）",
       "rights": "Owner-provided project summary. Internal addresses, tokens, hostnames and device paths are omitted; the public screenshot is a sanitized selection."
+    },
+    {
+      "id": "robotics-explainer",
+      "title": "机器人是怎么学会动手的 · 具身智能科普 01",
+      "href": "resources/robotics-explainer/",
+      "description": "面向公众的具身智能科普长页：指令到动作、动作分块与真机评测三个互动小实验，解释机器人如何从示教中学习。",
+      "source": "创享艺苑原创科普（基于公开 VLA 资料整理）",
+      "rights": "Original explainer by Chuangxiang Yiyuan. Linked papers, projects and VLA Guide chapters retain their original rights."
     }
   ],
   "integration": [
@@ -79,8 +87,8 @@
   "files": [
     {
       "path": "resources/agent-hub/index.html",
-      "bytes": 13281,
-      "sha256": "629997dfbbf9e03abb7bfc62bbd7a8e5b26eccc6cd89b9852adde484c866c403"
+      "bytes": 13285,
+      "sha256": "6972bc0be08484b38ad8d7f933fcf309930e4107d04d4499b30cce9ccb79fd27"
     },
     {
       "path": "resources/ai-network-learning.html",
@@ -101,6 +109,16 @@
       "path": "resources/linux-operations-notes.html",
       "bytes": 64488,
       "sha256": "a5d22e8a6ff4a34379f63efe4484253bc56158cb474f524e69599fc5577e935a"
+    },
+    {
+      "path": "resources/robotics-explainer/explainer.js",
+      "bytes": 9838,
+      "sha256": "097074a77166ff5a1c90148684510d8acf6b8a58afe0c1a2d8a2fd68e9d31583"
+    },
+    {
+      "path": "resources/robotics-explainer/index.html",
+      "bytes": 34340,
+      "sha256": "8229b5ab6525eca9c86af7e73c32f9186d8e6b835a16b57f0b56fcef6277d939"
     },
     {
       "path": "resources/vla-guide/404.html",
