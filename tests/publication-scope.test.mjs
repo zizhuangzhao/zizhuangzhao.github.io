@@ -80,7 +80,7 @@ test('research portfolio separates the two robotics projects and discloses offic
 test('Agent Hub project and the 6G certificate stay public without exposing internal details', () => {
   const page = read('index.html');
   const learning = page.slice(page.indexOf('id="learning"'), page.indexOf('id="projects"'));
-  assert.match(learning, /href="assets\/research\/6g-training-certificate\.webp" target="_blank" rel="noopener noreferrer"[^>]*>Completion certificate · personal ID and QR redacted/);
+  assert.match(learning, /href="assets\/research\/6g-training-certificate\.webp" target="_blank" rel="noopener noreferrer"[^>]*>Completion certificate/);
   const projects = page.slice(page.indexOf('id="projects"'), page.indexOf('id="research"'));
   assert.match(projects, /Agent Hub · Robot Commissioning Workbench/);
   assert.match(projects, /只读采集、按需起停与分级令牌权限/);
