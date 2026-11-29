@@ -5,7 +5,7 @@ import {createHandler, validatePayload, parseAllowedOrigins, configuredModels, c
 import {buildSystemPrompt, ROLE_PROMPT} from '../server/system-prompt.mjs';
 import {retrieveKnowledge} from '../server/knowledge.mjs';
 
-const origin = 'https://zhaozizhuang666.github.io';
+const origin = 'https://zizhuangzhao.github.io';
 const env = {ALLOWED_ORIGIN: origin, DEEPSEEK_API_KEY: 'sk-test-secret-not-a-real-key'};
 const basic = {messages: [{role: 'user', content: '你好'}]};
 const request = (payload = basic, options = {}) => new Request(`https://worker.example${options.path || '/api/chat'}`, {

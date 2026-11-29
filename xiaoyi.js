@@ -62,7 +62,8 @@
       const current = new URL(window.location.href);
       const localPath = ['/', '/index.html', '/knowledge.html', '/guide.html'].includes(source.pathname)
         || source.pathname.startsWith('/resources/') || source.pathname.startsWith('/assets/');
-      if (source.origin === 'https://zhaozizhuang666.github.io' && localPath && /^https?:$/.test(current.protocol)) {
+      const siteOrigins = ['https://zizhuangzhao.github.io', 'https://zhaozizhuang666.github.io'];
+      if (siteOrigins.includes(source.origin) && localPath && /^https?:$/.test(current.protocol)) {
         return new URL(source.pathname + source.search + source.hash, current.origin).href;
       }
     } catch (_) { /* Keep malformed or non-web values unchanged for the caller. */ }

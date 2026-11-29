@@ -22,7 +22,7 @@ Source directories are read-only inputs. The publishing script copies the deploy
 
 ## Rights and limits
 
-VLA code is MIT; original tutorial content is CC BY 4.0, attributed to 创享艺苑（VLA Guide）. See the exact upstream [code license](vla-guide/LICENSE), [content license](vla-guide/CONTENT_LICENSE.md) and [third-party notices](vla-guide/THIRD_PARTY_NOTICES.md). The original project is [VLA Guide on GitHub](https://github.com/Zhaozizhuang666/vla-guide). The published pages retain attribution and state the integration changes.
+VLA code is MIT; original tutorial content is CC BY 4.0, attributed to 创享艺苑（VLA Guide）. See the exact upstream [code license](vla-guide/LICENSE), [content license](vla-guide/CONTENT_LICENSE.md) and [third-party notices](vla-guide/THIRD_PARTY_NOTICES.md). The original project is [VLA Guide on GitHub](https://github.com/zizhuangzhao/vla-guide). The published pages retain attribution and state the integration changes.
 
 The user-provided AI networking index and banking workbench have no explicit license declarations. The Linux page is original study guidance with official links and a transformed historical index; the source PDF author's identity and redistribution license have not been verified, so the PDF is not republished. The Agent Hub page is an owner-provided, sanitized project summary; its internal deck, addresses, access tokens, hostnames and device paths are not published. Linked manuals and projects retain their original rights. Third-party availability and technical claims have not been exhaustively verified. These resources are static snapshots.
 

@@ -7,7 +7,7 @@
 1. 在已实名认证的腾讯云账号下打开 [CloudBase 控制台](https://tcb.cloud.tencent.com/dev)。选择已经开通的环境，不要重复购买。静态网站无需云数据库、在线模型或付费个人版的专属能力。
 2. 在上海环境的「Web 应用 / 静态网站托管」中启用静态托管，复制控制台实际显示的 HTTPS 访问域名。使用网站专用环境根目录；不要猜测域名，也不要开启网站登录要求。若默认域名显示访问期限、访问频率或其他限制，先核对平台当前提示。自定义大陆域名需满足平台备案要求。
 3. 在环境的 API Key 管理处创建权限限定于此环境的部署凭证。不要使用账号级 SecretId/SecretKey，不要将密钥发到聊天、源文件或网页中。
-4. 在 [仓库 Actions 设置](https://github.com/Zhaozizhuang666/Zhaozizhuang666.github.io/settings/secrets/actions) 添加两个 **Repository secrets**：`CLOUDBASE_ENV_ID`（环境 ID）、`CLOUDBASE_API_KEY`（环境级 API Key）。在 Variables 中添加 `CLOUDBASE_SITE_URL`（控制台的完整 HTTPS 根地址），最后添加 `CLOUDBASE_ENABLED=true`。
+4. 在 [仓库 Actions 设置](https://github.com/zizhuangzhao/zizhuangzhao.github.io/settings/secrets/actions) 添加两个 **Repository secrets**：`CLOUDBASE_ENV_ID`（环境 ID）、`CLOUDBASE_API_KEY`（环境级 API Key）。在 Variables 中添加 `CLOUDBASE_SITE_URL`（控制台的完整 HTTPS 根地址），最后添加 `CLOUDBASE_ENABLED=true`。
 5. 在 Actions 中手动运行 **Verify and sync website mirrors**。测试和安全构建先执行，CloudBase 登录仅发生在部署步骤；只有 HTTPS 内容与当前提交逐文件匹配后才报告成功。首次成功后，后续正常推送自动同步。
 
 GitHub Pages 的 Settings → Pages 保持当前 `main` 根目录分支发布配置。不要另行接入冲突的 `deploy-pages` 工作流。
@@ -22,7 +22,7 @@ GitHub Pages 的 Settings → Pages 保持当前 `main` 根目录分支发布配
 node --test tests/*.test.mjs
 python3 scripts/check-learning-resources.py
 python3 scripts/build-public-site.py
-python3 scripts/verify-public-release.py --artifact dist --url https://zhaozizhuang666.github.io/ --identity optional
+python3 scripts/verify-public-release.py --artifact dist --url https://zizhuangzhao.github.io/ --identity optional
 ```
 
 CloudBase 的验证改为控制台确认的域名并使用 `--identity required`。GitHub Pages 没有构建生成的 `release.json`，所以其分支发布通过完整文件哈希比对验证。两站的运行资源来自同一提交，国内镜像只额外提供构建清单。
@@ -49,21 +49,29 @@ CloudBase 自动生成并保护 `__auth/` 和 `cloud-admin/` 两个目录；包�
 
 核实日期：2026-11-08。[官方定价](https://cloudbase.net/pricing)当前说明每账号可创建一个免费环境、每月 3,000 资源点、每次续期 6 个月；具体以当前账号控制台为准。不能把历史「1 GB / 5 GB」说明当作持续有效的承诺。无需为本站另购个人版；若已购买其他套餐，沿用已开通环境并核对续费与超额计费设置。
 
-本次环境控制台显示有效期至 **2027-05-08**；当前部署 API Key 的 30 天有效期至 **2026-12-08**。到期前需在控制台续期环境、轮换部署凭证并更新仓库 Secret，否则后续双站点自动同步会失败。文档不保存凭证值。
+本次环境控制台显示有效期至 **2027-05-08**，到期前需在控制台续期，否则镜像会停止。部署使用环境级 API Key（`CLOUDBASE_API_KEY`），创建时选择 **1 年有效期**或**永不过期**，不要继续使用 30 天短期 Key。即使选择永不过期，也建议每年轮换一次。文档不保存凭证值。
+
+### 长期 API Key 与轮换
+
+1. 控制台进入 **环境管理 → 环境配置 → API Key 配置 → 服务端 API Key → 创建 API Key**；名称使用 `github-actions-pages-deploy-<年份>`，类型选 `api_key`，有效期选 1 年或永不过期。
+2. CLI 等价命令：`tcb env apikey create github-actions-pages-deploy-2026 -e <环境ID> --type api_key --expire 31536000 --json`；`--expire 0` 表示永不过期。
+3. 明文 `ApiKey` 仅显示一次，立即写入仓库 Secret `CLOUDBASE_API_KEY`，不要把值写入仓库、日志或聊天记录。
+4. 运行 **Verify and sync website mirrors**，确认 GitHub Pages 与 CloudBase 均通过后再删除旧 Key。
+5. 每年到期前重复创建、更新 Secret、验证、删除旧 Key 的流程；环境本身仍需在 **2027-05-08** 前续期。
 
 CloudBase 默认域名定位为开发／测试地址，存在访问频率限制，不能承诺作为长期稳定的公众网站入口。需要稳定向国内学生分享时，应绑定符合平台要求的自定义域名，更新 `CLOUDBASE_SITE_URL` 并重新核验；大陆加速域名须完成相应备案。当前测试域名仅作为临时镜像验证入口，保留 GitHub Pages 链接。
 
-首次部署后还需用大陆网络实际打开主页、知识库、学习资源、图片和 PDF；HTTPS 与哈希通过不能替代不同校园网络的连通性检查。将验证过的国内地址发给国内访客，保留 [GitHub Pages](https://zhaozizhuang666.github.io/) 作为另一入口。只有两个站点都验证通过后才宣布双站点同步完成。
+首次部署后还需用大陆网络实际打开主页、知识库、学习资源、图片和 PDF；HTTPS 与哈希通过不能替代不同校园网络的连通性检查。将验证过的国内地址发给国内访客，保留 [GitHub Pages](https://zizhuangzhao.github.io/) 作为另一入口。只有两个站点都验证通过后才宣布双站点同步完成。
 
 官方参考：[安装](https://docs.cloudbase.net/cli-v1/install) · [登录与环境级 API Key](https://docs.cloudbase.net/cli-v1/login) · [静态文件部署](https://docs.cloudbase.net/cli-v1/hosting/deploy) · [静态托管概述](https://docs.cloudbase.net/hosting/introduce)。
 
 ## 当前访问入口与实测记录
 
-- GitHub Pages：https://zhaozizhuang666.github.io/
+- GitHub Pages：https://zizhuangzhao.github.io/
 - CloudBase 临时镜像：https://evident-perch-d5gh4ja4h948de79a-1445323010.tcloudbaseapp.com/
 
-2026-11-08：提交 `92d7dcf622fd85ec876a8aabeed4459be3ef254a` 的 [GitHub Actions 运行 42447142404](https://github.com/Zhaozizhuang666/Zhaozizhuang666.github.io/actions/runs/42447142404) 全部通过：本地行为／构建验证、GitHub Pages 校验、CloudBase 发布三个任务均成功。两个站点分别通过 **337/337 个公开内容文件**的 HTTPS 大小与 SHA-256 比对；CloudBase 的 `release.json` 同时确认当前干净提交身份，本机独立复查也分别通过 337/337 文件。后续推送沿用这套自动同步流程，每次仍以对应 Actions 结果和公开文件校验为准。
+2026-11-08：提交 `92d7dcf622fd85ec876a8aabeed4459be3ef254a` 的 [GitHub Actions 运行 42447142404](https://github.com/zizhuangzhao/zizhuangzhao.github.io/actions/runs/42447142404) 全部通过：本地行为／构建验证、GitHub Pages 校验、CloudBase 发布三个任务均成功。两个站点分别通过 **337/337 个公开内容文件**的 HTTPS 大小与 SHA-256 比对；CloudBase 的 `release.json` 同时确认当前干净提交身份，本机独立复查也分别通过 337/337 文件。后续推送沿用这套自动同步流程，每次仍以对应 Actions 结果和公开文件校验为准。
 
 公开 CloudBase 站点已在浏览器检查主页、中文切换、小艺 VLA 回答与本站来源、知识库、使用手册、VLA Guide、AI 算力网络资源及 390px 移动布局。首次访问测试域名可能显示平台的“页面访问提示”，确认后进入网站；该提示不属于本站登录，不应要求访客输入账号或密钥。测试域名存在平台访问限制，长期分享仍应使用符合平台要求的自定义域名，不能将当前实测扩展为所有校园网络的可用性保证。
 
-维护期限保持为：环境 **2027-05-08**、部署 API Key **2026-12-08**。续期或轮换后更新仓库配置，再运行工作流验证。此前的项目目录认证、平台保留目录及根路径校验问题均已修复，并纳入回归测试；详见仓库 [QA 记录](../QA.md)。
+维护期限：环境 **2027-05-08**；部署 API Key 按创建时的 1 年有效期或永不过期管理，建议每年轮换。续期或轮换后更新仓库 Secret，再运行工作流验证。此前的项目目录认证、平台保留目录及根路径校验问题均已修复，并纳入回归测试；详见仓库 [QA 记录](../QA.md)。

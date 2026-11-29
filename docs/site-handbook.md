@@ -101,4 +101,4 @@ For the two public PDF documents, run `python3 scripts/sync-public-documents.py 
 
 Refresh learning-resource copies separately with `scripts/sync-learning-resources.py`, using the source arguments in [resources/README.md](../resources/README.md), and run `scripts/check-learning-resources.py`. Review the scope and licensing before publishing a new copy; the source directories remain read-only inputs.
 
-The free Pages hostname follows the GitHub account/repository, currently `https://zhaozizhuang666.github.io/`. `zizhuang.zhao` is a display name; changing the public hostname requires a separately owned custom domain and DNS configuration. Do not claim a public deployment until the branch, Pages status, HTTPS response, and fresh-browser content have all been checked.
+The free Pages hostname follows the GitHub account/repository, currently `https://zizhuangzhao.github.io/`. `zizhuang.zhao` is a display name; changing the public hostname requires a separately owned custom domain and DNS configuration. Do not claim a public deployment until the branch, Pages status, HTTPS response, and fresh-browser content have all been checked.

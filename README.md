@@ -69,8 +69,8 @@ The automated suite covers retrieval and conversation contracts, memory-stream c
 
 ## Public contact details
 
-- GitHub: `https://github.com/Zhaozizhuang666`
-- VLA Guide: `https://zhaozizhuang666.github.io/vla-guide/`
+- GitHub: `https://github.com/zizhuangzhao`
+- VLA Guide: `https://zizhuangzhao.github.io/vla-guide/`
 - Email: `zizhuang.zhao@spirit-ai.com`
 - WeChat: `Z02-Sept13` — 合作请备注来意
 

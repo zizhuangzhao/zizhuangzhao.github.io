@@ -15,20 +15,21 @@ function mapper(href) {
 test('Xiaoyi citations stay on the current mirror, including saved sources', () => {
   const map = mapper('https://student-site.example/knowledge.html');
   for (const path of ['/#experience', '/guide.html#theme', '/knowledge.html#learning', '/resources/vla-guide/docs/m5-01/', '/assets/documents/chuangxiang-business-model.pdf']) {
-    assert.equal(map('https://zhaozizhuang666.github.io' + path), 'https://student-site.example' + path);
+    assert.equal(map('https://zizhuangzhao.github.io' + path), 'https://student-site.example' + path);
   }
-  assert.equal(map('https://zhaozizhuang666.github.io/guide.html?v=1#usage'), 'https://student-site.example/guide.html?v=1#usage');
+  assert.equal(map('https://zizhuangzhao.github.io/guide.html?v=1#usage'), 'https://student-site.example/guide.html?v=1#usage');
+  assert.equal(map('https://zhaozizhuang666.github.io/guide.html'), 'https://student-site.example/guide.html');
   assert.match(source, /a\.href=referenceUrl\(m\[2\]\|\|m\[3\]\)/);
   assert.match(source, /a\.href=referenceUrl\(s\.website\|\|s\.url\)/);
 });
 
 test('mirror mapping preserves independent projects and external sources', () => {
   const map = mapper('https://student-site.example/');
-  for (const url of ['https://zhaozizhuang666.github.io/vla-guide/', 'https://zhaozizhuang666.github.io/other-project/', 'https://github.com/Spirit-AI-Team/spirit-v1.5', 'https://zhaozizhuang666.github.io.evil.example/guide.html', 'not-a-url']) {
+  for (const url of ['https://zizhuangzhao.github.io/vla-guide/', 'https://zizhuangzhao.github.io/other-project/', 'https://github.com/Spirit-AI-Team/spirit-v1.5', 'https://zizhuangzhao.github.io.evil.example/guide.html', 'not-a-url']) {
     assert.equal(map(url), url);
   }
   const fileMap = mapper('file:///tmp/index.html');
-  assert.equal(fileMap('https://zhaozizhuang666.github.io/guide.html'), 'https://zhaozizhuang666.github.io/guide.html');
+  assert.equal(fileMap('https://zizhuangzhao.github.io/guide.html'), 'https://zizhuangzhao.github.io/guide.html');
 });
 
 test('all three main pages use the locally licensed Outfit font', () => {

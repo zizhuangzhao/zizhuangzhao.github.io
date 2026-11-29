@@ -25,7 +25,7 @@
       "href": "resources/vla-guide/",
       "description": "VLA 与具身智能学习知识库：基础、模型实践、评测部署、学习路径、岗位与面试。",
       "source": "vla-guide/site",
-      "upstream": "https://github.com/Zhaozizhuang666/vla-guide",
+      "upstream": "https://github.com/zizhuangzhao/vla-guide",
       "attribution": "创享艺苑（VLA Guide）",
       "codeLicense": "MIT",
       "contentLicense": "CC-BY-4.0",
@@ -104,8 +104,8 @@
     },
     {
       "path": "resources/vla-guide/404.html",
-      "bytes": 5553,
-      "sha256": "ac278282bc91c0596cc522abd740986ea0512b4191180d1e3d0294aa49b4d809"
+      "bytes": 5544,
+      "sha256": "84eefcbf746c6e16438bf47f471145e83441b99b9e3c801132dbc9da4cd1fad8"
     },
     {
       "path": "resources/vla-guide/CONTENT_LICENSE.md",
@@ -144,393 +144,393 @@
     },
     {
       "path": "resources/vla-guide/docs/action-geometry/index.html",
-      "bytes": 16637,
-      "sha256": "6d405ac6611f75037da0a78a3649baba4c6a398407b804d38ec53dbc23b49f98"
+      "bytes": 16625,
+      "sha256": "ef3f578a44340527372dd86f608c6a8de4f61ee63e26895430d2a02c3869e3a6"
     },
     {
       "path": "resources/vla-guide/docs/career-delivery/index.html",
-      "bytes": 15562,
-      "sha256": "a27fdc4b484c5509e80df0e09c34a87ef4d436fcc295fd72df4fecf15e473116"
+      "bytes": 15550,
+      "sha256": "ee1df01154343c5e281be11f9295be3ff70b9d00b1939bd605100a2bdcf3d79e"
     },
     {
       "path": "resources/vla-guide/docs/career-evaluation/index.html",
-      "bytes": 15603,
-      "sha256": "288b9d57d09db3e22dce6961a867f3cfd8fbe856961980dc580fbc215823e92f"
+      "bytes": 15591,
+      "sha256": "0ea0b44f9ed8607c0fc0f845f353896d2fd9feced2dc068c8001308aa29e885f"
     },
     {
       "path": "resources/vla-guide/docs/career-hardware/index.html",
-      "bytes": 15602,
-      "sha256": "e4c2070e53f2c63a3665dd874cc4ed443ba6f91e5fc6adf0834d9900c852f669"
+      "bytes": 15590,
+      "sha256": "c73d2b48631ccc699d3b46b4ce5a6fb7d83f302380e53338f21d59ae5c92a327"
     },
     {
       "path": "resources/vla-guide/docs/career-product/index.html",
-      "bytes": 15501,
-      "sha256": "ab4504519f02dc3a6d20c5872d4a04115e1f02bf690ca47716db60e35f645df5"
+      "bytes": 15489,
+      "sha256": "dd2b320542ed6fd46c8d70f20b4f045df105ac7db3960352026351596ab40d17"
     },
     {
       "path": "resources/vla-guide/docs/career-software/index.html",
-      "bytes": 15691,
-      "sha256": "65f17abcbaca63f94b4b2679e4ae13d78237cb275fc4b8ac6cda5c223f55dabb"
+      "bytes": 15679,
+      "sha256": "62f75cd3745488b5b5afb1d4caa23e3c910432142066749c81b3a0f4cb14702c"
     },
     {
       "path": "resources/vla-guide/docs/data-pipeline/index.html",
-      "bytes": 16812,
-      "sha256": "e6041d8f46a5f268c189a9450f01ed38851c9ad2a8fe6a97fe4d7ad86cfbfd2f"
+      "bytes": 16800,
+      "sha256": "1d2671da0cfffb9374e9aabcc6e62ad251275f053279f0995dd7f717506613ea"
     },
     {
       "path": "resources/vla-guide/docs/degree-paths/index.html",
-      "bytes": 16267,
-      "sha256": "be029fc9b078376e5a162b3e5324759495f6533142db9d1e9129b0025937e88e"
+      "bytes": 16255,
+      "sha256": "42d09d474291b0e0dd748b52632a4c16fbffa51d4d7e23c4ea8923764b88d75d"
     },
     {
       "path": "resources/vla-guide/docs/deployment/index.html",
-      "bytes": 16421,
-      "sha256": "c458d5e6679ca2eb9cdc26fccfc0719b82c07e545dd5784470ca35c43ce8a7b0"
+      "bytes": 16409,
+      "sha256": "28a8c0a0852a5b71250af528bc4aa70c484bd16076baf8d23a62575f9219d718"
     },
     {
       "path": "resources/vla-guide/docs/diffusion-lab/index.html",
-      "bytes": 16674,
-      "sha256": "9d66358b095546ead12197c261b55a87fb67e7e01cce850602f9b20ac2d0651c"
+      "bytes": 16662,
+      "sha256": "a3cc3b053e0c57f4940612573ee4619c0e2e6f3a6154171588830c65d7db7a53"
     },
     {
       "path": "resources/vla-guide/docs/employer-sources/index.html",
-      "bytes": 16977,
-      "sha256": "c3052dbcf9d6ba26c73973c17445030e416be95554bfc885acc3123b071400f6"
+      "bytes": 16965,
+      "sha256": "f2c99899379946c414718229e77a03a85174d6a8b5beb9988ff3551c68b6d9b8"
     },
     {
       "path": "resources/vla-guide/docs/evaluation/index.html",
-      "bytes": 16649,
-      "sha256": "3fbcd61fad606eec8a3f1719a85caa57dd9d6118d505fa4019d87d08909ff582"
+      "bytes": 16637,
+      "sha256": "496add2b6003c9c2c49a0a7c95e44308b50a4899cf248028faea291e3c4c7ebc"
     },
     {
       "path": "resources/vla-guide/docs/first-research-project/index.html",
-      "bytes": 17009,
-      "sha256": "adeeb61b349d02d9749ffc435230646cc133727fa8f52e0e25642dc7f3fc7034"
+      "bytes": 16997,
+      "sha256": "5a6108723fa5e0f96ce5476fed26f5b4b7666a2c81b2bbea6461b3c7d5b162ba"
     },
     {
       "path": "resources/vla-guide/docs/flow-matching/index.html",
-      "bytes": 16726,
-      "sha256": "805e0d9257a75600fe9c6e5e5843647b3b3e651abb915c9dc98a8d498162dec3"
+      "bytes": 16714,
+      "sha256": "cc06e91b99d127ada30a2d984067a23c9c1e7a102e70edfdd5e9bdb68aeb27fb"
     },
     {
       "path": "resources/vla-guide/docs/industry-guide/index.html",
-      "bytes": 16074,
-      "sha256": "6adb1bf3e8e6ae8ee83a97ebc81c96c13e70b3603ed263c1c3afacf1614195e6"
+      "bytes": 16062,
+      "sha256": "5ff43e90e9b9c93617224acda68db9857c20851b356e040a5952f593d73fbc85"
     },
     {
       "path": "resources/vla-guide/docs/interview-guide/index.html",
-      "bytes": 15980,
-      "sha256": "eb5328b0f5baa2f8b92310af553eb4962bec51122128a584c78e7e3685051aea"
+      "bytes": 15968,
+      "sha256": "d22909908e0a0cb46eda46a4ded8d0bb4b46206b0f98ea343a7b41c27942b3c3"
     },
     {
       "path": "resources/vla-guide/docs/job-matching/index.html",
-      "bytes": 15779,
-      "sha256": "440013e5b85df24a85036700d36227e51d3e132ec4557e71a2cf1d67f7cb76ca"
+      "bytes": 15767,
+      "sha256": "c6884534bb38bc861749112ae5065c1437ae9e70a938b25d63ed7c23290b34c5"
     },
     {
       "path": "resources/vla-guide/docs/m1-01/index.html",
-      "bytes": 16828,
-      "sha256": "18b81bfedfc9b8f7098f052f9db1b0fa02b599931d9bf5af2e89bf8e1eedf203"
+      "bytes": 16816,
+      "sha256": "123c3d21e3571be8e4db92152dc6f74d166311ce8a4ab4c5e588d3ee9e8702e5"
     },
     {
       "path": "resources/vla-guide/docs/m1-02/index.html",
-      "bytes": 16652,
-      "sha256": "03dada68a62aebebf8c254ef1d668a57bf816c8ad488f169e3f024f3fbb2cef7"
+      "bytes": 16640,
+      "sha256": "9e3c711cdcf95085b841e699151dcf4628342631ef91f63c053b755271842e3b"
     },
     {
       "path": "resources/vla-guide/docs/m1-03/index.html",
-      "bytes": 16780,
-      "sha256": "c25acf475251c31bdc7721ff73c890a441697a12c644fcaab30a70c307f56012"
+      "bytes": 16768,
+      "sha256": "ed7ecf305ba40689907a18840bde82c4c9d6c53bfa22498a5aff7b54fc2eae0c"
     },
     {
       "path": "resources/vla-guide/docs/m2-01/index.html",
-      "bytes": 17304,
-      "sha256": "3b27a0cd10f6d842e6d3c461715e5554cbb233744ce915b30b4ea826f4621b14"
+      "bytes": 17292,
+      "sha256": "de2500fe4f00be64052190fa708e724fba08f8b58265c4634930246179c59f51"
     },
     {
       "path": "resources/vla-guide/docs/m2-02/index.html",
-      "bytes": 16234,
-      "sha256": "97deb8e8be73523e9ce232dbef9497e267d644bc651325e9e8935fcc8dc5e9ab"
+      "bytes": 16222,
+      "sha256": "b3372c26452c8a7e37188e2f3af7a2ecdbfd2b05c8da70b1eaa32fc996e0e746"
     },
     {
       "path": "resources/vla-guide/docs/m2-03/index.html",
-      "bytes": 17050,
-      "sha256": "15ce721003b2a696682be0bf63966175e3d8dab06283aadb95820d7dde595f17"
+      "bytes": 17038,
+      "sha256": "2885222f30e48f2d70cb384cc967deca15d4de2567dcd5bf38254849def2d94e"
     },
     {
       "path": "resources/vla-guide/docs/m3-01/index.html",
-      "bytes": 16375,
-      "sha256": "f875fb9036016cc614f08a63393acaf965214a2ac9abe86a601a08c6c8880c26"
+      "bytes": 16363,
+      "sha256": "34e20331111a1ca2f4472ac812e5151e4d5f0f568dda58b3bf3bfb45bafd5a1b"
     },
     {
       "path": "resources/vla-guide/docs/m3-02/index.html",
-      "bytes": 17115,
-      "sha256": "e86551470f7c849853a5269890aada8c80d87e3c5efc4c52aa44d5fe31ab3787"
+      "bytes": 17103,
+      "sha256": "3cf2181f64351488f2d20720fa4c1b24202c866bb64165763d11a36ed57235f4"
     },
     {
       "path": "resources/vla-guide/docs/m3-03/index.html",
-      "bytes": 16584,
-      "sha256": "25d675139dde9ae9578c090b57d81fa6f5408dcc94f634a18f817598437fc57b"
+      "bytes": 16572,
+      "sha256": "f45a07d9e7b1941d8991b9c06c0eb4fbbc8fe0c9ff446aa088153067bfed18e1"
     },
     {
       "path": "resources/vla-guide/docs/m4-01/index.html",
-      "bytes": 16016,
-      "sha256": "7d2bdfce2a0910294e96e16f189bcdcb574008bee949cfe761d463c4dacdb0d2"
+      "bytes": 16004,
+      "sha256": "ea9ef23a96884d70f85cac98838bc30118d06c1515362fbd6bc5b38fae3340f0"
     },
     {
       "path": "resources/vla-guide/docs/m4-02/index.html",
-      "bytes": 17192,
-      "sha256": "2b1136c8e9932ba39df245a362aac3a34c317728fea94e84116d465ec7314634"
+      "bytes": 17180,
+      "sha256": "72239c98adf6b6e0e933647b7cd3bd5fc2c51b3722adcb39679238f7c7a7d7cb"
     },
     {
       "path": "resources/vla-guide/docs/m4-03/index.html",
-      "bytes": 16301,
-      "sha256": "7b21d9889bd322c02696861f229b73f7c92c5591c1f9fb196366564f784e3bb9"
+      "bytes": 16289,
+      "sha256": "81d58bb5840a6992b0b8d6125d1ae65287b706464421e718faa62573a071f648"
     },
     {
       "path": "resources/vla-guide/docs/m5-01/index.html",
-      "bytes": 17342,
-      "sha256": "8a255e8b509df60d2afca798bd7cbfe85bfa8ae6af65f122a8a30b7a0c7b4c2f"
+      "bytes": 17330,
+      "sha256": "48f9aeb072e04a9259498f4f4e6a925e6f5ae700735bdd61c1e07b4a1e9db37b"
     },
     {
       "path": "resources/vla-guide/docs/m5-02/index.html",
-      "bytes": 17445,
-      "sha256": "9bc33ceac66d5ed772acbddb831f19a7f45db3465838ca68b6bb515102b337fd"
+      "bytes": 17433,
+      "sha256": "1862e2b6561aeb56871238bd7fd334e86713f4f125e519cee948d9c64648a808"
     },
     {
       "path": "resources/vla-guide/docs/m5-03/index.html",
-      "bytes": 17327,
-      "sha256": "0e4e2331e7bb954a4c77e15635c75614a4d051e916299fe754ddf1cbc778b5af"
+      "bytes": 17315,
+      "sha256": "fec47476fcb32d22624971f4e041aece8307e63e682d03cdae08403d2e035ab0"
     },
     {
       "path": "resources/vla-guide/docs/m5-04/index.html",
-      "bytes": 17470,
-      "sha256": "db63073ef4674073b803043be342a6fed10368d18266e7b6150cef9125e80c90"
+      "bytes": 17458,
+      "sha256": "81149d563b4509726a5bd139fdc356f3e3f5db190b48a97682e005e5d232b950"
     },
     {
       "path": "resources/vla-guide/docs/m6-01/index.html",
-      "bytes": 17542,
-      "sha256": "abf26003947eab8b1645df98e801abd66504ca47d5a3a54181290161706f9bef"
+      "bytes": 17530,
+      "sha256": "5af16ef1c77048559fe2c8344525e9fdb6f68523788b5698a0ae76cee670a828"
     },
     {
       "path": "resources/vla-guide/docs/m6-02/index.html",
-      "bytes": 16262,
-      "sha256": "1460cf47e9a7f531779b7ed68b5588eaebb86057947be08efe5c81016493a11f"
+      "bytes": 16250,
+      "sha256": "36731b37ac55df3223b8e9ae8c858b5a80e8a8d89ca029551cd405c0206756df"
     },
     {
       "path": "resources/vla-guide/docs/m6-03/index.html",
-      "bytes": 19604,
-      "sha256": "9c5aa7e4e50d2793e55e8cc1d8012333da30412d243401509a237de8379809e2"
+      "bytes": 19592,
+      "sha256": "a988c0b65ddb6c51e5faf287db9fe17fd8cc27cdef084b113d042ab41b5a9c11"
     },
     {
       "path": "resources/vla-guide/docs/m7-01/index.html",
-      "bytes": 18176,
-      "sha256": "56e3e11d04e9ca81e26f8c9d06711cd931231d95f070e2b48fa0b16371252809"
+      "bytes": 18164,
+      "sha256": "00b6f7a47eff8c7372e5ba66fccd09cf7c6f6a6bbeedd2f1d7f443b32bb41437"
     },
     {
       "path": "resources/vla-guide/docs/m7-02/index.html",
-      "bytes": 16032,
-      "sha256": "6cc5da7ff35d1724466582a5e35ba3457795fabaa8b69b3161cd75acfe79f628"
+      "bytes": 16020,
+      "sha256": "afbb71ecefa7ad49bd76e3375c806d7fab92b391febc8b83548da553f3722a80"
     },
     {
       "path": "resources/vla-guide/docs/m7-03/index.html",
-      "bytes": 16634,
-      "sha256": "724ee9553e1798701ed526fdb3fc92a5c093d0f09c8cd29d3aa6e9c8fc731449"
+      "bytes": 16622,
+      "sha256": "3df1e5c66e553102a18eb36179c62a3ea6b8b308f0e07185e9f6f983b8ed00b8"
     },
     {
       "path": "resources/vla-guide/docs/m7-04/index.html",
-      "bytes": 20940,
-      "sha256": "ec7d6e683a18267581ad7d07cfc76f8fe283c08117e17f77098f39bf18a50499"
+      "bytes": 20928,
+      "sha256": "86cd19de80ecf7298060ffbaaa427c8a774c8f7ed707bdc1aa59240302d7b77f"
     },
     {
       "path": "resources/vla-guide/docs/m8-01/index.html",
-      "bytes": 18494,
-      "sha256": "66bb7a0f00b7f0f8a1a6e78bdeb3beca03db8c71ea343efc422a1940b230d430"
+      "bytes": 18482,
+      "sha256": "16ead7a82328eeefd8bd781ff9416ca18f1352dde7ae75eb676026f24a3f6e29"
     },
     {
       "path": "resources/vla-guide/docs/m8-02/index.html",
-      "bytes": 16035,
-      "sha256": "78bb5f0c814b3165fe71ff70c8ca399513f1969f5ca99f34ca321a2209dd5238"
+      "bytes": 16023,
+      "sha256": "85ec3b5d446a5c3fef5340bdd7c5ca793fdc5188de9e5372fe00b52269791f52"
     },
     {
       "path": "resources/vla-guide/docs/m8-03/index.html",
-      "bytes": 19423,
-      "sha256": "503bb49bd829ca770c5ed3d82621f4d82334647434ac8700c9763c7726e9cdc5"
+      "bytes": 19411,
+      "sha256": "bf59f289b8ed0a841eed32d296389b771f57992d0363ab7dd3168d7b8243942f"
     },
     {
       "path": "resources/vla-guide/docs/m8-04/index.html",
-      "bytes": 27885,
-      "sha256": "f9e4b242af24f8d7c9de81dd7bfc3aa000364c5399dd10900ee979118a22f50f"
+      "bytes": 27873,
+      "sha256": "98d98417402c0d994828018d347b8925bcd6389b7a2a37a84e1c02ae24490a89"
     },
     {
       "path": "resources/vla-guide/docs/m9-01/index.html",
-      "bytes": 18414,
-      "sha256": "57c53c17a04166c707986b62281e7d5dcb8a2ed8a072890289758b0c966f6827"
+      "bytes": 18402,
+      "sha256": "ce25b21faf5fe1f6875c81e1bca383f4ee1dc65d6e71fdae747f9d611d8fbdb7"
     },
     {
       "path": "resources/vla-guide/docs/m9-02/index.html",
-      "bytes": 17055,
-      "sha256": "9976c4d9b58ee2f1466d9d3465842ed789084a230ce6eeb2d4e6d589d4ebee89"
+      "bytes": 17043,
+      "sha256": "793fbcc30acedd36c457aa65d20d46a02b7857338321043d8c2b696eb04d69f5"
     },
     {
       "path": "resources/vla-guide/docs/m9-03/index.html",
-      "bytes": 16460,
-      "sha256": "4ef34a2aa1160f12447c551fe2a862a20d50ca742cc9e8ce0d442654cae60215"
+      "bytes": 16448,
+      "sha256": "ce4ce37d198bbd16abae682090892965b66b563c855f72aab4365ad1d7ce72e7"
     },
     {
       "path": "resources/vla-guide/docs/m9-04/index.html",
-      "bytes": 16781,
-      "sha256": "0ae1fdfc56ae4b0836083fdb7797212af0a066c6a9a4012299183d8f9329be8f"
+      "bytes": 16769,
+      "sha256": "7483dcc27ebf16ba23f7000be760b4c3f895ae13609c35c41a53ac77d95808b5"
     },
     {
       "path": "resources/vla-guide/docs/masters-research/index.html",
-      "bytes": 16018,
-      "sha256": "8d2168b441de5e81c0ab5f878978b5173fd78216cb9b06f83284b51949e10e74"
+      "bytes": 16006,
+      "sha256": "9d312672461554cf18780c578c397bc54e4502542063762e77d4b50dde8eef3d"
     },
     {
       "path": "resources/vla-guide/docs/masters-year-one/index.html",
-      "bytes": 16078,
-      "sha256": "a897d36f2dcef7ad93f23faa646f778a89f446e04d0d42b6d227ceff08e83d2f"
+      "bytes": 16066,
+      "sha256": "9edd093c4cc53264e9b306eb4c92c0a6d71b1c7b1625564e4ad11717661c18ae"
     },
     {
       "path": "resources/vla-guide/docs/model-selection/index.html",
-      "bytes": 16305,
-      "sha256": "4010fd2f926e77969557e293a5b9ba93427a1e21e41c02c7f26991850dfa433f"
+      "bytes": 16293,
+      "sha256": "df5938a181f0bb5a5605d653e005b7a09c5bfd6e9007f57922ba33c60b542a59"
     },
     {
       "path": "resources/vla-guide/docs/openvla-lab/index.html",
-      "bytes": 17181,
-      "sha256": "f4c94fa2e1266b75a487de15f90605ec30afc490abc757b235cb7b21973aa025"
+      "bytes": 17169,
+      "sha256": "86d86e91ad337a86cfe1768ebb87d24ebc3f9fa4b13e8877a04b9741e0c39530"
     },
     {
       "path": "resources/vla-guide/docs/portfolio-guide/index.html",
-      "bytes": 15682,
-      "sha256": "689218fc3fa328ce2811a8aaf3679fedf818c871f7d5c6e62bb64d4db780a891"
+      "bytes": 15670,
+      "sha256": "022b0525bbb81fa33120458138ba42458d3086623cef6bee076b9ef5cd4406d6"
     },
     {
       "path": "resources/vla-guide/docs/research-design/index.html",
-      "bytes": 15882,
-      "sha256": "6479edc586d11397ef60846eb8ffa0858cc4649087815c8f5fd662931cd41ef4"
+      "bytes": 15870,
+      "sha256": "a868d9ed051477f6e7397af6f51c9b2045f9a6b2161427516ebd5015e184b658"
     },
     {
       "path": "resources/vla-guide/docs/research-habits/index.html",
-      "bytes": 16632,
-      "sha256": "6c8417e66824dfef0c57655d9709dc8c1a0f905f66232c21da39279629826c7d"
+      "bytes": 16620,
+      "sha256": "59ef24763cbb44abaa4350e58b0c63cf1780ad658a7d7d8bf85871e2f77ec9c6"
     },
     {
       "path": "resources/vla-guide/docs/source-policy/index.html",
-      "bytes": 17183,
-      "sha256": "bd03d33be25aebe9e20bffe33da7137ed914a0a35323a7b6758df58c30a6441c"
+      "bytes": 17171,
+      "sha256": "a7fb982a498069b3fcdb4307d509fd58fa09e35d4894b43961e47b02a677760e"
     },
     {
       "path": "resources/vla-guide/docs/start/index.html",
-      "bytes": 16670,
-      "sha256": "5576ec3da29f526c5389a2cb632b7af11ea9f0b5c6c5a7f469ebeb529ec6efdf"
+      "bytes": 16658,
+      "sha256": "26e5d2623b83ef08d82e17b34de8c0299c6d249dab188bb73657c1fd575937bd"
     },
     {
       "path": "resources/vla-guide/docs/training-loop/index.html",
-      "bytes": 16522,
-      "sha256": "f3cf8a369e6464ebdd0e7a655226a0fa2bf9ad4fee6661775cf786767295e387"
+      "bytes": 16510,
+      "sha256": "38c018714483ab3307f983d02203c5761e24d28f3f21a73d39c9713cf03da8ae"
     },
     {
       "path": "resources/vla-guide/docs/troubleshooting/index.html",
-      "bytes": 16359,
-      "sha256": "2816c5159b81271318f620f7ff340d259214f016e89bae74be4e8c446ed5c7b3"
+      "bytes": 16347,
+      "sha256": "0706031b90a62a782e258bc4d468ce71ae1095125292c389fbd0d45c7fed13a4"
     },
     {
       "path": "resources/vla-guide/docs/year-four/index.html",
-      "bytes": 16531,
-      "sha256": "6dd3c5435b9438bf35ff982a151f355e5aa5baf4d2f41821e02a6624ee2de384"
+      "bytes": 16519,
+      "sha256": "47fe347c076a0c8c112436904e91b0551a3a03ed5d4e99aa814e26fc05df2c85"
     },
     {
       "path": "resources/vla-guide/docs/year-one/index.html",
-      "bytes": 17984,
-      "sha256": "f4d09e546cd759257d74f0163a2d9cca356aafd673d03300b45839358b5327e9"
+      "bytes": 17972,
+      "sha256": "abecc92da60e26709752fa67542642485c5924998953ea89b913ecbb77352a39"
     },
     {
       "path": "resources/vla-guide/docs/year-three/index.html",
-      "bytes": 17158,
-      "sha256": "44c46c2624e0d175af62b7e1fa038f62f469192a5bc5fa0e3140d868be5c931b"
+      "bytes": 17146,
+      "sha256": "63d983b53484f271326db1a8fd5face7ea16ea532f6ca4a40de536ebc059cb01"
     },
     {
       "path": "resources/vla-guide/docs/year-two/index.html",
-      "bytes": 17187,
-      "sha256": "aece4bf465aec11bd4d7fcc4de2b92c827c94e94b731848d44b3334d59e046d6"
+      "bytes": 17175,
+      "sha256": "7b69c366e17674c0caeba1e93cecc036784bfb39a5e999f80d6348b2bca839ce"
     },
     {
       "path": "resources/vla-guide/handbook/index.html",
-      "bytes": 85731,
-      "sha256": "c7531dd941849c05072a92f3ac570385e4ac1d979fcf8527e7ac2ddff4f201b2"
+      "bytes": 85722,
+      "sha256": "aaa70e40290f678eeb634279874c33c1aae161dad26c9d4fdbd3d54c5ece2f3c"
     },
     {
       "path": "resources/vla-guide/index.html",
-      "bytes": 14611,
-      "sha256": "7e7fc32a0dbd5a507ba046c0aeff6d9903fa080c9d8b205b9935e27ab237cae3"
+      "bytes": 14602,
+      "sha256": "afb46693f378a97b4b1ef8e1875921f66bd214a64efeb395fe4c6ff61d337a79"
     },
     {
       "path": "resources/vla-guide/industry/index.html",
-      "bytes": 7886,
-      "sha256": "884672f98e8a603be6b0807733ed9af985c710d695a50f36c7ebccb4ebbfce0b"
+      "bytes": 7877,
+      "sha256": "0fc073b8e7bf389f1547ca63f816a0ad5c5b3885cf0c31facc4b0526f5c52d3a"
     },
     {
       "path": "resources/vla-guide/interview/index.html",
-      "bytes": 7208,
-      "sha256": "2f5b3993f9cf2906d2518f392a9cdf75d216331437af343d57c0adabcb24d70b"
+      "bytes": 7199,
+      "sha256": "d0027047ad3af9dcb42992c8a612c7e80e3e27d96e0b49d2f9e242c8a65ebe9d"
     },
     {
       "path": "resources/vla-guide/modules/m1/index.html",
-      "bytes": 12858,
-      "sha256": "e96b18910957af438320bf2e812dca8096c129b39f84c14a5664676cc648af9c"
+      "bytes": 12849,
+      "sha256": "06969f4030f09dfd5389822c3c644cc0ba82e198ca3cb3cf2def17ccfc6eec54"
     },
     {
       "path": "resources/vla-guide/modules/m10/index.html",
-      "bytes": 13793,
-      "sha256": "2f67784236007bdfab51364dd56cae45e5fb6df05c799669d1dbd68bccde4e23"
+      "bytes": 13784,
+      "sha256": "ca113e49f8db74ab401204ff1da5c7373c29b643240157cbf02443944d295de2"
     },
     {
       "path": "resources/vla-guide/modules/m11/index.html",
-      "bytes": 12446,
-      "sha256": "58ecc95949c039126cb07aa3f425321800474e02ce54bbb70d3b0c38510923d2"
+      "bytes": 12437,
+      "sha256": "1e061fe1b2fe052b18c69f6fc107dfc0d98df05fcdbd498560c7387bffb524ca"
     },
     {
       "path": "resources/vla-guide/modules/m2/index.html",
-      "bytes": 12337,
-      "sha256": "c1c7314b3b9d4c1c55068fbd3a683beeffc8425083dbdf1a25123217c177aad7"
+      "bytes": 12328,
+      "sha256": "cf405d052b1c9d4de0ce9a4bcccc8ac4f9e13bcb7514dbf41d3325fe87cb6e30"
     },
     {
       "path": "resources/vla-guide/modules/m3/index.html",
-      "bytes": 12265,
-      "sha256": "5d214c8a8c3dc95385b2d427dfd6ecfbfee9f26b89c4c30609df0f5af76cd7bc"
+      "bytes": 12256,
+      "sha256": "4751d15a1f64dab03984cbaa432259e2f00152fcc08b11e9e107aa0c13fc1569"
     },
     {
       "path": "resources/vla-guide/modules/m4/index.html",
-      "bytes": 13003,
-      "sha256": "fc5086d5af734d93224581d72bec89aa797e89c71d0a5de51f0998d281edc523"
+      "bytes": 12994,
+      "sha256": "8959e5c10641f53ef275c0f8e86f146ec62bc7fac027c3bd9cfc71d7b1b1da04"
     },
     {
       "path": "resources/vla-guide/modules/m5/index.html",
-      "bytes": 13053,
-      "sha256": "5b062a58372438e3d7b69b1d5bfe442a74cf3aa8eac2dde741553418a9e82706"
+      "bytes": 13044,
+      "sha256": "3b9a03fb189647d4d379dd45ae3551ed0c575e7cbb1880a6ed8dd6439768c92c"
     },
     {
       "path": "resources/vla-guide/modules/m6/index.html",
-      "bytes": 12242,
-      "sha256": "55c445c1da344681deb462fa48cbb5fe4a352aebbf936408b5fca65e9fb739c8"
+      "bytes": 12233,
+      "sha256": "aff387dfc5180769ab13518caa0c1d64d757f589b1a1ef619fb53931297aec42"
     },
     {
       "path": "resources/vla-guide/modules/m7/index.html",
-      "bytes": 13465,
-      "sha256": "c759673010a56b8cab455240bf02c68f1a1516354db4c12610bb13f28bcde766"
+      "bytes": 13456,
+      "sha256": "2928295904479664294853ab0336e66e6986480b2541cbf58d160a3a1ee3bcc1"
     },
     {
       "path": "resources/vla-guide/modules/m8/index.html",
-      "bytes": 12741,
-      "sha256": "85435f1be1bd98afc70139a646077d2180490b7f2c445ea01b6660a6b1934d41"
+      "bytes": 12732,
+      "sha256": "3d8dee975a28dafe424e376807cb24040deb042b6c8b29206f341bbd49bc7090"
     },
     {
       "path": "resources/vla-guide/modules/m9/index.html",
-      "bytes": 15220,
-      "sha256": "2e32a2fb641f6db79e9d7c9e90911013a0441cc389e66f3062d8de0149be3e4f"
+      "bytes": 15211,
+      "sha256": "dbf6685f3bca085d23c16df82b1c7a0084fa6299a085abeac60e59765fdb3c65"
     },
     {
       "path": "resources/vla-guide/questions.json",

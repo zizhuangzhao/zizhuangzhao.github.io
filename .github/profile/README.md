@@ -1,7 +1,7 @@
 <table>
   <tr>
     <td width="210" align="center" valign="middle">
-      <a href="https://zhaozizhuang666.github.io/"><img src="https://zhaozizhuang666.github.io/assets/profile.jpg" width="180" alt="Zizhuang Zhao by a mountain lake"></a>
+      <a href="https://zizhuangzhao.github.io/"><img src="https://zizhuangzhao.github.io/assets/profile.jpg" width="180" alt="Zizhuang Zhao by a mountain lake"></a>
     </td>
     <td valign="middle">
       <h1>Hi, I'm Zizhuang Zhao</h1>
@@ -9,7 +9,7 @@
       <p lang="zh-CN">专注具身机器人评测与真机验证。</p>
       <p>Embodied Foundation Models · Vision-Language-Action · Real-Robot Evaluation</p>
       <p>I connect benchmark design, robot testing, failure analysis, and actionable feedback for model iteration.</p>
-      <p><a href="https://zhaozizhuang666.github.io/">🏠 Personal Website</a> &nbsp;·&nbsp; <a href="https://zhaozizhuang666.github.io/#experience">🧪 Evaluation Experience</a> &nbsp;·&nbsp; <a href="https://zhaozizhuang666.github.io/vla-guide/">📘 VLA Guide</a> &nbsp;·&nbsp; <a href="mailto:zizhuang.zhao@spirit-ai.com">✉️ Email</a></p>
+      <p><a href="https://zizhuangzhao.github.io/">🏠 Personal Website</a> &nbsp;·&nbsp; <a href="https://zizhuangzhao.github.io/#experience">🧪 Evaluation Experience</a> &nbsp;·&nbsp; <a href="https://zizhuangzhao.github.io/vla-guide/">📘 VLA Guide</a> &nbsp;·&nbsp; <a href="mailto:zizhuang.zhao@spirit-ai.com">✉️ Email</a></p>
     </td>
   </tr>
 </table>
@@ -44,9 +44,9 @@ Completed integration checks for catering food-tong models, a printer generaliza
 
 ## 03 · Learning and Projects
 
-- [VLA Guide](https://zhaozizhuang666.github.io/vla-guide/) — a structured learning resource on embodied AI, VLA methods, evaluation, and engineering practice.
-- [Research and Reproduction](https://zhaozizhuang666.github.io/#research) — ongoing study of Spirit V1.5, ACT, Diffusion Policy, and OpenVLA, with official papers, project pages, and demos.
-- [Personal Website](https://zhaozizhuang666.github.io/) — experience, projects, learning resources, publications, and selected activities.
+- [VLA Guide](https://zizhuangzhao.github.io/vla-guide/) — a structured learning resource on embodied AI, VLA methods, evaluation, and engineering practice.
+- [Research and Reproduction](https://zizhuangzhao.github.io/#research) — ongoing study of Spirit V1.5, ACT, Diffusion Policy, and OpenVLA, with official papers, project pages, and demos.
+- [Personal Website](https://zizhuangzhao.github.io/) — experience, projects, learning resources, publications, and selected activities.
 
 ## 04 · Toolkit
 
@@ -86,5 +86,5 @@ Python · C++ · ROS / ROS 2 · Docker · PyTorch · TensorFlow · Franka · VLA
 
 ### 了解更多
 
-[个人网站](https://zhaozizhuang666.github.io/) · [VLA Guide](https://zhaozizhuang666.github.io/vla-guide/)
+[个人网站](https://zizhuangzhao.github.io/) · [VLA Guide](https://zizhuangzhao.github.io/vla-guide/)
 </details>

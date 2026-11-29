@@ -8,7 +8,7 @@ test('GitHub profile source presents the owner, work, and maintained project lin
   assert.match(profile, /<h1>Hi, I'm Zizhuang Zhao<\/h1>/);
   assert.match(profile, /Robotics End-to-End Model Evaluation Engineer at Spirit AI/);
   assert.match(profile, /assets\/profile\.jpg/);
-  assert.match(profile, /href="https:\/\/zhaozizhuang666\.github\.io\/vla-guide\/"/);
+  assert.match(profile, /href="https:\/\/zizhuangzhao\.github\.io\/vla-guide\/"/);
   assert.match(profile, /href="mailto:zizhuang\.zhao@spirit-ai\.com"/);
   assert.match(profile, /World Robot Games · Catering Tasks/);
   assert.match(profile, /Lijian · Service Tasks and OOD Evaluation/);

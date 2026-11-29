@@ -81,7 +81,7 @@ def integrate_vla(content, target):
                              for name, label in zip(LICENSES, ("Code license", "Content license", "Third-party notices")))
     content = content.replace("</footer>", '<p class="resource-attribution">'
         '原作：创享艺苑（VLA Guide） · '
-        '<a href="https://github.com/Zhaozizhuang666/vla-guide" target="_blank" rel="noopener noreferrer">原项目</a>'
+        '<a href="https://github.com/zizhuangzhao/vla-guide" target="_blank" rel="noopener noreferrer">原项目</a>'
         '<br>本站副本调整导航、主题、下拉交互、刷新行为与部署路径；路线演示改用静态章节。<br>' + license_links + '</p></footer>', 1)
     if target == VLA / "index.html":
         old = re.compile(r'<div class="card feature" style="background:var\(--warm\)"><div class="eyebrow">A portable learning map / Bento</div>.*?</div></div></section>', re.S)
@@ -96,6 +96,8 @@ def integrate_vla(content, target):
     if target == VLA / "docs/m8-03/index.html":
         content = content.replace('<p><a href="../../assets/resource-audit.json">查看本次链接检查记录（JSON）</a>：HTTP 成功不代表视频播放成功，时间、网络和页面渲染都有影响。</p>',
             '<p><a href="../../../manifest.json">查看本站资源副本清单（JSON）</a>：清单记录复制范围、文件哈希与限制，不代表第三方链接或视频已通过可达性验证。</p>')
+    content = content.replace('https://github.com/Zhaozizhuang666', 'https://github.com/zizhuangzhao')
+    content = content.replace('https://zhaozizhuang666.github.io', 'https://zizhuangzhao.github.io')
     return secure_html(content, vla_config=True)
 
 
@@ -287,7 +289,7 @@ def main():
              "rights": "The source PDF is not hosted; its author and redistribution license are unverified. Linked manuals retain their original rights."},
             {"id": "vla-guide", "title": "VLA Guide", "href": "resources/vla-guide/",
              "description": "VLA 与具身智能学习知识库：基础、模型实践、评测部署、学习路径、岗位与面试。",
-             "source": "vla-guide/site", "upstream": "https://github.com/Zhaozizhuang666/vla-guide",
+             "source": "vla-guide/site", "upstream": "https://github.com/zizhuangzhao/vla-guide",
              "attribution": "创享艺苑（VLA Guide）", "codeLicense": "MIT", "contentLicense": "CC-BY-4.0",
              "modules": 11, "chapters": 63, "roles": 24, "interviewQuestions": 80}
         ],

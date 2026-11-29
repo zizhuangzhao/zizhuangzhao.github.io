@@ -20,7 +20,7 @@ test('business direction query uses the public plan summary before generic Agent
   assert.ok(ids(result).includes('venture-platform-direction'));
   assert.ok(ids(result).includes('venture-agent-skills'));
   assert.ok(result.sources.every(source => source.sourceType === 'owner-provided-business-plan'));
-  assert.ok(result.sources.every(source => source.website === 'https://zhaozizhuang666.github.io/#community'));
+  assert.ok(result.sources.every(source => source.website === 'https://zizhuangzhao.github.io/#community'));
   assert.match(result.text, /伙伴|计划/);
   assert.doesNotMatch(result.text, /当前平台没有|本地已整理资料暂时/);
   const embodiedDirection = make().reply('创享艺苑的具身智能方向是什么？');
@@ -55,7 +55,7 @@ test('business summary source follow-up returns community section without stale 
   chat.ask('创享艺苑的具身智能应用有哪些？');
   const source = chat.ask('给我链接');
   assert.ok(source.sources.length > 0);
-  assert.ok(source.sources.every(item => item.website === 'https://zhaozizhuang666.github.io/#community'));
+  assert.ok(source.sources.every(item => item.website === 'https://zizhuangzhao.github.io/#community'));
   assert.match(source.text, /#community/);
   assert.ok(ids(source).every(id => id.startsWith('venture-')));
 });
@@ -63,7 +63,7 @@ test('business summary source follow-up returns community section without stale 
 test('direct business source questions also return the public summary link', () => {
   const result = make().reply('创享艺苑的 AI Agent 方向链接');
   assert.ok(result.sources.length > 0);
-  assert.ok(result.sources.every(item => item.website === 'https://zhaozizhuang666.github.io/#community'));
+  assert.ok(result.sources.every(item => item.website === 'https://zizhuangzhao.github.io/#community'));
   assert.match(result.text, /#community/);
 });
 
@@ -71,10 +71,10 @@ test('server retrieval exposes the owner-provided business plan records and sour
   const direct = retrieveKnowledge([{role: 'user', content: '创享艺苑的AI Agent方向'}]);
   assert.ok(direct.records.some(record => record.id === 'venture-agent-skills'));
   assert.ok(direct.records.some(record => record.sourceType === 'owner-provided-business-plan'));
-  assert.ok(direct.sources.some(source => source.website === 'https://zhaozizhuang666.github.io/#community'));
+  assert.ok(direct.sources.some(source => source.website === 'https://zizhuangzhao.github.io/#community'));
   const plan = direct.records.find(record => record.id === 'venture-agent-skills');
   assert.deepEqual(plan.sourceDocuments.map(document => document.url), [
-    'https://zhaozizhuang666.github.io/assets/documents/chuangxiang-business-model.pdf'
+    'https://zizhuangzhao.github.io/assets/documents/chuangxiang-business-model.pdf'
   ]);
   const followed = retrieveKnowledge([
     {role: 'user', content: '创享艺苑的AI Agent方向'},
