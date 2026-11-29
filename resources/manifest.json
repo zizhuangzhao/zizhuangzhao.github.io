@@ -42,6 +42,14 @@
       "source": "bank-llm-learning-platform-2026-11-24.html",
       "sourceSha256": "65d2929a95af7cecc448a377a992f5b5d77aed8068d70f817ec64726893faf25",
       "rights": "User-provided learning workbench; linked materials retain their original rights."
+    },
+    {
+      "id": "agent-hub",
+      "title": "Agent Hub · 机器人联调工作台",
+      "href": "resources/agent-hub/",
+      "description": "双机器人联调工作台的公开脱敏展示：共享只读视图、八条采集流、按需起停、分级权限与负载优化。",
+      "source": "Agent 联调工作台项目材料（公开脱敏摘要）",
+      "rights": "Owner-provided project summary. Internal addresses, tokens, hostnames and device paths are omitted; the public screenshot is a sanitized selection."
     }
   ],
   "integration": [
@@ -69,6 +77,11 @@
   ],
   "sourceFilesUnchanged": true,
   "files": [
+    {
+      "path": "resources/agent-hub/index.html",
+      "bytes": 13286,
+      "sha256": "8a477ff0da1c1a4e2bd92e4234b1edf7fed8a4ade3b43590f506059c736f45af"
+    },
     {
       "path": "resources/ai-network-learning.html",
       "bytes": 41338,

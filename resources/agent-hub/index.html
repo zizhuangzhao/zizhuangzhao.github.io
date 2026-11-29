@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agent Hub — a sanitized project showcase of a lightweight multi-robot commissioning workbench with shared observability, read-only telemetry, on-demand collection, and scoped access.">
+  <meta name="theme-color" content="#ffffff">
+  <script src="../../scroll-init.js?v=20261105-reset2"></script>
+  <script src="../../theme-init.js?v=20261105-reset2"></script>
+  <script src="../../language-init.js"></script>
+  <title>Agent Hub · Robot Commissioning Workbench</title>
+  <link rel="icon" type="image/png" href="../../assets/favicon.png?v=rounded-3">
+  <link rel="stylesheet" href="../../style.css?v=20261108-dual-host1">
+  <script src="../../theme.js" defer></script>
+  <script src="../../disclosures.js?v=20261108-hover-intent1" defer></script>
+  <script src="../../navigation.js" defer></script>
+  <script src="../../entrance.js" defer></script>
+  <script src="../../language-copy.js?v=20261108-hover-intent1" defer></script>
+  <script src="../../language.js" defer></script>
+  <style>
+    .project-page { width: min(1080px, calc(100% - 48px)); margin: 0 auto; padding-bottom: 64px; }
+    .project-hero { display: grid; grid-template-columns: 1.02fr .98fr; gap: 44px; align-items: center; padding: 60px 0 40px; border-bottom: 1px solid var(--line); }
+    .project-hero h1 { margin: 8px 0 16px; color: var(--ink); font-size: clamp(42px, 6vw, 68px); line-height: 1.02; letter-spacing: -.04em; }
+    .project-lede { max-width: 58ch; margin: 0; color: var(--body); font-size: 16px; line-height: 1.85; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; }
+    .project-tags span { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11px; letter-spacing: .02em; }
+    .project-links { margin-top: 22px; }
+    .project-links a { margin-right: 16px; color: var(--blue); font-size: 13px; }
+    .project-hero-media { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--soft); }
+    .project-hero-media img { display: block; width: 100%; height: auto; }
+    .project-hero-media figcaption { padding: 10px 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    .project-section { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 38px; padding: 32px 0; border-bottom: 1px solid var(--line); }
+    .project-section-head h2 { margin: 4px 0 0; color: var(--ink); font-size: 26px; line-height: 1.25; }
+    .project-section-body { min-width: 0; }
+    .project-section-body p { max-width: 72ch; margin: 0 0 12px; line-height: 1.85; }
+    .project-list { margin: 0; padding-left: 18px; }
+    .project-list li { margin-bottom: 9px; line-height: 1.75; }
+    .project-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
+    .project-flow div { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); }
+    .project-flow b { display: block; color: var(--ink); font-size: 13px; }
+    .project-flow span { color: var(--muted); font-size: 12px; }
+    .project-stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 20px 0 6px; }
+    .project-stat { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); }
+    .project-stat b { display: block; color: var(--ink); font-size: 28px; line-height: 1.1; letter-spacing: -.02em; }
+    .project-stat span { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .project-note { margin: 16px 0 0; padding: 12px 14px; border-left: 3px solid var(--blue); border-radius: 0 10px 10px 0; background: var(--soft); color: var(--body); font-size: 13px; }
+    .zh-copy { display: none; }
+    html[data-language="zh"] .zh-copy { display: block; }
+    html[data-language="zh"] .paired-en { display: none; }
+    @media (max-width: 860px) {
+      .project-hero, .project-section { grid-template-columns: 1fr; gap: 16px; }
+      .project-hero { padding-top: 40px; }
+      .project-stat-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-frame" id="site-frame">
+  <a class="skip-link" href="#project">Skip to project</a>
+  <header class="topbar"><div class="page nav-inner">
+    <a class="brand" href="../../index.html">Zizhuang Zhao <span lang="zh-CN">(赵子状)</span></a>
+    <nav aria-label="Project navigation"><a href="../../index.html">Home ↗</a><a href="../../knowledge.html">Library</a><a href="../../guide.html">Guide</a></nav>
+    <div class="nav-tools"><button class="language-toggle" id="language-toggle" type="button" aria-label="Switch site language to Chinese" title="切换为中文">中文</button><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Theme: Auto. Activate to switch to Light." title="Theme: Auto">Auto</button></div>
+  </div></header>
+  <main id="project" class="project-page">
+    <section class="project-hero">
+      <div>
+        <p class="overline">PROJECT SHOWCASE · MULTI-ROBOT COMMISSIONING</p>
+        <h1>Agent Hub <span class="bilingual-context" lang="zh-CN">/ 机器人联调工作台</span></h1>
+        <p class="project-lede paired-en">A lightweight shared cockpit for two-robot commissioning. One page brings process and container status, Agent conversations, VLM photos, logs, power, battery, and ROS camera views to a distributed team, while read-only collection and on-demand start/stop keep the robots free of resident agents.</p>
+        <p class="project-lede zh-copy" lang="zh-CN">面向双机器人联调的轻量化共享驾驶舱：把进程与容器状态、Agent 对话、VLM 照片、日志、功耗、电池与 ROS 相机画面集中到一个网页，支持多人远程协同查看；通过只读采集与按需起停，让机器人端保持零常驻。</p>
+        <p class="project-tags"><span>Multi-Robot</span><span>Observability</span><span>Read-Only Telemetry</span><span>On-Demand Collection</span><span>Scoped Access</span></p>
+        <p class="project-links"><a href="../../index.html#projects">Back to Projects ↗</a><a href="../../knowledge.html">Knowledge Library ↗</a></p>
+      </div>
+      <figure class="project-hero-media">
+        <img src="../../assets/agent-hub/overview.webp" width="1092" height="668" alt="Workbench overview with host load, memory, GPU temperature, and battery metrics" fetchpriority="high">
+        <figcaption>Public overview screenshot · sanitized selection</figcaption>
+      </figure>
+    </section>
+
+    <section class="project-section" aria-labelledby="context-heading">
+      <div class="project-section-head"><p class="overline">01 · CONTEXT</p><h2 id="context-heading">Why a shared cockpit</h2></div>
+      <div class="project-section-body">
+        <p class="paired-en">Commissioning two robots across a distributed team meant jumping between terminals, dashboards, and chat threads. The workbench turns that into one shared, read-only view without installing anything on the robots.</p>
+        <p class="zh-copy" lang="zh-CN">双机器人联调时，状态、日志、对话和相机画面分散在多个终端与工具里。工作台把这些信息收敛成一个共享的只读视图，同时不在机器人上安装任何常驻程序。</p>
+        <ul class="project-list paired-en">
+          <li>One service is the only entry point to the robots; browsers never connect to them directly.</li>
+          <li>Eight read-only streams cover status, steps, events, dialog, logs, power, battery, and camera views.</li>
+          <li>Per-robot isolation and independent switches keep two machines from interfering with each other.</li>
+          <li>Full and read-only tokens let each collaborator receive only the access they need.</li>
+        </ul>
+        <ul class="project-list zh-copy" lang="zh-CN">
+          <li>工作台服务是机器人访问的唯一入口，浏览器不直接连接机器人。</li>
+          <li>八条只读采集流覆盖状态、步骤、事件、对话、日志、功耗、电池与相机画面。</li>
+          <li>每台机器人独立采集、独立开关，两台机器互不影响。</li>
+          <li>完整与只读两档令牌，可按人发放、单独收回。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="project-section" aria-labelledby="architecture-heading">
+      <div class="project-section-head"><p class="overline">02 · ARCHITECTURE</p><h2 id="architecture-heading">A thin, on-demand path</h2></div>
+      <div class="project-section-body">
+        <div class="project-flow" aria-label="Architecture flow">
+          <div><b>Browser</b><span>Multiple viewers · one shared page</span></div>
+          <div><b>Workbench service</b><span>Only robot entry point · token checks</span></div>
+          <div><b>Robots</b><span>SSH · read-only collectors · no resident files</span></div>
+        </div>
+        <p class="paired-en">Collectors run only while someone is watching. After the last viewer leaves, the SSH stdin closes, the remote script exits on EOF, and the robots return to zero collector processes. Every stream is read-only and never touches the robot control path.</p>
+        <p class="zh-copy" lang="zh-CN">采集只在有人查看时运行。最后一位查看者离开后，SSH stdin 关闭，远端脚本读到 EOF 自行退出，机器人回到零采集进程。所有采集流均为只读，不触碰机器人控制链路。</p>
+        <p class="project-note paired-en">The public page describes the architecture at a high level. Internal addresses, access tokens, hostnames, and device paths are intentionally omitted.</p>
+        <p class="project-note zh-copy" lang="zh-CN">本页只做架构层面的公开说明，已刻意省略内网地址、访问令牌、主机名与设备路径。</p>
+      </div>
+    </section>
+
+    <section class="project-section" aria-labelledby="engineering-heading">
+      <div class="project-section-head"><p class="overline">03 · ENGINEERING</p><h2 id="engineering-heading">Keeping the load low</h2></div>
+      <div class="project-section-body">
+        <p class="paired-en">The first version was correct but too expensive for always-on collection. Profiling exposed a container-list query that recursively scanned writable layers, and a dialog reader that re-read the full event history every two seconds. Both were replaced with explicit fields and incremental reads.</p>
+        <p class="zh-copy" lang="zh-CN">最初版本功能正确，但长期采集的负载偏高。排查发现容器列表查询会递归统计可写层，对话读取则每两秒重查全部事件；随后改为显式字段与增量读取。</p>
+        <div class="project-stat-grid">
+          <div class="project-stat"><b>0.02–0.06 core</b><span>All eight streams combined, versus a 0.5-core target</span></div>
+          <div class="project-stat"><b>3.16% → 0.21%</b><span>Dialog reader CPU after switching to incremental reads</span></div>
+          <div class="project-stat"><b>1.5–1.7s → 0.02–0.04s</b><span>Container status query after avoiding writable-layer scans</span></div>
+          <div class="project-stat"><b>0 resident</b><span>Collector processes on the robots when nobody is watching</span></div>
+        </div>
+        <p class="project-note paired-en">Figures are from the project's own load measurements and are presented as engineering observations, not independent benchmarks.</p>
+        <p class="project-note zh-copy" lang="zh-CN">以上数据来自项目自身的负载测量，作为工程观察记录，不代表独立基准测试结果。</p>
+      </div>
+    </section>
+
+    <section class="project-section" aria-labelledby="scope-heading">
+      <div class="project-section-head"><p class="overline">04 · SCOPE</p><h2 id="scope-heading">What is public</h2></div>
+      <div class="project-section-body">
+        <p class="paired-en">This page is a curated, public-safe summary of the workbench: design goals, architecture, and selected load results. The internal report deck, source code, live endpoints, and device details remain private.</p>
+        <p class="zh-copy" lang="zh-CN">本页是工作台的公开脱敏摘要，仅包含设计目标、架构与部分负载结果。内部汇报 Deck、源代码、在线入口与设备细节均保持私有。</p>
+        <p class="project-links"><a href="../../index.html#projects">Return to the project list ↗</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="page"><span>© Zizhuang Zhao <span lang="zh-CN">· 赵子状</span></span><a href="../../index.html">Back to homepage ↗</a></footer>
+  </div>
+</body>
+</html>

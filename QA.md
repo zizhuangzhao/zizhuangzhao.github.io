@@ -1,5 +1,14 @@
 # Release evaluation
 
+## Agent Hub showcase — 2026-11-29
+
+The Agent Hub project now links to a sanitized public showcase page and sits directly after VLA Guide in Projects & Explorations. The page covers the shared-cockpit design, read-only streams, on-demand collection, scoped access and load results without internal addresses, tokens, hostnames or device paths.
+
+- Round 1 — local contracts: `node --test tests/*.test.mjs` passed **236/236**. The learning-resource audit checks **94 manifest files, 83 HTML pages, 7,943 local references and 781 anchors**.
+- Round 2 — public artifact: `scripts/build-public-site.py` produces **345 files** and checks **86 HTML pages, 8,471 local references and 811 anchors**. The showcase page and its dashboard image are included; the internal `Agent hub/` working folder remains excluded.
+- Round 3 — browser: at **1837 × 1037**, the hero, dashboard image and four sections render in a two-column layout with no horizontal overflow or console errors. The 中文 switch reveals eight Chinese paragraphs and the English switch restores the English copy. The locally sanitized screenshot shows only host, memory, GPU and battery metrics.
+- Publication: this commit is pushed as a fast-forward update to `main`; the existing workflow verifies GitHub Pages and the CloudBase mirror separately. Deployment status is taken from that run rather than assumed.
+
 ## Agent Hub project and 6G certificate — 2026-11-29
 
 This update adds the Agent Hub multi-robot commissioning workbench to Projects & Explorations and restores the redacted 6G advanced-training completion certificate link. The handbook, README and Xiaoyi knowledge now distinguish the course paper from the separate certificate.

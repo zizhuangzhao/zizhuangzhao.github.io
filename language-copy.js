@@ -130,6 +130,7 @@
     'Agent Hub · Robot Commissioning Workbench': 'Agent Hub · 机器人联调工作台',
     'I built a lightweight multi-robot commissioning workbench for MOZ1 robots. A browser-based shared cockpit brings process and container status, Agent conversations, VLM photos, logs, power, battery, and ROS camera views into one page for distributed teams. A single service is the only robot entry point; read-only telemetry, token-scoped access, and on-demand collection keep the robots free of resident collectors.': '面向 MOZ1 双机器人联调自建轻量化工作台：把进程与容器状态、Agent 对话、VLM 照片、日志、功耗、电池与 ROS 相机画面汇集到同一网页，支持多人远程协同查看。通过单一服务入口、只读采集、按需起停与分级令牌权限，让机器人端保持零常驻并控制采集负载。',
     'Multi-Robot Commissioning · Observability · Read-Only Telemetry · On-Demand Collection · Access Control': '多机联调 · 可观测性 · 只读采集 · 按需启停 · 权限控制',
+    'Project showcase ↗': '项目展示 ↗',
     'AGENT ENGINEERING': 'Agent 工程实践',
     'Reusable Skills · Automation': '可复用 Skills · 自动化',
     'Agent Skills & Engineering Workflows': 'Agent Skills 与工程工作流',
