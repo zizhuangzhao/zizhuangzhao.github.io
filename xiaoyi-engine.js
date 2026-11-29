@@ -91,7 +91,7 @@
         if (data[kind]?.entries) return;
         if (!fetcher) return;
         try {
-          const response = await fetcher(`data/${kind}.json?v=20261129-explainer`);
+          const response = await fetcher(`data/${kind}.json?v=20261129-services`);
           if (!response.ok) throw new Error('Unavailable');
           const parsed = await response.json();
           if (Array.isArray(parsed.entries)) data[kind] = parsed;

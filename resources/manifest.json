@@ -87,8 +87,8 @@
   "files": [
     {
       "path": "resources/agent-hub/index.html",
-      "bytes": 13285,
-      "sha256": "6972bc0be08484b38ad8d7f933fcf309930e4107d04d4499b30cce9ccb79fd27"
+      "bytes": 13284,
+      "sha256": "be83e1f349b0127fa638ce0dc58f925272b342bd07dccd666b6301fd67a0933f"
     },
     {
       "path": "resources/ai-network-learning.html",
@@ -117,8 +117,8 @@
     },
     {
       "path": "resources/robotics-explainer/index.html",
-      "bytes": 34340,
-      "sha256": "8229b5ab6525eca9c86af7e73c32f9186d8e6b835a16b57f0b56fcef6277d939"
+      "bytes": 40234,
+      "sha256": "68fb52d44e1ab0da7ea7ab9f79f021376e4320ae41213a3e8026ffb230a68aab"
     },
     {
       "path": "resources/vla-guide/404.html",

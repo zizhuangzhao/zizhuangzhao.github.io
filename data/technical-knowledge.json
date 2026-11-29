@@ -1506,7 +1506,7 @@
         "创享艺苑科普"
       ],
       "summary": "创享艺苑具身智能科普系列首篇，用互动示例解释机器人如何从示教中学习、VLA 如何把视觉与语言映射为动作，以及真机评测为什么重要。",
-      "details": "长页包含三个互动小实验：指令到动作的末端路径演示、动作分块滑块和评测小测；并解释传统编程与学习型方法的差异、ACT 与 Diffusion Policy 的思路，以及成功率、泛化、鲁棒性、恢复和安全等评测维度。页面为科普示意，动画与数值均为简化表达，不构成产品能力承诺。",
+      "details": "长页包含三个互动小实验：指令到动作的末端路径演示、动作分块滑块和评测小测；并解释传统编程与学习型方法的差异、ACT 与 Diffusion Policy 的思路，以及成功率、泛化、鲁棒性、恢复和安全等评测维度。页面还列出讲座、工作坊、系列课程三种交付形态，以及需求沟通、内容定制、试讲联调、现场交付、效果复盘五步落地流程，并用参与与完成、理解提升、互动质量、后续意向四类指标衡量效果；首期开放 3 场试点。具体报价与效果以双方确认的方案和每场实际记录为准，页面不虚构宣传数据。",
       "website": "https://zizhuangzhao.github.io/resources/robotics-explainer/",
       "sourceLocation": "个人主页 · Projects & Explorations · How Robots Learn to Move；创享艺苑原创科普",
       "sourceType": "owner-provided-public-explainer",

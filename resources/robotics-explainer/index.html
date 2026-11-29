@@ -145,6 +145,22 @@
     .summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 20px 0; }
     .summary-grid div { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-2); font-size: 14px; line-height: 1.75; }
     .summary-grid b { display: block; margin-bottom: 4px; color: var(--ink); }
+    .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 22px 0; }
+    .service-card { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+    .service-meta { margin: 0 0 6px; color: var(--warm); font-size: 11px; letter-spacing: .08em; }
+    .service-card h3 { margin: 0 0 8px; font-size: 18px; }
+    .service-card p { margin: 0 0 10px; font-size: 14px; line-height: 1.8; }
+    .service-list { margin: 0; padding-left: 16px; }
+    .service-list li { margin-bottom: 6px; font-size: 13px; line-height: 1.7; }
+    .process-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 20px 0; padding: 0; list-style: none; counter-reset: flow; }
+    .process-list li { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-2); font-size: 12px; line-height: 1.6; counter-increment: flow; }
+    .process-list li::before { content: "0" counter(flow); display: block; margin-bottom: 4px; color: var(--warm); font-size: 10px; letter-spacing: .08em; }
+    .process-list b { display: block; margin-bottom: 2px; color: var(--ink); font-size: 13px; }
+    .process-list span { color: var(--muted); }
+    .metric-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
+    .metric-grid div { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    .metric-grid b { display: block; margin-bottom: 4px; color: var(--ink); font-size: 14px; }
+    .metric-grid span { display: block; color: var(--muted); font-size: 12px; line-height: 1.7; }
     .next-links { margin: 0; padding: 0; list-style: none; }
     .next-links li { margin: 0 0 10px; }
     .next-links a { color: var(--blue); font-size: 14px; }
@@ -171,6 +187,9 @@
       .chunk-readout small { margin-top: 0; }
       .demo-steps { grid-template-columns: repeat(2, 1fr); }
       .summary-grid { grid-template-columns: 1fr; }
+      .service-grid { grid-template-columns: 1fr; }
+      .process-list { grid-template-columns: repeat(2, 1fr); }
+      .metric-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
       .vla-loop { grid-template-columns: 1fr; }
@@ -180,6 +199,7 @@
       .chunk-track { height: 88px; gap: 2px; }
       .meters { grid-template-columns: 1fr; gap: 10px; }
       .demo-steps { grid-template-columns: 1fr 1fr; }
+      .process-list { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       .loop-arrow, .obj.is-target .target-ring { animation: none; }
@@ -194,7 +214,7 @@
   <a class="skip-link" href="#article">跳至正文</a>
   <header class="topbar"><div class="page nav-inner">
     <a class="brand" href="../../index.html">创享艺苑 <span lang="zh-CN">· 赵子状</span></a>
-    <nav aria-label="页面导航"><a href="../../index.html">主页 ↗</a><a href="../vla-guide/">VLA Guide</a><a href="../../index.html#contact">联系</a></nav>
+    <nav aria-label="页面导航"><a href="../../index.html">主页 ↗</a><a href="../vla-guide/">VLA Guide</a><a href="#services">服务包</a><a href="../../index.html#contact">联系</a></nav>
     <div class="nav-tools"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Theme: Auto. Activate to switch to Light." title="Theme: Auto">Auto</button></div>
   </div></header>
 
@@ -418,12 +438,81 @@
         </ul>
 
         <div class="cta">
-          <h3>想把这样的科普课带到学校、社区或场馆？</h3>
-          <p>创享艺苑提供具身智能科普讲座、互动课程与演示方案，也可以根据场地和听众调整内容。</p>
-          <a href="../../index.html#contact">联系创享艺苑</a>
+          <h3>先读到这里，想把内容带到现场？</h3>
+          <p>讲座、工作坊和系列课程都可以按听众与场地重新组织。具体交付形态与效果衡量见下一节。</p>
+          <a href="#services">查看服务包</a>
         </div>
 
         <p class="sources">资料来源：创享艺苑 VLA Guide；ACT、Diffusion Policy、OpenVLA 官方论文与项目页；Spirit V1.5 官方公开资料。本页为科普示意，动画与数值均为简化表达，不构成任何产品能力承诺。引用资料版权归原作者所有。</p>
+      </div>
+    </section>
+
+    <section class="chapter reveal" id="services" aria-labelledby="services-title">
+      <div class="chapter-index"><b>07</b>DELIVERY</div>
+      <div class="chapter-body">
+        <h2 id="services-title">从一篇科普，到一场能交付的活动</h2>
+        <p>同样的核心内容，可以按听众、场地和目标重新组织。下面三种形态已经在内容层面打通，首期开放少量试点场次，边交付边沉淀可复用的讲稿、任务单与评估题。</p>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <p class="service-meta">讲座 · 60 分钟</p>
+            <h3>科普讲座</h3>
+            <p>适合中学生、社区居民与机构公开日。从“机器人难在哪”讲到 VLA 与评测，含现场演示和问答。</p>
+            <ul class="service-list">
+              <li>定制讲稿与演示脚本</li>
+              <li>现场互动与问答</li>
+              <li>可带走的知识清单</li>
+            </ul>
+          </article>
+          <article class="service-card">
+            <p class="service-meta">工作坊 · 90–120 分钟</p>
+            <h3>互动工作坊</h3>
+            <p>适合小班、社团与教师培训。把页面里的三个小实验变成分组任务，现场完成并点评。</p>
+            <ul class="service-list">
+              <li>主持手册与学生任务单</li>
+              <li>分组实验与展示</li>
+              <li>材料与场地清单</li>
+            </ul>
+          </article>
+          <article class="service-card">
+            <p class="service-meta">系列课 · 4–6 次</p>
+            <h3>系列课程</h3>
+            <p>适合学校社团、研学与场馆长期项目。按年龄和基础分层，从感知、动作到评测逐步推进。</p>
+            <ul class="service-list">
+              <li>课程大纲与逐次教案</li>
+              <li>评估题与结课任务</li>
+              <li>结课复盘报告</li>
+            </ul>
+          </article>
+        </div>
+
+        <h3>怎么落地</h3>
+        <ol class="process-list">
+          <li><b>需求沟通</b><span>听众、场地、目标</span></li>
+          <li><b>内容定制</b><span>案例与难度调整</span></li>
+          <li><b>试讲联调</b><span>设备与流程彩排</span></li>
+          <li><b>现场交付</b><span>讲授、互动与答疑</span></li>
+          <li><b>效果复盘</b><span>记录、反馈与改进</span></li>
+        </ol>
+
+        <h3>效果怎么衡量</h3>
+        <p>每场活动后用一页记录复盘，不只看“讲得热不热闹”，也看听众是否真的理解了什么。首期试点会如实记录，不虚构宣传数据。</p>
+        <div class="metric-grid">
+          <div><b>参与与完成</b><span>到场人数、完整参与率、分组任务完成度。</span></div>
+          <div><b>理解提升</b><span>用 3–5 道前后测题，对比正确率变化。</span></div>
+          <div><b>互动质量</b><span>提问数量与类型、现场演示的参与情况。</span></div>
+          <div><b>后续意向</b><span>教师与组织方反馈、继续课程或推荐的意愿。</span></div>
+        </div>
+
+        <div class="callout"><b>可复用资产：</b>同一套核心内容按场景重组。第二场开始复用讲稿、互动页与评估题，交付成本会逐步下降，效果记录也会越来越完整。</div>
+
+        <div class="cta">
+          <h3>首期开放 3 场试点</h3>
+          <p>优先面向学校、社区与场馆。先做 20 分钟需求沟通，再给出内容方案与报价；单场讲座、工作坊和系列课程均可。</p>
+          <a href="../../index.html#contact">预约试点 / 咨询</a>
+        </div>
+
+        <p class="sources">说明：以上为服务形态与效果评估框架。具体交付内容、报价与时间以双方确认的方案为准；试点效果以每场活动的实际记录为准。</p>
       </div>
     </section>
   </main>
