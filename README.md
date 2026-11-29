@@ -24,8 +24,8 @@ Outfit is served locally under its SIL Open Font License on both hosts. Site nav
 
 ## Current structure
 
-- About: robotics evaluation, VLA, computer vision, and model deployment.
-- Experience: current Robotics End-to-End Model Evaluation Engineer role at Spirit AI, with concise entries for 清华研究院 and 易点云.
+- About: robotics evaluation, Agent engineering, VLA, and model deployment.
+- Experience: current Robotics End-to-End Model Evaluation Engineer role at Spirit AI, now expanding into Agent engineering, with concise entries for 清华研究院 and 易点云.
 - Learning: AI Agent study at Origin School and Origin Night School, plus a 6G and secure-data-flows training programme and its course paper. The course paper is not presented as a published journal article; a separate completion certificate is linked with the personal ID redacted.
 - Research & IP: one paper and four patent records; titles, identifiers, and source links, without author lists or dates.
 - Research & Reproduction: an ongoing Spirit V1.5 study plus ACT, Diffusion Policy, and OpenVLA reading and demo-reproduction entries. Each entry pairs a concise study note and keywords with official project/paper/code links; official demo videos use local poster images and respect the page's playback controls.

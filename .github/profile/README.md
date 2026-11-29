@@ -5,10 +5,10 @@
     </td>
     <td valign="middle">
       <h1>Hi, I'm Zizhuang Zhao</h1>
-      <p><strong>Robotics End-to-End Model Evaluation Engineer at Spirit AI</strong></p>
-      <p lang="zh-CN">专注具身机器人评测与真机验证。</p>
-      <p>Embodied Foundation Models · Vision-Language-Action · Real-Robot Evaluation</p>
-      <p>I connect benchmark design, robot testing, failure analysis, and actionable feedback for model iteration.</p>
+      <p><strong>Robotics End-to-End Model Evaluation Engineer at Spirit AI · Expanding into Agent Engineering</strong></p>
+      <p lang="zh-CN">Agent 工程与机器人评测</p>
+      <p>Agent Engineering · VLA Evaluation · Real-Robot Testing · Reusable Skills</p>
+      <p>I connect benchmark design, robot testing, and failure analysis for model iteration, and build Agent-assisted engineering systems for experiments.</p>
       <p><a href="https://zizhuangzhao.github.io/">🏠 Personal Website</a> &nbsp;·&nbsp; <a href="https://zizhuangzhao.github.io/#experience">🧪 Evaluation Experience</a> &nbsp;·&nbsp; <a href="https://zizhuangzhao.github.io/vla-guide/">📘 VLA Guide</a> &nbsp;·&nbsp; <a href="mailto:zizhuang.zhao@spirit-ai.com">✉️ Email</a></p>
     </td>
   </tr>
@@ -57,9 +57,11 @@ Completed integration checks for catering food-tong models, a printer generaliza
 
 ### 个人简介
 
-我在千寻智能从事机器人端到端模型评测，关注具身大模型与 VLA 在真实任务中的表现。我通过基准设计、真机测试和问题归因，为模型迭代提供依据。
+我在千寻智能从事机器人端到端模型评测，并转向 Agent 工程方向。通过基准设计、真机测试与问题归因支撑模型迭代，同时建设 Agent 辅助的工程系统与可复用工作流。
 
 ### 工作方向
+
+- **Agent 工程：** 自建 Agent Hub 多机器人联调工作台，沉淀可复用 Agent Skills 与自动化流程。
 
 - **评测体系：** 覆盖感知、行动、推理、学习、任务执行、人机交互、鲁棒性、效率、泛化与安全。
 - **跨机器人一致性：** 从任务基准、机器人原子能力到本体硬件检查，分析模型、软件与硬件的表现差异。

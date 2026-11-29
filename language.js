@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const STORAGE_KEY = 'zizhuang-language-v1';
-  const copy = window.__siteLanguageCopy || {};
+  const copy = Object.fromEntries(Object.entries(window.__siteLanguageCopy || {}).map(([key, value]) => [normalized(key), value]));
   const root = document.documentElement;
   const frame = document.querySelector('.site-frame') || document.body;
   const button = document.getElementById('language-toggle');

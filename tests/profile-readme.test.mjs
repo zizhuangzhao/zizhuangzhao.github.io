@@ -18,7 +18,7 @@ test('GitHub profile source presents the owner, work, and maintained project lin
   assert.match(profile, /Task benchmark.*Robot capability.*Hardware check.*Root-cause report/);
   assert.match(profile, /夹爪抖动和位置泛化偏差/);
   const defaultView = profile.split('<details>')[0];
-  assert.deepEqual(defaultView.match(/[\u3400-\u9fff]+/g) || [], ['专注具身机器人评测与真机验证']);
+  assert.deepEqual(defaultView.match(/[\u3400-\u9fff]+/g) || [], ['工程与机器人评测']);
   const shortChinese = profile.match(/<p lang="zh-CN">([^<]+)<\/p>/)?.[1] || '';
   assert.ok([...shortChinese].filter(char => /[\u3400-\u9fff]/.test(char)).length <= 30);
   assert.match(profile, /<summary>中文版<\/summary>/);

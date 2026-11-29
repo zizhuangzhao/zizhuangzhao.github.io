@@ -79,8 +79,8 @@
   "files": [
     {
       "path": "resources/agent-hub/index.html",
-      "bytes": 13286,
-      "sha256": "8a477ff0da1c1a4e2bd92e4234b1edf7fed8a4ade3b43590f506059c736f45af"
+      "bytes": 13281,
+      "sha256": "629997dfbbf9e03abb7bfc62bbd7a8e5b26eccc6cd89b9852adde484c866c403"
     },
     {
       "path": "resources/ai-network-learning.html",

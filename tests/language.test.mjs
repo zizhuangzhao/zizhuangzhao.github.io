@@ -49,7 +49,7 @@ function page({saved = storage(), blocked = false} = {}) {
   const role = new Element('strong', {}, 'Robotics End-to-End Model Evaluation Engineer');
   const specialty = new Element('strong', {}, 'VLA evaluation benchmarks, simulation, and real-robot testing');
   const guide = new Element('a', {href: 'resources/vla-guide/'}, 'VLA knowledge base');
-  const intro = new Element('p', {}, 'I am a ', role, ' at ', anchor, '. I work on ', specialty, ', connecting test execution with metrics, failure analysis, and feedback for model iteration. Alongside this work, I develop Bash scripts and reusable engineering workflows, and explore Agent Skills to support experiments. I maintain a ', guide, ' and organize collaborative innovation and volunteer initiatives.');
+  const intro = new Element('p', {}, 'I am a ', role, ' at ', anchor, ', now expanding into ', new Element('strong', {}, 'Agent engineering'), '. I work on ', specialty, ', connecting test execution with metrics, failure analysis, and feedback for model iteration. Alongside evaluation, I build ', new Element('strong', {}, 'Agent-assisted engineering systems'), ' — the Agent Hub multi-robot commissioning cockpit, reusable Skills, and automation across telemetry, logs, and configuration recovery. I maintain a ', guide, ' and organize collaborative innovation and volunteer initiatives.');
   const originalChinese = new Element('p', {lang: 'zh-CN'}, '知识库');
   const navigation = new Element('nav', {'aria-label': 'Main navigation'}, new Element('a', {href: '#experience'}, 'Experience'));
   const theme = new Element('button', {'aria-label': 'Theme: Auto. Activate to switch to Light.', title: 'Theme: Auto'}, 'Auto');
@@ -169,7 +169,7 @@ test('all pages wire one language control after the early initializer, and allow
     const html = read(name);
     assert.equal((html.match(/id="language-toggle"/g) || []).length, 1, `${name}: exactly one toggle`);
     assert.ok(html.indexOf('src="language-init.js"') < html.indexOf('rel="stylesheet"'), `${name}: restore language before stylesheets`);
-    assert.ok(html.indexOf('src="language-copy.js') < html.indexOf('src="language.js"'), `${name}: load dictionary first`);
+    assert.ok(html.indexOf('src="language-copy.js') < html.indexOf('src="language.js'), `${name}: load dictionary first`);
     assert.doesNotMatch(html, /class="[^"]*\bnotranslate\b|translate="no"|name="google"\s+content="notranslate"/);
   }
 });
@@ -178,12 +178,12 @@ test('full evaluation copy follows the selected language, with only a short Chin
   const styles = read('style.css');
   const page = read('index.html');
   assert.match(styles, /html:not\(\[data-language="zh"\]\)\s+\[lang="zh-CN"\]:not\(\.profile-zh-brief\):not\(\.media-original\)\s*\{\s*display:\s*none;\s*\}/);
-  assert.match(styles, /html\[data-language="zh"\]\s*:is\([^}]*\.paired-en[^}]*\)\s*\{\s*display:\s*none;\s*\}/);
+  assert.match(styles, /html\[data-language="zh"\]\s*:is\([^}]*\.paired-en[^}]*\):not\(\.profile-zh-brief\)\s*\{\s*display:\s*none;\s*\}/);
   assert.match(styles, /html:not\(\[data-language="zh"\]\)\s*:is\([^}]*\.case-summary\[lang="zh-CN"\][^}]*\)\s*\{\s*display:\s*none;\s*\}/);
   assert.match(page, /class="case-summary" lang="zh-CN"/);
   assert.match(page, /class="learning-summary" lang="zh-CN"/);
   assert.match(page, /class="project-summary" lang="zh-CN"/);
-  assert.match(page, /class="bilingual-context profile-zh-brief" lang="zh-CN">专注具身机器人评测与真机验证。/);
+  assert.match(page, /class="bilingual-context profile-zh-brief" lang="zh-CN">Agent 工程与机器人评测，专注 VLA 评测、真机验证与 Agent 工作流。/);
 });
 
 test('Media & Stories switches source names while keeping original titles and destinations visible', () => {
