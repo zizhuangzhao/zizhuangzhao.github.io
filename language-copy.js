@@ -115,6 +115,7 @@
     'DETAILED PROFILE': '详细介绍',
     "I studied Computer Science and Technology at Shanxi Institute of Technology (山西工学院). My experience also includes founding Chuangxiang Yiyuan (创享艺苑), participating in innovation competitions, and leading social practice projects. My interests include digital culture, community service, running, and the outdoors.": "毕业于山西工学院计算机科学与技术专业。创立创享艺苑，参与科创竞赛并组织社会实践。个人兴趣包括数字文化、社区服务、跑步与户外活动。",
     'CURRENT ROLE': '目前工作',
+    'Previous experience': '过往经历',
     'I work across robotics evaluation and Agent engineering. My evaluation work covers end-to-end test design, cross-robot comparison, bimanual real-robot testing, and failure analysis, turning repeatable runs into traceable evidence for model iteration. Alongside it, I build the engineering layer for experiments: the Agent Hub commissioning cockpit, reusable Agent Skills, and automation that links agents with telemetry, logs, and recovery workflows.': '我的工作横跨机器人评测与 Agent 工程：评测侧覆盖端到端测试设计、跨机器人对比、双臂真机测试与失效分析，将可重复的测试转化为支持模型迭代的可追溯证据；工程侧建设 Agent Hub 联调工作台、可复用 Agent Skills，以及连接 Agent、遥测、日志与配置恢复的自动化流程。',
     'ELM evaluation framework.': '具身大模型评测体系。',
     'Build end-to-end evaluation across perception, action, reasoning, learning, task execution, interaction, robustness, efficiency, generalization, and safety, with humanoid-specific test cases and benchmarks.': '围绕感知、行动、推理、学习、任务执行、人机交互、鲁棒性、效率、泛化与安全十个维度搭建端到端评测，设计人形机器人专项用例与基准测试集。',
