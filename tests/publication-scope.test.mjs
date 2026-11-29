@@ -67,7 +67,9 @@ test('research portfolio separates the two robotics projects and discloses offic
   assert.match(experience, /catering food-tong tasks, printer generalization, and snack-rack scenarios/i);
   const games = experience.split('<article>')[1].split('</article>')[0];
   assert.doesNotMatch(games, /coffee preparation/i);
-  assert.match(page, /<summary><span class="when-closed">Show more/);
+  assert.doesNotMatch(research, /<details/);
+  assert.match(research, /Diffusion Policy: Visuomotor Policy Learning via Action Diffusion/);
+  assert.match(research, /OpenVLA: An Open-Source Vision-Language-Action Model/);
   assert.match(research, /assets\/research\/spirit-v1-5-demo\.mp4/);
   assert.match(research, /href="https:\/\/github\.com\/Spirit-AI-Team\/spirit-v1\.5"[^>]*>Official GitHub/);
   for (const name of ['act-demo.mp4', 'diffusion-policy-demo.mp4', 'openvla-demo.mp4']) {

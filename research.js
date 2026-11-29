@@ -27,6 +27,5 @@
   }, { threshold: .12 });
   videos.forEach(video => observer.observe(video));
   toggle.addEventListener('click', () => { paused = !paused; update(); });
-  document.querySelectorAll('.paper-more').forEach(details => details.addEventListener('toggle', update));
   preference.addEventListener?.('change', event => { paused = event.matches; update(); });
 })();
