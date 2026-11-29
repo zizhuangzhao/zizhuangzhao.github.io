@@ -34,10 +34,14 @@ ROOT_FILES = frozenset({
     "theme-init.js", "theme.js", "xiaoyi-config.js", "xiaoyi-engine.js",
     "xiaoyi.css", "xiaoyi.js",
 })
-PDF_FILES = frozenset({
+SOURCE_PDF_FILES = frozenset({
     "assets/documents/chuangxiang-business-model.pdf",
     "assets/documents/6g-data-flows-embodied-ai-course-paper.pdf",
 })
+GENERATED_PDF_FILES = frozenset({
+    "assets/documents/robotics-explainer-service-proposal.pdf",
+})
+PDF_FILES = SOURCE_PDF_FILES | GENERATED_PDF_FILES
 NOTICES = frozenset({
     "assets/fonts/OFL-Outfit.txt", "assets/fonts/SOURCES.md",
     "assets/research/SOURCES.md", "resources/README.md",
@@ -133,8 +137,10 @@ def check_manifests(files: dict[str, bytes]) -> None:
     documents = json.loads(files["assets/documents/manifest.json"])["documents"]
     documented = {"assets/documents/" + item["publicFile"] for item in documents}
     actual = {name for name in files if PurePosixPath(name).suffix.lower() == ".pdf"}
-    if documented != PDF_FILES or actual != PDF_FILES or len(documents) != len(PDF_FILES):
-        raise BuildError("The public PDF set differs from the two approved documents")
+    if documented != SOURCE_PDF_FILES or len(documents) != len(SOURCE_PDF_FILES):
+        raise BuildError("The source document manifest differs from the approved sources")
+    if actual != PDF_FILES:
+        raise BuildError("The public PDF set differs from the approved documents")
     for item in documents:
         name = "assets/documents/" + item["publicFile"]
         raw = files[name]

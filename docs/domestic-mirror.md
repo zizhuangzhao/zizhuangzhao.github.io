@@ -14,7 +14,7 @@ GitHub Pages 的 Settings → Pages 保持当前 `main` 根目录分支发布配
 
 ## 公开范围和验证
 
-`python3 scripts/build-public-site.py` 构建 `dist/`。仅 Git 已跟踪且明确允许的网页、脚本、图片、字体、数据和学习资料进入产物。排除后端、测试、工具、原始相册、工作文档、Office 附件与认证目录；PDF 仅保留原先批准的两份。构建检查资源清单、PDF 哈希、网页链接、片段和敏感内容，拒绝符号链接。`release.json` 记录当前提交和文件 SHA-256，不包含密钥。
+`python3 scripts/build-public-site.py` 构建 `dist/`。仅 Git 已跟踪且明确允许的网页、脚本、图片、字体、数据和学习资料进入产物。排除后端、测试、工具、原始相册、工作文档、Office 附件与认证目录；PDF 保留两份已批准来源文件与一份生成的科普服务方案。构建检查资源清单、PDF 哈希、网页链接、片段和敏感内容，拒绝符号链接。`release.json` 记录当前提交和文件 SHA-256，不包含密钥。
 
 本地验证：
 

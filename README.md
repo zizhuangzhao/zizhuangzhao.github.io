@@ -20,7 +20,7 @@ Then open `http://localhost:8000/`.
 
 The `Verify and sync website mirrors` GitHub Actions workflow builds one reviewed public artifact from each `main` push and verifies the GitHub Pages copy and the optional Tencent CloudBase copy separately. The mirror is enabled through repository Secrets and Variables, never through checked-in credentials. See [deployment and maintenance](docs/domestic-mirror.md) for setup, account limits, credential renewal, and file-withdrawal safeguards. A skipped deployment is reported as **NOT DEPLOYED**.
 
-Outfit is served locally under its SIL Open Font License on both hosts. Site navigation and Xiaoyi's references to this site's published resources follow the current host; third-party sources stay external. Public artifacts exclude Office documents, private originals, backend source, and credentials. Only the two owner-approved PDFs are included. A generated `release.json` and full byte/hash checks establish which commit the mirror serves; they do not guarantee connectivity from every campus network.
+Outfit is served locally under its SIL Open Font License on both hosts. Site navigation and Xiaoyi's references to this site's published resources follow the current host; third-party sources stay external. Public artifacts exclude Office documents, private originals, backend source, and credentials. Two owner-approved source PDFs plus one generated robotics service one-pager are included. A generated `release.json` and full byte/hash checks establish which commit the mirror serves; they do not guarantee connectivity from every campus network.
 
 ## Current structure
 

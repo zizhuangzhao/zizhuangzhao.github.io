@@ -7,6 +7,7 @@ zizhuang01.jpg
 *.pdf
 !assets/documents/chuangxiang-business-model.pdf
 !assets/documents/6g-data-flows-embodied-ai-course-paper.pdf
+!assets/documents/robotics-explainer-service-proposal.pdf
 preview*.jpg
 .DS_Store
 Work_experience/

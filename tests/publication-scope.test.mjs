@@ -20,8 +20,9 @@ test('public pages and Xiaoyi sources exclude Office attachments', () => {
 test('publication files and synchronization allowlist contain only the retained PDFs', () => {
   const manifest = JSON.parse(read('assets/documents/manifest.json'));
   const allowed = ['6g-data-flows-embodied-ai-course-paper.pdf', 'chuangxiang-business-model.pdf'];
+  const generated = 'robotics-explainer-service-proposal.pdf';
   assert.deepEqual(manifest.documents.map(item => item.publicFile).sort(), allowed);
-  assert.deepEqual(fs.readdirSync(new URL('assets/documents/', root)).filter(name => name !== 'manifest.json').sort(), allowed);
+  assert.deepEqual(fs.readdirSync(new URL('assets/documents/', root)).filter(name => name !== 'manifest.json').sort(), [...allowed, generated].sort());
   const allowlist = read('scripts/sync-public-documents.py').match(/ALLOWLIST = \(([\s\S]*?)\n\)/)[1];
   assert.doesNotMatch(allowlist, /\.(docx|pptx?)/i);
   assert.match(read('.gitignore'), /^\*\.pptx$/m);

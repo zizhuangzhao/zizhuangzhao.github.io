@@ -93,7 +93,7 @@
     .task-buttons button:hover, .quiz-option:hover { border-color: var(--accent); }
     .task-buttons button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
     html[data-theme="dark"] .task-buttons button[aria-pressed="true"],
-    html[data-theme="dark"] .cta a { color: #08211a; }
+    html[data-theme="dark"] .cta a:not(.secondary) { color: #08211a; }
     .demo-stage { position: relative; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); overflow: hidden; }
     .demo-stage svg { display: block; width: 100%; height: auto; }
     .demo-caption { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; padding: 10px 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
@@ -168,8 +168,10 @@
     .cta { margin-top: 28px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(150deg, var(--accent-soft), var(--paper)); }
     .cta h3 { margin: 0 0 8px; }
     .cta p { margin: 0 0 12px; font-size: 14px; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .cta a { display: inline-block; padding: 9px 16px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 13px; text-decoration: none; }
     .cta a:hover { text-decoration: none; opacity: .9; }
+    .cta a.secondary { border: 1px solid var(--accent); background: transparent; color: var(--accent); }
     .sources { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.8; }
     .sources a { color: var(--blue); }
     .reveal { transition: opacity .5s ease, transform .5s ease; }
@@ -509,7 +511,10 @@
         <div class="cta">
           <h3>首期开放 3 场试点</h3>
           <p>优先面向学校、社区与场馆。先做 20 分钟需求沟通，再给出内容方案与报价；单场讲座、工作坊和系列课程均可。</p>
-          <a href="../../index.html#contact">预约试点 / 咨询</a>
+          <div class="cta-actions">
+            <a href="../../index.html#contact">预约试点 / 咨询</a>
+            <a class="secondary" href="../../assets/documents/robotics-explainer-service-proposal.pdf" target="_blank" rel="noopener noreferrer">下载一页式服务方案 · PDF ↗</a>
+          </div>
         </div>
 
         <p class="sources">说明：以上为服务形态与效果评估框架。具体交付内容、报价与时间以双方确认的方案为准；试点效果以每场活动的实际记录为准。</p>

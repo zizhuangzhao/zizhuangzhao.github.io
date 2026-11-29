@@ -80,6 +80,7 @@ test('public artifact keeps the complete local site, contacts and exact manifest
   assert.deepEqual(names.filter(name => name.endsWith('.pdf')), [
     'assets/documents/6g-data-flows-embodied-ai-course-paper.pdf',
     'assets/documents/chuangxiang-business-model.pdf',
+    'assets/documents/robotics-explainer-service-proposal.pdf',
   ]);
   assert.doesNotMatch(names.join('\n'), /\.(?:docx?|pptx?)$/im);
   const index = fs.readFileSync(path.join(output, 'index.html'), 'utf8');
