@@ -241,7 +241,6 @@
     'Model Deployment & Evaluation': '模型部署与评测',
     'Local model deployment and evaluation on Linux and macOS, including environment setup, debugging, and version comparison with KTransformers and SGLang.': '在 Linux 与 macOS 环境开展本地模型部署与评测，涉及环境配置、问题调试与版本比较，使用 KTransformers、SGLang 等工具。',
     'More explorations': '更多探索',
-    'Additional work': '其他探索',
     'Non-verbal behavior analysis and decision support; cultural data organization for the Yungang Grottoes; audio preprocessing and feature extraction; MNIST digit recognition; an SSM-based fire safety learning system; and STM32 development.': '还曾探索非语言行为分析与辅助决策、云冈石窟文化数据整理、音频预处理与特征提取、MNIST 数字识别、基于 SSM 的消防安全学习系统，以及 STM32 开发。',
     'RESEARCH & INTELLECTUAL PROPERTY': '研究与知识产权',
     'Research & IP': '研究与知识产权',
