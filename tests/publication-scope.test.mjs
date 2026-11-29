@@ -76,3 +76,13 @@ test('research portfolio separates the two robotics projects and discloses offic
   assert.doesNotMatch(research, /Reproduction Plan|candidates, not completed results|PHASE [123]/);
   assert.match(read('assets/research/SOURCES.md'), /not demonstrations produced by the portfolio owner/);
 });
+
+test('Agent Hub project and the 6G certificate stay public without exposing internal details', () => {
+  const page = read('index.html');
+  const learning = page.slice(page.indexOf('id="learning"'), page.indexOf('id="projects"'));
+  assert.match(learning, /href="assets\/research\/6g-training-certificate\.webp" target="_blank" rel="noopener noreferrer"[^>]*>Completion certificate · personal ID and QR redacted/);
+  const projects = page.slice(page.indexOf('id="projects"'), page.indexOf('id="research"'));
+  assert.match(projects, /Agent Hub · Robot Commissioning Workbench/);
+  assert.match(projects, /只读采集、按需起停与分级令牌权限/);
+  assert.doesNotMatch(projects, /192\.168\.|WB_TOKEN|gitlab\.i\.spirit-ai\.com/);
+});

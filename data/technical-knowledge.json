@@ -1383,7 +1383,7 @@
         "6G & Secure Data Flows"
       ],
       "summary": "赵子状参加 6G 与数据要素安全跨境流动高级研修班，并撰写《6G时代数据要素安全流通赋能具身智能》研修论文。",
-      "details": "论文结合机器人模型评测，梳理测试数据分级分类、全生命周期治理与隐私保护联合评测，讨论数据质量、安全与受控流通的关系。该材料为研修期间的方法探索，未作为已发表期刊论文或结业证书展示；材料未提供大样本实证或经验证的性能提升与部署结果。",
+      "details": "论文结合机器人模型评测，梳理测试数据分级分类、全生命周期治理与隐私保护联合评测，讨论数据质量、安全与受控流通的关系。该材料为研修期间的方法探索，未作为已发表期刊论文展示；材料未提供大样本实证或经验证的性能提升与部署结果。结业证书作为单独材料提供，已隐去身份证号，不等同于论文发表或部署验证。",
       "website": "https://zhaozizhuang666.github.io/assets/documents/6g-data-flows-embodied-ai-course-paper.pdf",
       "urlType": "source",
       "sourceLocation": "本人提供的研修论文 · 封面、研究框架与局限性",
@@ -1467,6 +1467,30 @@
         "工程实践",
         "个人工程能力",
         "脚本与SOP"
+      ],
+      "urlType": "source"
+    },
+    {
+      "id": "profile-agent-hub",
+      "name": "Agent Hub · 机器人联调工作台",
+      "aliases": [
+        "Agent Hub",
+        "Agent联调工作台",
+        "机器人联调工作台",
+        "联调工作台",
+        "多机联调",
+        "MOZ1 联调",
+        "robot workbench"
+      ],
+      "summary": "赵子状自建面向 MOZ1 双机器人联调的轻量化工作台，把运行状态、Agent 对话、VLM 照片、日志、功耗、电池与 ROS 相机画面汇集到一个网页，支持多人远程协同查看。",
+      "details": "工作台以单一服务作为机器人访问入口，浏览器不直接连接机器人；采集流全部只读，并按“总开关、单流开关、是否有人查看”三个条件按需起停，页面离开后远端采集进程自行退出，机器人端保持零常驻。权限分为完整与只读两档，令牌由服务端校验。工程改造还包括避免容器列表触发镜像层扫描、将对话读取改为增量方式，使八条采集流全开时的负载保持在较低水平。公开介绍不包含内网地址、访问令牌、设备路径或内部仓库信息。",
+      "website": "https://zhaozizhuang666.github.io/#projects",
+      "sourceLocation": "个人主页 · Projects & Explorations · Agent Hub；本人提供的项目汇报与架构说明",
+      "sourceType": "owner-provided-project-material",
+      "topics": [
+        "Agent Hub",
+        "机器人联调工作台",
+        "多机联调"
       ],
       "urlType": "source"
     },

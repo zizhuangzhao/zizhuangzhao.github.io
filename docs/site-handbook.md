@@ -64,7 +64,7 @@ These are static learning resources, not validated deployment results. Xiaoyi in
 The two published documents are:
 
 - [business model · PDF](../assets/documents/chuangxiang-business-model.pdf).
-- [6G course paper · PDF](../assets/documents/6g-data-flows-embodied-ai-course-paper.pdf), **《6G时代数据要素安全流通赋能具身智能》**. It records advanced-training study and a proposed research framework; it is not a published journal article, completion certificate, or evidence of validated deployment. The published journal article remains a separate Research & IP record linked to its DOI.
+- [6G course paper · PDF](../assets/documents/6g-data-flows-embodied-ai-course-paper.pdf), **《6G时代数据要素安全流通赋能具身智能》**. It records advanced-training study and a proposed research framework; it is not a published journal article or evidence of validated deployment. A separate [completion certificate](../assets/research/6g-training-certificate.webp) is available with the personal ID redacted. The published journal article remains a separate Research & IP record linked to its DOI.
 
 ## 5. External AI websites
 

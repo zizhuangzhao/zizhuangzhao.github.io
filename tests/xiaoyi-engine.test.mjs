@@ -84,7 +84,7 @@ test('personal course materials override profile and competition menus with accu
     assert.equal(server.records[0].sourceType, result.sources[0].sourceType);
   }
   const course = make().reply('6G研修论文介绍');
-  assert.match(course.text, /未作为已发表期刊论文或结业证书展示/);
+  assert.match(course.text, /未作为已发表期刊论文展示/);
 });
 
 test('portfolio research and engineering questions cite ongoing personal practice without claiming completed reproduction', () => {

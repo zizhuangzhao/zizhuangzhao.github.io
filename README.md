@@ -26,10 +26,10 @@ Outfit is served locally under its SIL Open Font License on both hosts. Site nav
 
 - About: robotics evaluation, VLA, computer vision, and model deployment.
 - Experience: current Robotics End-to-End Model Evaluation Engineer role at Spirit AI, with concise entries for 清华研究院 and 易点云.
-- Learning: AI Agent study at Origin School and Origin Night School, plus a 6G and secure-data-flows training programme and its course paper. The course paper is not presented as a published journal article or completion certificate.
+- Learning: AI Agent study at Origin School and Origin Night School, plus a 6G and secure-data-flows training programme and its course paper. The course paper is not presented as a published journal article; a separate completion certificate is linked with the personal ID redacted.
 - Research & IP: one paper and four patent records; titles, identifiers, and source links, without author lists or dates.
 - Research & Reproduction: an ongoing Spirit V1.5 study plus ACT, Diffusion Policy, and OpenVLA reading and demo-reproduction entries. Each entry pairs a concise study note and keywords with official project/paper/code links; official demo videos use local poster images and respect the page's playback controls.
-- Projects: VLA Guide, intelligent parcel robot, steel surface defect detection, and model deployment explorations.
+- Projects: VLA Guide, an Agent Hub multi-robot commissioning workbench, intelligent parcel robot, steel surface defect detection, and model deployment explorations.
 - Community: Chuangxiang Yiyuan, Youyu social practice, volunteering, and event coordination, with proposed embodied-intelligence and AI Agent/Skill directions.
 - Media: selected public reports and project stories from 2024–2026, linked to their original pages or a stable official-account search entry.
 - Knowledge Library: searchable competition and journal directories, plus VLA, AI networking and banking LLM learning resources.
@@ -77,7 +77,7 @@ The automated suite covers retrieval and conversation contracts, memory-stream c
 The original CV and other working documents stay local. Two owner-authorized public PDF documents are available across Learning and Community:
 
 - Business material: [business model · PDF](assets/documents/chuangxiang-business-model.pdf).
-- Training material: [6G course paper · PDF](assets/documents/6g-data-flows-embodied-ai-course-paper.pdf), **《6G时代数据要素安全流通赋能具身智能》**. This is a course paper from advanced training, not a published journal article, a completion certificate, or evidence of validated deployment.
+- Training material: [6G course paper · PDF](assets/documents/6g-data-flows-embodied-ai-course-paper.pdf), **《6G时代数据要素安全流通赋能具身智能》**. This is a course paper from advanced training, not a published journal article or evidence of validated deployment. The separate completion certificate is linked with the personal ID redacted.
 
 The page uses the blue, black, white, and light-gray visual system requested by the owner; it does not use the earlier green palette.
 

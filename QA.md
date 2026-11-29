@@ -1,5 +1,13 @@
 # Release evaluation
 
+## Agent Hub project and 6G certificate — 2026-11-29
+
+This update adds the Agent Hub multi-robot commissioning workbench to Projects & Explorations and restores the redacted 6G advanced-training completion certificate link. The handbook, README and Xiaoyi knowledge now distinguish the course paper from the separate certificate.
+
+- Round 1 — local contracts: `node --test tests/*.test.mjs` passed **236/236** with no failures or skips. The updated publication-scope test checks the certificate destination and the Agent Hub entry while rejecting internal addresses, tokens and repository names. JavaScript syntax checks, JSON parsing and `git diff --check` pass. The learning-resource audit checks **93 manifest files, 82 HTML pages, 7,922 local references and 778 anchors**.
+- Round 2 — public artifact: `scripts/build-public-site.py` produces **343 files** and checks **85 HTML pages, 8,449 local references and 808 anchors**. The certificate image is present in the artifact, and the internal `Agent hub/` working folder is excluded.
+- Publication: this commit is pushed as a fast-forward update to `main`; the existing workflow verifies GitHub Pages and the CloudBase mirror separately. Deployment status is taken from that run rather than assumed.
+
 ## Dual-host release — 2026-11-08
 
 The CloudBase mirror and the existing GitHub Pages branch publisher now serve the same reviewed public site. Outfit is hosted locally, and Xiaoyi's references to this site's resources follow the current host. Only tracked, allowlisted public files enter the mirror artifact. Office documents, private sources, credentials and unapproved PDFs remain excluded.
