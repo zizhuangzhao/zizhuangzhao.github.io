@@ -71,13 +71,12 @@
     search: document.getElementById('search'),
     sort: document.getElementById('sort'),
     clear: document.getElementById('clear-filters'),
-    snapshotTotal: document.getElementById('snapshot-total'),
-    snapshotVideos: document.getElementById('snapshot-videos'),
-    snapshotEnv: document.getElementById('snapshot-env'),
-    snapshotOutcomes: document.getElementById('snapshot-outcomes'),
-    snapshotDate: document.getElementById('snapshot-date'),
-    snapshotCommit: document.getElementById('snapshot-commit'),
-    notesDate: document.getElementById('notes-date'),
+    radarTotal: document.getElementById('radar-total'),
+    radarSim: document.getElementById('radar-sim'),
+    radarHardware: document.getElementById('radar-hardware'),
+    radarSuccess: document.getElementById('radar-success'),
+    footerDate: document.getElementById('footer-date'),
+    footerCommit: document.getElementById('footer-commit'),
   };
 
   const el = (tag, className, text) => {
@@ -170,37 +169,34 @@
 
   const filtered = () => (state.data ? state.data.entries.filter(matches).sort(compare) : []);
 
-  const renderSnapshot = data => {
+  const renderRadar = data => {
     const stats = data.stats || {};
     const meta = data.meta || {};
     const outcomes = stats.outcomes || {};
-    refs.snapshotTotal.textContent = formatNumber(stats.total);
-    refs.snapshotVideos.textContent = formatNumber(stats.videos);
-    refs.snapshotEnv.textContent = `${formatNumber(stats.simulation)} / ${formatNumber(stats.hardware)}`;
-    refs.snapshotOutcomes.textContent = `${formatNumber(outcomes.success)} / ${formatNumber(outcomes.partial)} / ${formatNumber(outcomes.unknown)}`;
+    refs.radarTotal.textContent = formatNumber(stats.total);
+    refs.radarSim.textContent = formatNumber(stats.simulation);
+    refs.radarHardware.textContent = formatNumber(stats.hardware);
+    refs.radarSuccess.textContent = formatNumber(outcomes.success);
     const date = String(meta.source_checked || meta.generated_at || '').slice(0, 10);
-    if (date) {
-      refs.snapshotDate.textContent = date;
-      refs.notesDate.textContent = date;
-      refs.notesDate.setAttribute('datetime', date);
-    }
-    refs.snapshotCommit.textContent = String(meta.source_commit || '').slice(0, 7) || '—';
+    if (date) refs.footerDate.textContent = date;
+    refs.footerCommit.textContent = String(meta.source_commit || '').slice(0, 7) || '—';
   };
 
   const renderStats = data => {
     const stats = data.stats || {};
     const outcomes = stats.outcomes || {};
     const items = [
-      [formatNumber(stats.total), '条公开记录'],
-      [formatNumber(stats.videos), `演示视频 · ${formatNumber(stats.projects)} 个项目`],
-      [`${formatNumber(stats.simulation)} / ${formatNumber(stats.hardware)}`, '仿真 / 真机'],
-      [formatNumber(outcomes.success), `作者报告成功 · ${formatNumber(outcomes.partial)} 部分完成`],
+      [formatNumber(stats.total), 'RECORDS / 记录'],
+      [formatNumber(stats.videos), 'DEMOS / 演示'],
+      [formatNumber(stats.simulation), 'SIM / 仿真'],
+      [formatNumber(stats.hardware), 'HARDWARE / 真机'],
+      [formatNumber(outcomes.success), 'SUCCESS / 成功'],
     ];
     refs.stats.replaceChildren(
       ...items.map(([value, label]) => {
-        const card = el('div', 'stat');
-        card.append(el('strong', '', value), el('span', '', label));
-        return card;
+        const cell = el('div', 'tick');
+        cell.append(el('strong', '', value), el('span', '', label));
+        return cell;
       })
     );
   };
@@ -218,17 +214,23 @@
         const main = el('div', 'lead-main');
         main.append(link(entry.url, entry.name_zh, ''), el('p', '', `${entry.author || '作者未标注'} · ${platformLabel(entry.platform)} · ${(entry.environment || []).map(envLabel).join(' / ') || kindLabel(entry.kind)}`));
         const score = el('div', 'lead-score');
-        score.append(el('strong', '', formatScore(heat.score)), el('span', '', `${formatNumber(heat.count)} 赞`));
+        const bar = el('span', 'lead-bar');
+        const fill = el('i');
+        fill.style.width = `${Math.max(0, Math.min(100, Number(heat.score) || 0))}%`;
+        bar.append(fill);
+        score.append(el('strong', '', formatScore(heat.score)), el('span', '', `${formatNumber(heat.count)} 赞`), bar);
         item.append(main, score);
         return item;
       })
     );
   };
 
-  const card = entry => {
+  const card = (entry, index = 0) => {
     const heat = heatOf(entry);
     const score = Number(heat?.score);
     const article = el('article', 'record-card');
+    article.dataset.env = (entry.environment || [])[0] || 'other';
+    article.style.setProperty('--i', String(index));
     const top = el('div', 'record-top');
     top.append(
       el('span', 'record-rank', heat?.rank ? `#${String(heat.rank).padStart(2, '0')}` : '—'),
@@ -283,11 +285,11 @@
     if (!state.data) return;
     const entries = filtered();
     const visible = entries.slice(0, state.limit);
-    refs.grid.replaceChildren(...visible.map(card));
-    refs.resultCount.textContent = `${formatNumber(entries.length)} 条记录 · 显示 ${formatNumber(visible.length)} 条`;
+    refs.grid.replaceChildren(...visible.map((entry, index) => card(entry, index)));
+    refs.resultCount.textContent = `${formatNumber(entries.length)} MATCH · ${formatNumber(visible.length)} SHOWN`;
     refs.empty.hidden = entries.length > 0;
     refs.loadMore.hidden = entries.length <= state.limit;
-    refs.loadMore.textContent = `加载更多（剩余 ${formatNumber(Math.max(0, entries.length - state.limit))} 条）`;
+    refs.loadMore.textContent = `LOAD MORE · ${formatNumber(Math.max(0, entries.length - state.limit))}`;
     refs.clear.hidden = !hasFilters();
     updateChips();
   };
@@ -328,10 +330,10 @@
 
   const load = async () => {
     try {
-      const response = await fetch('data.json?v=20261216-01', { cache: 'no-cache' });
+      const response = await fetch('data.json?v=20261216-02', { cache: 'no-cache' });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       state.data = await response.json();
-      renderSnapshot(state.data);
+      renderRadar(state.data);
       renderStats(state.data);
       renderLeaderboard(state.data.entries || []);
       bind();

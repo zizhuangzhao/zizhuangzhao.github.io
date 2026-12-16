@@ -135,8 +135,8 @@
     },
     {
       "path": "resources/skydive-robotics/dashboard.js",
-      "bytes": 12941,
-      "sha256": "f94b4dd665e1b692f800a67ada0009f9f4dd10ac2808100e2eb50866f18c6230"
+      "bytes": 12868,
+      "sha256": "2bbb159f0e71d9c0a37edb6b143c36978402ac9651468908841d2aa750ca365d"
     },
     {
       "path": "resources/skydive-robotics/data.json",
@@ -145,8 +145,8 @@
     },
     {
       "path": "resources/skydive-robotics/index.html",
-      "bytes": 24551,
-      "sha256": "c45f362d6ff4e1e4290bf483a3a1ace72d5688987354011918d0425047c8f884"
+      "bytes": 27167,
+      "sha256": "4b61ed1b7c4af1062cde362f8b651c035bad8ab3a83827f15891f423af5e8005"
     },
     {
       "path": "resources/vla-guide/404.html",

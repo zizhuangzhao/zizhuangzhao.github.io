@@ -5,121 +5,157 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="把 Awesome Skydive Robotics 的 104 条公开机器人演示、项目与失败记录整理成可筛选看板，按仿真/真机、本体形态、任务和结果分类。">
-  <meta name="theme-color" content="#fbf8f2">
+  <meta name="description" content="Skydive 机器人项目看板：104 条公开演示、项目与失败记录，按仿真/真机、本体形态、任务和作者报告的结果筛选。">
+  <meta name="theme-color" content="#0a1014">
   <script src="../../scroll-init.js?v=20261105-reset2"></script>
   <script src="../../theme-init.js?v=20261105-reset2"></script>
-  <title>Skydive 机器人项目看板｜公开演示与失败记录 · 创享艺苑</title>
+  <title>Skydive 机器人项目看板｜创享艺苑</title>
   <link rel="icon" type="image/png" href="../../assets/favicon.png?v=rounded-3">
   <link rel="stylesheet" href="../../style.css?v=20261129-agent-layout2">
   <script src="../../theme.js" defer></script>
   <script src="../../disclosures.js?v=20261108-hover-intent1" defer></script>
-  <script src="dashboard.js?v=20261216-01" defer></script>
+  <script src="dashboard.js?v=20261216-02" defer></script>
   <style>
     :root {
-      --paper: #fbf8f2;
-      --paper-2: #f5efe4;
-      --ink: #1d2429;
+      --paper: #f4efe5;
+      --panel: #fffaf1;
+      --ink: #141b20;
       --body: #3e474d;
-      --muted: #737c82;
-      --line: #e3dbcb;
-      --accent: #166b57;
-      --accent-soft: #dcefe7;
-      --warm: #c26a1b;
-      --warm-soft: #f7e6d2;
+      --muted: #5f686f;
+      --line: #d8cdbb;
+      --signal: #0f8a68;
+      --signal-bright: #17b98a;
+      --alert: #c25a1c;
       --blue: #2f6fb0;
-      --shadow: 0 18px 48px rgba(29, 36, 41, .08);
+      --console: #0a1014;
+      --console-2: #0f1a20;
+      --console-line: #23323a;
+      --console-text: #d8e6df;
     }
     html[data-theme="dark"] {
-      --paper: #10151a;
-      --paper-2: #171e25;
+      --paper: #0a0f13;
+      --panel: #101820;
       --ink: #f1ece2;
       --body: #c4cdd5;
       --muted: #8d99a5;
-      --line: #2b343d;
-      --accent: #63c7a8;
-      --accent-soft: #17332b;
-      --warm: #e0a35c;
-      --warm-soft: #33261a;
+      --line: #26313a;
+      --signal: #7ef0c4;
+      --signal-bright: #a7ffdb;
+      --alert: #ff9a5c;
       --blue: #7fb4ea;
-      --shadow: 0 18px 48px rgba(0, 0, 0, .35);
     }
+    * { box-sizing: border-box; }
     html, body { background: var(--paper); color: var(--body); }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
-    .topbar { background: color-mix(in srgb, var(--paper) 90%, transparent); }
-    .brand span { color: var(--muted); }
-    main { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .topbar, html[data-theme="dark"] .topbar { background: rgba(8,14,18,.94); border-bottom: 1px solid rgba(126,240,196,.14); }
+    .topbar .brand, .topbar nav a, html[data-theme="dark"] .topbar .brand, html[data-theme="dark"] .topbar nav a { color: #d8e6df; }
+    .topbar .brand span { color: #8fa39a; }
+    .topbar nav a:hover, html[data-theme="dark"] .topbar nav a:hover { color: #7ef0c4; }
+    .topbar .theme-toggle, html[data-theme="dark"] .topbar .theme-toggle { color: #d8e6df; background: transparent; }
+    .topbar .theme-toggle:hover, html[data-theme="dark"] .topbar .theme-toggle:hover { color: #7ef0c4; background: rgba(126,240,196,.08); }
+    main { width: 100%; }
 
-    .board-hero { padding: 54px 0 34px; border-bottom: 1px solid var(--line); }
-    .series { margin: 0 0 14px; color: var(--accent); font-size: 11px; font-weight: 650; letter-spacing: .16em; }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(300px, .82fr); gap: 42px; align-items: center; }
-    h1 { margin: 0 0 18px; color: var(--ink); font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif; font-size: clamp(42px, 6.2vw, 68px); font-weight: 700; line-height: 1.06; letter-spacing: -.03em; }
-    .lede { max-width: 62ch; margin: 0 0 16px; font-size: 16px; line-height: 1.9; }
-    .byline { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
-    .byline a { color: var(--blue); }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 22px; font-size: 13px; }
-    .hero-actions a { color: var(--blue); }
+    .skydive-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(126,240,196,.18), transparent 34%),
+        radial-gradient(circle at 12% 88%, rgba(255,138,76,.10), transparent 30%),
+        linear-gradient(rgba(126,240,196,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(126,240,196,.055) 1px, transparent 1px),
+        var(--console);
+      background-size: auto, auto, 42px 42px, 42px 42px, auto;
+      color: #e9f4ee;
+    }
+    .skydive-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px); }
+    .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr); gap: 42px; align-items: center; width: min(1160px, calc(100% - 48px)); margin: 0 auto; padding: 64px 0 34px; }
+    .eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: var(--alert); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .skydive-hero .eyebrow { color: #ff9a5c; }
+    .pulse { width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 0 currentColor; animation: pulse 2.4s ease-out infinite; }
+    h1 { margin: 0 0 18px; color: #f6f0e5; font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif; font-size: clamp(52px, 7.4vw, 92px); font-weight: 700; line-height: .96; letter-spacing: -.045em; }
+    h1 em { display: block; color: #7ef0c4; font-style: normal; text-shadow: 0 0 34px rgba(126,240,196,.24); }
+    .hero-lede { max-width: 48ch; margin: 0 0 18px; color: #a9bbb2; font-size: 15px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+    .hero-actions a { color: #9fb0a6; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; letter-spacing: .1em; }
+    .hero-actions a.primary { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 9px 16px; border: 1px solid #7ef0c4; background: #7ef0c4; color: #07130e; font-weight: 700; }
+    .hero-actions a.primary:hover { background: #a7ffdb; border-color: #a7ffdb; color: #07130e; }
+    .hero-actions a:not(.primary):hover { color: #7ef0c4; }
 
-    .snapshot-card { padding: 24px; border-radius: 20px; background: var(--ink); color: #f5efe4; box-shadow: var(--shadow); }
-    html[data-theme="dark"] .snapshot-card { background: #0d131b; color: var(--ink); border: 1px solid var(--line); }
-    .snapshot-label { margin: 0 0 12px; color: #b9c6bd; font-size: 10px; letter-spacing: .16em; }
-    .snapshot-main { display: flex; align-items: baseline; gap: 9px; margin-bottom: 18px; }
-    .snapshot-main strong { color: #fff; font-size: 54px; line-height: 1; letter-spacing: -.04em; }
-    .snapshot-main span { color: #b9c6bd; font-size: 13px; }
-    .snapshot-card dl { display: grid; gap: 0; margin: 0; }
-    .snapshot-card dl div { display: flex; justify-content: space-between; gap: 18px; padding: 9px 0; border-top: 1px solid rgba(255,255,255,.14); }
-    html[data-theme="dark"] .snapshot-card dl div { border-color: var(--line); }
-    .snapshot-card dt { color: #b9c6bd; font-size: 12px; }
-    .snapshot-card dd { margin: 0; color: #fff; font-size: 12px; font-weight: 600; text-align: right; }
-    html[data-theme="dark"] .snapshot-card dd { color: var(--ink); }
-    .snapshot-note { margin: 16px 0 0; color: #9fb0a6; font-size: 10px; line-height: 1.7; }
-    .snapshot-note code { color: #dff5e8; }
+    .radar { position: relative; justify-self: end; width: min(360px, 100%); aspect-ratio: 1; border: 1px solid rgba(126,240,196,.18); border-radius: 50%; background: radial-gradient(circle, rgba(126,240,196,.07), transparent 66%); box-shadow: inset 0 0 80px rgba(126,240,196,.06); }
+    .radar::before, .radar::after { content: ""; position: absolute; background: rgba(126,240,196,.16); }
+    .radar::before { top: 50%; left: 4%; right: 4%; height: 1px; }
+    .radar::after { left: 50%; top: 4%; bottom: 4%; width: 1px; }
+    .radar-ring { position: absolute; border: 1px solid rgba(126,240,196,.13); border-radius: 50%; }
+    .radar-ring.r1 { inset: 12%; }
+    .radar-ring.r2 { inset: 28%; }
+    .radar-ring.r3 { inset: 44%; }
+    .radar-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(126,240,196,0) 0deg, rgba(126,240,196,0) 292deg, rgba(126,240,196,.26) 346deg, rgba(126,240,196,.64) 360deg); animation: sweep 13s linear infinite; }
+    .radar-core { position: absolute; top: 50%; left: 50%; z-index: 1; display: grid; justify-items: center; transform: translate(-50%, -50%); }
+    .radar-core strong { color: #f6f0e5; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 58px; font-weight: 500; line-height: 1; letter-spacing: -.06em; }
+    .radar-core span { margin-top: 5px; color: #7ef0c4; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9px; letter-spacing: .22em; }
+    .radar-label { position: absolute; z-index: 1; color: #8fa39a; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9px; letter-spacing: .1em; }
+    .radar-label b { margin-left: 4px; color: #d8e6df; font-weight: 500; }
+    .radar-label.l-sim { top: 19%; left: 4%; }
+    .radar-label.l-hw { top: 64%; right: -2%; }
+    .radar-label.l-success { bottom: 12%; left: 13%; }
 
-    .stat-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
-    .stat { padding: 15px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper-2); }
-    .stat strong { display: block; color: var(--ink); font-size: 27px; line-height: 1.1; letter-spacing: -.03em; }
-    .stat span { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .ticker { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(1160px, calc(100% - 48px)); margin: 0 auto; padding: 16px 0 22px; border-top: 1px solid rgba(126,240,196,.16); }
+    .tick { min-width: 0; padding: 0 16px; border-left: 1px solid rgba(126,240,196,.13); }
+    .tick:first-child { padding-left: 0; border-left: 0; }
+    .tick strong { display: block; color: #f6f0e5; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 26px; font-weight: 500; line-height: 1; letter-spacing: -.04em; }
+    .tick span { display: block; margin-top: 6px; color: #8fa39a; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9px; letter-spacing: .1em; }
 
-    .board-section { padding: 36px 0 30px; border-bottom: 1px solid var(--line); }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
-    .section-kicker { margin: 0 0 6px; color: var(--warm); font-size: 10px; font-weight: 650; letter-spacing: .14em; }
-    h2 { margin: 0; color: var(--ink); font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.2; letter-spacing: -.01em; }
-    .section-note { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; text-align: right; }
+    .rank-section, .board-section, .data-line { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .rank-section, .board-section { padding: 40px 0 34px; border-bottom: 1px solid var(--line); }
+    .section-head { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 14px; margin-bottom: 18px; }
+    .section-head .eyebrow { margin: 0; color: var(--alert); }
+    h2 { margin: 0; color: var(--ink); font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif; font-size: clamp(30px, 4vw, 46px); line-height: 1.1; letter-spacing: -.02em; }
+    .section-rule { flex: 1; min-width: 40px; height: 1px; margin-bottom: 8px; background: var(--line); }
+    .section-code { margin-bottom: 5px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9px; letter-spacing: .1em; }
 
-    .leaderboard { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin: 0; padding: 0; list-style: none; counter-reset: none; }
-    .leaderboard li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
-    .leaderboard li:nth-child(-n+2) { border-top-color: var(--accent); }
-    .lead-rank { color: var(--warm); font-family: "Songti SC", "Noto Serif SC", Georgia, serif; font-size: 17px; }
+    .leaderboard { display: grid; grid-template-columns: 1fr 1fr; gap: 0 34px; margin: 0; padding: 0; list-style: none; }
+    .leaderboard li { display: grid; grid-template-columns: 38px minmax(0, 1fr) 92px; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+    .leaderboard li:nth-child(-n+3) .lead-rank { color: var(--alert); }
+    .lead-rank { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 17px; }
     .lead-main { min-width: 0; }
     .lead-main a { color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.45; }
-    .lead-main p { margin: 3px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .lead-main a:hover { color: var(--signal); text-decoration: none; }
+    .lead-main p { margin: 4px 0 0; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 8px; letter-spacing: .04em; }
     .lead-score { text-align: right; }
-    .lead-score strong { display: block; color: var(--ink); font-size: 15px; }
-    .lead-score span { color: var(--muted); font-size: 10px; }
+    .lead-score strong { color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; font-weight: 500; }
+    .lead-score span { margin-left: 5px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 8px; }
+    .lead-bar { display: block; height: 2px; margin-top: 6px; background: var(--line); }
+    .lead-bar i { display: block; height: 100%; background: var(--signal); }
 
-    .filter-panel { padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper-2); }
-    .filter-top { display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: 12px; align-items: end; }
-    .field { display: grid; gap: 7px; color: var(--muted); font-size: 10px; letter-spacing: .08em; }
-    .field input, .field select { width: 100%; min-height: 40px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; font-size: 13px; letter-spacing: 0; }
-    .field input::placeholder { color: #6b747b; opacity: 1; }
-    html[data-theme="dark"] .field input::placeholder { color: var(--muted); }
-    .field input:focus-visible, .field select:focus-visible, .chip:focus-visible, .load-more:focus-visible, .clear-filters:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-    .filter-group { display: flex; flex-wrap: wrap; gap: 7px 16px; align-items: baseline; margin-top: 13px; }
-    .filter-group > span { min-width: 42px; color: var(--muted); font-size: 10px; letter-spacing: .08em; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip { appearance: none; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--body); padding: 5px 10px; font: inherit; font-size: 11px; cursor: pointer; }
-    .chip:hover { border-color: var(--accent); }
-    .chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
-    html[data-theme="dark"] .chip[aria-pressed="true"] { color: #08211a; }
-    .filter-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
-    .clear-filters { appearance: none; border: 0; background: none; color: var(--blue); font: inherit; font-size: 11px; cursor: pointer; padding: 0; }
+    .console { padding: 16px; border: 1px solid var(--console-line); border-radius: 2px; background: var(--console); color: var(--console-text); box-shadow: 0 18px 50px rgba(10,16,20,.12); }
+    .console-top { display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: 12px; }
+    .field { display: grid; gap: 6px; }
+    .field > span { color: #8fa39a; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9px; letter-spacing: .1em; }
+    .field input, .field select { width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid #2a3a42; border-radius: 0; background: var(--console-2); color: #e9f4ee; font: inherit; font-size: 13px; }
+    .field input::placeholder { color: #6e8079; opacity: 1; }
+    .field input:focus-visible, .field select:focus-visible, .chip:focus-visible, .load-more:focus-visible, .clear-filters:focus-visible { outline: 2px solid #7ef0c4; outline-offset: 2px; }
+    .filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 11px; }
+    .filter-label { min-width: 78px; color: #8fa39a; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9px; letter-spacing: .08em; }
+    .filter-label b { margin-left: 4px; color: #c8d8d0; font-weight: 500; }
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip { appearance: none; border: 1px solid #2a3a42; border-radius: 0; background: transparent; color: #b9c9c0; padding: 5px 9px; font: inherit; font-size: 11px; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+    .chip:hover { border-color: #7ef0c4; color: #e9f4ee; }
+    .chip[aria-pressed="true"] { border-color: #7ef0c4; background: #7ef0c4; color: #07130e; }
+    .console-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--console-line); color: #8fa39a; font-size: 10px; }
+    .clear-filters { appearance: none; border: 0; background: none; color: #7ef0c4; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9px; letter-spacing: .08em; cursor: pointer; }
     .clear-filters[hidden] { display: none; }
 
-    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 12px; margin-top: 18px; }
-    .record-card { display: flex; flex-direction: column; min-width: 0; padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper-2); }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-top: 18px; }
+    .record-card { --tile-accent: var(--line); position: relative; display: flex; flex-direction: column; min-width: 0; padding: 15px; overflow: hidden; border: 1px solid var(--line); border-radius: 2px; background: var(--panel); animation: rise .45s ease both; animation-delay: calc(var(--i, 0) * 18ms); transition: transform .2s, border-color .2s, box-shadow .2s; }
+    .record-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--tile-accent); }
+    .record-card[data-env="simulation"] { --tile-accent: var(--signal); }
+    .record-card[data-env="hardware"] { --tile-accent: var(--alert); }
+    .record-card:hover { transform: translateY(-3px); border-color: var(--tile-accent); box-shadow: 0 14px 32px rgba(10,16,20,.13); }
     .record-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 10px; }
-    .record-rank { margin-right: auto; color: var(--warm); font-size: 10px; letter-spacing: .08em; }
-    .badge { display: inline-flex; align-items: center; padding: 3px 7px; border-radius: 999px; font-size: 9px; line-height: 1.4; letter-spacing: .02em; white-space: nowrap; }
+    .record-rank { margin-right: auto; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; letter-spacing: .06em; }
+    .badge { display: inline-flex; align-items: center; padding: 3px 7px; border-radius: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 8px; line-height: 1.4; letter-spacing: .02em; white-space: nowrap; }
     .platform-rednote { background: #fde9e6; color: #a43a2f; }
     .platform-x { background: #222; color: #fff; }
     .platform-github { background: #e9edf2; color: #29323c; }
@@ -127,63 +163,67 @@
     html[data-theme="dark"] .platform-rednote { background: #3a201d; color: #ffb4a8; }
     html[data-theme="dark"] .platform-x { background: #e8edf3; color: #10151a; }
     html[data-theme="dark"] .platform-github { background: #26313b; color: #d8e3ee; }
-    .outcome-success { background: var(--accent-soft); color: var(--accent); }
-    .outcome-partial { background: var(--warm-soft); color: var(--warm); }
-    .outcome-unknown, .outcome-unlabeled { background: #ece6da; color: #4f575e; }
-    html[data-theme="dark"] .outcome-unknown, html[data-theme="dark"] .outcome-unlabeled { background: #2b343d; color: #d5dde5; }
-    .record-card h3 { margin: 0 0 4px; color: var(--ink); font-size: 16px; line-height: 1.45; }
+    .outcome-success { background: #d9f2e7; color: #0f6b52; }
+    .outcome-partial { background: #f7e6d2; color: #a34a13; }
+    .outcome-unknown, .outcome-unlabeled { background: var(--line); color: var(--body); }
+    html[data-theme="dark"] .outcome-success { background: #7ef0c4; color: #07130e; }
+    html[data-theme="dark"] .outcome-partial { background: #ff9a5c; color: #1a0d05; }
+    .record-card h3 { margin: 0 0 4px; color: var(--ink); font-size: 16px; line-height: 1.4; }
     .record-card h3 a { color: inherit; }
-    .record-en { margin: 0 0 7px; color: var(--muted); font-size: 10px; line-height: 1.5; }
-    .record-meta { margin: 0 0 8px; color: var(--muted); font-size: 11px; line-height: 1.5; }
-    .record-desc { display: -webkit-box; overflow: hidden; margin: 0 0 10px; color: var(--body); font-size: 12px; line-height: 1.7; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+    .record-card h3 a:hover { color: var(--signal); text-decoration: none; }
+    .record-en { margin: 0 0 7px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 8px; letter-spacing: .02em; line-height: 1.5; }
+    .record-meta { margin: 0 0 8px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 8px; letter-spacing: .02em; }
+    .record-desc { display: -webkit-box; overflow: hidden; margin: 0 0 10px; color: var(--body); font-size: 12px; line-height: 1.65; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
     .record-tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 12px; padding: 0; list-style: none; }
-    .record-tags li { padding: 3px 6px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 9px; line-height: 1.4; }
+    .record-tags li { padding: 3px 6px; border: 1px solid var(--line); color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 8px; line-height: 1.4; }
     .record-foot { display: flex; align-items: end; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); }
     .heat { min-width: 0; flex: 1; }
-    .heat-bar { display: block; height: 3px; margin-bottom: 5px; border-radius: 999px; background: var(--line); overflow: hidden; }
-    .heat-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--warm), var(--accent)); }
-    .heat span { color: var(--muted); font-size: 9px; }
-    .record-link { flex: 0 0 auto; color: var(--blue); font-size: 10px; white-space: nowrap; }
-    .empty { padding: 34px 18px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); font-size: 13px; text-align: center; }
+    .heat-bar { display: block; height: 2px; margin-bottom: 5px; background: var(--line); overflow: hidden; }
+    .heat-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--alert), var(--signal)); }
+    .heat span { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 8px; }
+    .record-link { flex: 0 0 auto; color: var(--signal); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 8px; letter-spacing: .04em; white-space: nowrap; }
+    .record-link:hover { color: var(--ink); text-decoration: none; }
+    .empty { padding: 34px 18px; border: 1px dashed var(--line); color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; text-align: center; }
     .load-more-wrap { display: flex; justify-content: center; margin-top: 18px; }
-    .load-more { appearance: none; min-height: 40px; padding: 8px 20px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; font-size: 12px; cursor: pointer; }
-    .load-more:hover { border-color: var(--accent); color: var(--accent); }
+    .load-more { appearance: none; min-height: 40px; padding: 8px 18px; border: 1px solid var(--ink); border-radius: 0; background: transparent; color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; letter-spacing: .08em; cursor: pointer; transition: background .15s, color .15s; }
+    .load-more:hover { background: var(--ink); color: var(--paper); }
     .load-more[hidden] { display: none; }
 
-    .notes-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
-    .note-card { padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper-2); }
-    .note-card b { display: block; margin-bottom: 6px; color: var(--ink); font-size: 12px; }
-    .note-card p { margin: 0; color: var(--body); font-size: 12px; line-height: 1.75; }
-    .board-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin: 30px 0 44px; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--accent-soft); }
-    .board-cta h2 { font-size: 24px; }
-    .board-cta p { margin: 7px 0 0; max-width: 60ch; font-size: 13px; line-height: 1.75; }
-    .cta-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .cta-actions a { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12px; }
-    html[data-theme="dark"] .cta-actions a { color: #08211a; }
-    .cta-actions a.secondary { background: transparent; border: 1px solid var(--line); color: var(--body); }
-    footer { border-top: 0; }
+    .data-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 20px; align-items: center; padding: 20px 0 36px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9px; letter-spacing: .02em; }
+    .data-line p { margin: 0; }
+    .data-line code { color: var(--ink); }
+    .data-line a { margin-left: 14px; color: var(--blue); }
+    footer.page { border-top: 0; }
 
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
-      .snapshot-card { max-width: 520px; }
-      .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @keyframes sweep { to { transform: rotate(360deg); } }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,154,92,.5); } 70% { box-shadow: 0 0 0 8px rgba(255,154,92,0); } 100% { box-shadow: 0 0 0 0 rgba(255,154,92,0); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 1000px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 26px; }
+      .radar { justify-self: start; width: min(280px, 80vw); }
       .leaderboard { grid-template-columns: 1fr; }
-      .notes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 760px) {
-      main { width: calc(100% - 36px); }
-      .board-hero { padding-top: 34px; }
-      .section-heading { display: block; }
-      .section-note { margin-top: 8px; text-align: left; }
-      .filter-top { grid-template-columns: 1fr; }
-      .filter-group { gap: 6px 10px; }
-      .filter-group > span { min-width: 100%; }
+      .hero-inner, .ticker, .rank-section, .board-section, .data-line { width: calc(100% - 36px); }
+      .hero-inner { padding-top: 42px; }
+      h1 { font-size: clamp(46px, 15vw, 64px); }
+      .radar { width: min(230px, 70vw); }
+      .radar-core strong { font-size: 44px; }
+      .ticker { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 0; }
+      .tick:nth-child(odd) { padding-left: 0; border-left: 0; }
+      .tick:nth-child(n+3) { padding-top: 12px; border-top: 1px solid rgba(126,240,196,.13); }
+      .console-top { grid-template-columns: 1fr; }
+      .filter-label { min-width: 100%; }
       .card-grid { grid-template-columns: 1fr; }
-      .board-cta { align-items: flex-start; }
-      .notes-grid { grid-template-columns: 1fr; }
+      .section-rule { display: none; }
+      .section-code { width: 100%; margin: 0; }
+      .data-line { display: block; }
+      .data-line a { margin: 8px 14px 0 0; display: inline-block; }
     }
     @media (prefers-reduced-motion: reduce) {
-      * { scroll-behavior: auto; }
+      .radar-sweep, .pulse, .record-card { animation: none !important; }
+      .record-card { transition: none; }
     }
   </style>
 </head>
@@ -197,128 +237,94 @@
   </div></header>
 
   <main>
-    <section class="board-hero" aria-labelledby="board-title">
-      <p class="series">OPEN DATA · CURATED DASHBOARD / 公开数据整理</p>
-      <div class="hero-grid">
-        <div>
-          <h1 id="board-title">Skydive 机器人<br>项目看板</h1>
-          <p class="lede">把 104 条公开演示、项目与失败记录，按仿真/真机、本体形态、任务和结果重新整理。每条都保留原帖或项目链接；先看失败与纠错，再看成功。</p>
-          <p class="byline">整理与前端实现：赵子状 · 数据来自 <a href="https://github.com/LambdaHumanoid/Awesome-skydive-robotics" target="_blank" rel="noopener noreferrer">Awesome Skydive Robotics</a>（CC0 1.0）· 本页不代表我制作了这些机器人演示。</p>
+    <section class="skydive-hero" aria-labelledby="board-title">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse"></span>SKYDIVE / ROBOTICS INDEX</p>
+          <h1 id="board-title">机器人<em>项目看板</em></h1>
+          <p class="hero-lede">104 条公开演示、项目与失败记录。按环境、本体、任务与结果筛选。</p>
           <div class="hero-actions">
-            <a href="https://github.com/zizhuangzhao/Awesome-skydive-robotics" target="_blank" rel="noopener noreferrer">我的 GitHub 镜像 ↗</a>
-            <a href="https://github.com/LambdaHumanoid/Awesome-skydive-robotics" target="_blank" rel="noopener noreferrer">上游原仓库 ↗</a>
+            <a class="primary" href="#board">EXPLORE <span>↓</span></a>
+            <a href="https://github.com/zizhuangzhao/Awesome-skydive-robotics" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
           </div>
         </div>
-        <aside class="snapshot-card" aria-label="数据快照">
-          <p class="snapshot-label">DATA SNAPSHOT</p>
-          <div class="snapshot-main"><strong id="snapshot-total">104</strong><span>条记录</span></div>
-          <dl>
-            <div><dt>演示视频</dt><dd id="snapshot-videos">71</dd></div>
-            <div><dt>仿真 / 真机</dt><dd id="snapshot-env">66 / 27</dd></div>
-            <div><dt>成功 / 部分 / 未知</dt><dd id="snapshot-outcomes">16 / 2 / 49</dd></div>
-            <div><dt>数据快照</dt><dd id="snapshot-date">2026-12-16</dd></div>
-          </dl>
-          <p class="snapshot-note">commit <code id="snapshot-commit">9dd97ee</code> · 由上游数据重新整理</p>
-        </aside>
+        <div class="radar" aria-hidden="true">
+          <div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div>
+          <div class="radar-sweep"></div>
+          <div class="radar-core"><strong id="radar-total">104</strong><span>RECORDS</span></div>
+          <span class="radar-label l-sim">SIM <b id="radar-sim">66</b></span>
+          <span class="radar-label l-hw">HW <b id="radar-hardware">27</b></span>
+          <span class="radar-label l-success">OK <b id="radar-success">16</b></span>
+        </div>
       </div>
-      <div class="stat-strip" id="stat-strip" aria-label="看板统计"></div>
+      <div class="ticker" id="stat-strip" aria-label="看板统计"></div>
     </section>
 
-    <section class="board-section" aria-labelledby="top10-heading">
-      <div class="section-heading">
-        <div><p class="section-kicker">TOP 10</p><h2 id="top10-heading">社区热度前十</h2></div>
-        <p class="section-note">按上游热度分数排序 · 点击标题打开原帖</p>
+    <section class="rank-section" aria-labelledby="top10-heading">
+      <div class="section-head">
+        <p class="eyebrow">SIGNAL RANK</p>
+        <h2 id="top10-heading">热度前十</h2>
+        <span class="section-rule"></span>
+        <span class="section-code">UPSTREAM SCORE</span>
       </div>
       <ol class="leaderboard" id="leaderboard"></ol>
     </section>
 
     <section class="board-section" id="board" aria-labelledby="board-heading">
-      <div class="section-heading">
-        <div><p class="section-kicker">EXPLORE</p><h2 id="board-heading">浏览全部记录</h2></div>
-        <p class="section-note" id="result-count" aria-live="polite">正在加载数据…</p>
+      <div class="section-head">
+        <p class="eyebrow">DATA GRID</p>
+        <h2 id="board-heading">全部记录</h2>
+        <span class="section-rule"></span>
+        <span class="section-code" id="result-count" aria-live="polite">LOADING</span>
       </div>
 
-      <div class="filter-panel">
-        <div class="filter-top">
-          <label class="field" for="search">搜索标题、作者或任务
-            <input id="search" type="search" placeholder="例如：双臂、抓取、RoboDojo、真机…" autocomplete="off">
-          </label>
-          <label class="field" for="sort">排序方式
-            <select id="sort">
-              <option value="heat">社区热度</option>
-              <option value="newest">最新加入</option>
-              <option value="title">中文标题</option>
-            </select>
-          </label>
+      <div class="console">
+        <div class="console-top">
+          <label class="field" for="search"><span>SEARCH / 搜索</span><input id="search" type="search" placeholder="标题 / 作者 / 任务" autocomplete="off"></label>
+          <label class="field" for="sort"><span>SORT / 排序</span><select id="sort"><option value="heat">社区热度</option><option value="newest">最新加入</option><option value="title">中文标题</option></select></label>
         </div>
-        <div class="filter-group" data-filter-group="environment" aria-label="按环境筛选">
-          <span>环境</span><div class="chips">
-            <button class="chip" type="button" data-filter="environment" data-value="all" aria-pressed="true">全部</button>
-            <button class="chip" type="button" data-filter="environment" data-value="simulation" aria-pressed="false">仿真</button>
-            <button class="chip" type="button" data-filter="environment" data-value="hardware" aria-pressed="false">真机</button>
-          </div>
-        </div>
-        <div class="filter-group" data-filter-group="embodiment" aria-label="按本体形态筛选">
-          <span>本体</span><div class="chips">
-            <button class="chip" type="button" data-filter="embodiment" data-value="all" aria-pressed="true">全部</button>
-            <button class="chip" type="button" data-filter="embodiment" data-value="dual-arm" aria-pressed="false">双臂</button>
-            <button class="chip" type="button" data-filter="embodiment" data-value="single-arm" aria-pressed="false">单臂</button>
-            <button class="chip" type="button" data-filter="embodiment" data-value="humanoid" aria-pressed="false">人形</button>
-            <button class="chip" type="button" data-filter="embodiment" data-value="mobile-robot" aria-pressed="false">移动</button>
-            <button class="chip" type="button" data-filter="embodiment" data-value="dexterous-hand" aria-pressed="false">灵巧手</button>
-          </div>
-        </div>
-        <div class="filter-group" data-filter-group="outcome" aria-label="按结果筛选">
-          <span>结果</span><div class="chips">
-            <button class="chip" type="button" data-filter="outcome" data-value="all" aria-pressed="true">全部</button>
-            <button class="chip" type="button" data-filter="outcome" data-value="success" aria-pressed="false">成功</button>
-            <button class="chip" type="button" data-filter="outcome" data-value="partial" aria-pressed="false">部分完成</button>
-            <button class="chip" type="button" data-filter="outcome" data-value="unknown" aria-pressed="false">结果未知</button>
-            <button class="chip" type="button" data-filter="outcome" data-value="unlabeled" aria-pressed="false">未标注</button>
-          </div>
-        </div>
-        <div class="filter-group" data-filter-group="task" aria-label="按任务筛选">
-          <span>任务</span><div class="chips">
-            <button class="chip" type="button" data-filter="task" data-value="all" aria-pressed="true">全部</button>
-            <button class="chip" type="button" data-filter="task" data-value="manipulation" aria-pressed="false">操作</button>
-            <button class="chip" type="button" data-filter="task" data-value="pick-and-place" aria-pressed="false">抓放</button>
-            <button class="chip" type="button" data-filter="task" data-value="grasping" aria-pressed="false">抓取</button>
-            <button class="chip" type="button" data-filter="task" data-value="stacking" aria-pressed="false">堆叠</button>
-            <button class="chip" type="button" data-filter="task" data-value="sorting" aria-pressed="false">分拣</button>
-            <button class="chip" type="button" data-filter="task" data-value="assembly" aria-pressed="false">装配</button>
-            <button class="chip" type="button" data-filter="task" data-value="long-horizon" aria-pressed="false">长程</button>
-          </div>
-        </div>
-        <div class="filter-foot">
-          <span>结果以作者描述为准；未知不等于失败。</span>
-          <button class="clear-filters" type="button" id="clear-filters" hidden>清除筛选</button>
-        </div>
+        <div class="filter-group"><span class="filter-label">ENV <b>环境</b></span><div class="chips">
+          <button class="chip" type="button" data-filter="environment" data-value="all" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-filter="environment" data-value="simulation" aria-pressed="false">仿真</button>
+          <button class="chip" type="button" data-filter="environment" data-value="hardware" aria-pressed="false">真机</button>
+        </div></div>
+        <div class="filter-group"><span class="filter-label">BODY <b>本体</b></span><div class="chips">
+          <button class="chip" type="button" data-filter="embodiment" data-value="all" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-filter="embodiment" data-value="dual-arm" aria-pressed="false">双臂</button>
+          <button class="chip" type="button" data-filter="embodiment" data-value="single-arm" aria-pressed="false">单臂</button>
+          <button class="chip" type="button" data-filter="embodiment" data-value="humanoid" aria-pressed="false">人形</button>
+          <button class="chip" type="button" data-filter="embodiment" data-value="mobile-robot" aria-pressed="false">移动</button>
+          <button class="chip" type="button" data-filter="embodiment" data-value="dexterous-hand" aria-pressed="false">灵巧手</button>
+        </div></div>
+        <div class="filter-group"><span class="filter-label">RESULT <b>结果</b></span><div class="chips">
+          <button class="chip" type="button" data-filter="outcome" data-value="all" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-filter="outcome" data-value="success" aria-pressed="false">成功</button>
+          <button class="chip" type="button" data-filter="outcome" data-value="partial" aria-pressed="false">部分完成</button>
+          <button class="chip" type="button" data-filter="outcome" data-value="unknown" aria-pressed="false">结果未知</button>
+          <button class="chip" type="button" data-filter="outcome" data-value="unlabeled" aria-pressed="false">未标注</button>
+        </div></div>
+        <div class="filter-group"><span class="filter-label">TASK <b>任务</b></span><div class="chips">
+          <button class="chip" type="button" data-filter="task" data-value="all" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-filter="task" data-value="manipulation" aria-pressed="false">操作</button>
+          <button class="chip" type="button" data-filter="task" data-value="pick-and-place" aria-pressed="false">抓放</button>
+          <button class="chip" type="button" data-filter="task" data-value="grasping" aria-pressed="false">抓取</button>
+          <button class="chip" type="button" data-filter="task" data-value="stacking" aria-pressed="false">堆叠</button>
+          <button class="chip" type="button" data-filter="task" data-value="sorting" aria-pressed="false">分拣</button>
+          <button class="chip" type="button" data-filter="task" data-value="assembly" aria-pressed="false">装配</button>
+          <button class="chip" type="button" data-filter="task" data-value="long-horizon" aria-pressed="false">长程</button>
+        </div></div>
+        <div class="console-foot"><span>结果以作者描述为准 · 未知不等于失败</span><button class="clear-filters" type="button" id="clear-filters" hidden>RESET</button></div>
       </div>
 
       <div class="card-grid" id="card-grid"></div>
-      <div class="empty" id="empty" hidden>没有匹配的记录。试试清除筛选，或换一个关键词。</div>
-      <div class="load-more-wrap"><button class="load-more" type="button" id="load-more" hidden>加载更多</button></div>
+      <div class="empty" id="empty" hidden>NO MATCH · 清除筛选后重试</div>
+      <div class="load-more-wrap"><button class="load-more" type="button" id="load-more" hidden>LOAD MORE</button></div>
     </section>
 
-    <section class="board-section" aria-labelledby="notes-heading">
-      <div class="section-heading">
-        <div><p class="section-kicker">NOTES</p><h2 id="notes-heading">数据说明</h2></div>
-        <p class="section-note">看板是公开数据的整理与可视化，不是排行榜背书。</p>
-      </div>
-      <div class="notes-grid">
-        <article class="note-card"><b>数据从哪里来</b><p>来自 <a href="https://github.com/LambdaHumanoid/Awesome-skydive-robotics" target="_blank" rel="noopener noreferrer">Awesome Skydive Robotics</a> 的 CC0 数据集；我把它整理成中文看板，并保留每条原帖或项目链接。</p></article>
-        <article class="note-card"><b>结果怎么读</b><p>“成功”表示作者报告成功；“部分完成”表示只完成了一部分；“结果未知”表示帖子没有给出结论；“未标注”表示原始记录没有结果字段。</p></article>
-        <article class="note-card"><b>热度怎么算</b><p>热度使用上游快照中的分数与点赞数，只代表抓取时的社区关注度，会随时间变化；本页不实时抓取平台数据。</p></article>
-        <article class="note-card"><b>版权与更新</b><p>原始数据为 CC0 1.0；外链内容、视频与商标归原作者所有。数据快照 <time id="notes-date" datetime="2026-12-16">2026-12-16</time>，更新需重新生成数据文件。</p></article>
-      </div>
-      <div class="board-cta">
-        <div><h2>继续看原始数据</h2><p>我的 fork 保留完整仓库、脚本与数据；上游仓库会持续更新，适合查看最新条目和贡献方式。</p></div>
-        <div class="cta-actions">
-          <a href="https://github.com/zizhuangzhao/Awesome-skydive-robotics" target="_blank" rel="noopener noreferrer">GitHub 镜像 ↗</a>
-          <a class="secondary" href="https://github.com/LambdaHumanoid/Awesome-skydive-robotics" target="_blank" rel="noopener noreferrer">上游仓库 ↗</a>
-        </div>
-      </div>
-    </section>
+    <div class="data-line">
+      <p>DATA · Awesome Skydive Robotics · CC0 1.0 · <span id="footer-date">2026-12-16</span> · <code id="footer-commit">9dd97ee</code></p>
+      <div><a href="https://github.com/LambdaHumanoid/Awesome-skydive-robotics" target="_blank" rel="noopener noreferrer">UPSTREAM ↗</a><a href="https://github.com/zizhuangzhao/Awesome-skydive-robotics" target="_blank" rel="noopener noreferrer">FORK ↗</a></div>
+    </div>
   </main>
 
   <footer class="page"><span>© 创享艺苑 <span lang="zh-CN">· 赵子状</span> · Skydive 机器人项目看板</span><a href="../../index.html">返回主页 ↗</a></footer>
