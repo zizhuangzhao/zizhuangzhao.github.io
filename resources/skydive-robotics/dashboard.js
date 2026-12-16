@@ -231,21 +231,46 @@
     const article = el('article', 'record-card');
     article.dataset.env = (entry.environment || [])[0] || 'other';
     article.style.setProperty('--i', String(index));
+    const media = el('figure', 'record-media');
+    if (entry.cover) {
+      const img = el('img');
+      img.src = entry.cover;
+      img.alt = `${entry.name_zh} 封面`;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('error', () => {
+        media.classList.add('is-fallback');
+        media.replaceChildren(
+          el('span', 'fallback-code', String(entry.kind || 'record').toUpperCase()),
+          el('span', 'fallback-text', 'NO PREVIEW')
+        );
+      });
+      media.append(img);
+    } else {
+      media.classList.add('is-fallback');
+      media.append(
+        el('span', 'fallback-code', String(entry.kind || 'record').toUpperCase()),
+        el('span', 'fallback-text', 'NO PREVIEW')
+      );
+    }
+    article.append(media);
+
+    const body = el('div', 'record-body');
     const top = el('div', 'record-top');
     top.append(
       el('span', 'record-rank', heat?.rank ? `#${String(heat.rank).padStart(2, '0')}` : '—'),
       el('span', `badge ${platformClass(entry.platform)}`, platformLabel(entry.platform)),
       el('span', `badge ${outcomeClass(entry.outcome)}`, OUTCOME[entry.outcome] || OUTCOME.unlabeled)
     );
-    article.append(top);
+    body.append(top);
 
     const title = el('h3');
     title.append(link(entry.url, entry.name_zh, ''));
-    article.append(title);
+    body.append(title);
 
-    if (entry.name && entry.name !== entry.name_zh) article.append(el('p', 'record-en', entry.name));
-    article.append(el('p', 'record-meta', `作者 · ${entry.author || '未标注'}`));
-    article.append(el('p', 'record-desc', entry.zh || entry.en || '该记录由上游整理，暂无摘要。'));
+    if (entry.name && entry.name !== entry.name_zh) body.append(el('p', 'record-en', entry.name));
+    body.append(el('p', 'record-meta', `作者 · ${entry.author || '未标注'}`));
+    body.append(el('p', 'record-desc', entry.zh || entry.en || '该记录由上游整理，暂无摘要。'));
 
     const tags = el('ul', 'record-tags');
     const seen = new Set();
@@ -258,7 +283,7 @@
     (entry.embodiment || []).forEach(value => addTag(embodimentLabel(value)));
     (entry.tasks || []).slice(0, 3).forEach(value => addTag(taskLabel(value)));
     if (!tags.children.length) addTag(kindLabel(entry.kind));
-    article.append(tags);
+    body.append(tags);
 
     const foot = el('div', 'record-foot');
     const heatWrap = el('div', 'heat');
@@ -268,7 +293,8 @@
     bar.append(fill);
     heatWrap.append(bar, el('span', '', Number.isFinite(score) ? `热度 ${formatScore(score)} · ${formatNumber(heat.count)} 赞` : '热度未标注'));
     foot.append(heatWrap, link(entry.url, originalLabel(entry.kind), 'record-link'));
-    article.append(foot);
+    body.append(foot);
+    article.append(body);
     return article;
   };
 
@@ -330,7 +356,7 @@
 
   const load = async () => {
     try {
-      const response = await fetch('data.json?v=20261216-02', { cache: 'no-cache' });
+      const response = await fetch('data.json?v=20261216-03', { cache: 'no-cache' });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       state.data = await response.json();
       renderRadar(state.data);

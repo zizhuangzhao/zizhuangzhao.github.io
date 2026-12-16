@@ -8,7 +8,7 @@ Public static copies for the personal website:
 - [银行数据 × 大模型应用](bank-llm-learning.html): 知识图谱、银行业务专题、15 个学习模块（M0–M14）、4 个项目练习与 7 个阶段路线，覆盖零基础入门到在岗进阶。
 - [Agent Hub 项目展示](agent-hub/): 双机器人联调工作台的公开脱敏说明，覆盖共享只读视图、八条采集流、按需起停、分级权限与负载控制；内部汇报、源码、在线入口与设备细节不公开。
 - [机器人是怎么学会动手的](robotics-explainer/): 具身智能科普首篇，用指令到动作、动作分块和评测小测三个互动示例，解释机器人如何从示教中学习、VLA 如何把视觉与语言映射为动作，以及真机评测为什么重要；附讲座、工作坊与系列课程服务包，并可下载一页式服务方案 PDF。
-- [Skydive 机器人项目看板](skydive-robotics/): 把 Awesome Skydive Robotics 的 104 条公开演示、项目与失败记录整理成可筛选看板，按仿真/真机、本体形态、任务和作者报告的结果分类；数据为 CC0 1.0 快照，保留原帖链接，不代表本站制作了这些演示。
+- [Skydive 机器人项目看板](skydive-robotics/): 把 Awesome Skydive Robotics 的 104 条公开演示、项目与失败记录整理成可筛选看板，按仿真/真机、本体形态、任务和作者报告的结果分类；卡片使用上游提供的封面缩略图。数据为 CC0 1.0 快照，保留原帖链接，不代表本站制作了这些演示。
 
 The snapshot contains 85 HTML pages: Linux and AI networking indexes, a banking LLM workbench, a robotics explainer, an Agent Hub project showcase, a Skydive robotics dashboard and 79 VLA pages. VLA includes 11 modules, 63 chapters, 24 role profiles and 80 interview practice questions. [manifest.json](manifest.json) lists 99 distributed files with byte sizes and SHA-256 hashes.
 

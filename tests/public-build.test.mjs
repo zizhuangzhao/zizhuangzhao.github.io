@@ -75,6 +75,7 @@ test('public artifact keeps the complete local site, contacts and exact manifest
   assert.ok(names.includes('resources/skydive-robotics/index.html'));
   assert.ok(names.includes('resources/skydive-robotics/dashboard.js'));
   assert.ok(names.includes('resources/skydive-robotics/data.json'));
+  assert.ok(names.includes('assets/skydive/covers/mobile-bottle-pass.jpg'));
   assert.ok(names.includes('resources/bank-llm-learning.html'));
   assert.ok(names.includes('resources/bank-llm-learning.js'));
   assert.ok(names.includes('resources/linux-operations-notes.html'));

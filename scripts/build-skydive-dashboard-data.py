@@ -3,13 +3,15 @@
 
 The dashboard is a curated snapshot of the CC0 Awesome Skydive Robotics
 dataset. This script reads the fork's data/resources.json, normalizes the
-fields used by the page, and writes resources/skydive-robotics/data.json.
+fields used by the page, copies local cover images into assets/skydive/covers,
+and writes resources/skydive-robotics/data.json.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import subprocess
 from collections import Counter
 from datetime import datetime, timezone
@@ -17,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "resources" / "skydive-robotics" / "data.json"
+COVERS = ROOT / "assets" / "skydive" / "covers"
 UPSTREAM = "https://github.com/LambdaHumanoid/Awesome-skydive-robotics"
 FORK = "https://github.com/zizhuangzhao/Awesome-skydive-robotics"
 
@@ -48,6 +51,26 @@ def heat_record(value: object) -> dict[str, object] | None:
         if value.get(key) not in (None, ""):
             record[key] = value[key]
     return record or None
+
+
+def copy_cover(item: dict[str, object], source: Path, entry_id: str) -> str | None:
+    """Copy the first local image supplied by the upstream repository."""
+    for field in ("thumbnail", "image"):
+        value = clean(item.get(field))
+        if not value.startswith("assets/"):
+            continue
+        origin = source / value
+        if not origin.is_file():
+            continue
+        suffix = origin.suffix.lower()
+        if suffix not in {".jpg", ".jpeg", ".png", ".webp", ".gif"}:
+            continue
+        COVERS.mkdir(parents=True, exist_ok=True)
+        target = COVERS / f"{entry_id}{suffix}"
+        if not target.is_file() or target.read_bytes() != origin.read_bytes():
+            shutil.copyfile(origin, target)
+        return f"../../assets/skydive/covers/{target.name}"
+    return None
 
 
 def source_commit(source: Path) -> str:
@@ -86,9 +109,10 @@ def main() -> int:
         outcome = clean(item.get("outcome"))
         if outcome not in {"success", "partial", "unknown"}:
             outcome = "unlabeled"
+        entry_id = clean(item.get("id"))
         entries.append(
             {
-                "id": clean(item.get("id")),
+                "id": entry_id,
                 "name": clean(item.get("name")),
                 "name_zh": clean(item.get("name_zh")) or clean(item.get("name")),
                 "author": clean(item.get("author")),
@@ -102,6 +126,7 @@ def main() -> int:
                 "platform": clean(item.get("source_platform")) or "Other",
                 "added": clean(item.get("added")),
                 "heat": heat_record(item.get("heat")),
+                "cover": copy_cover(item, source, entry_id),
                 "zh": zh,
                 "en": en,
             }
@@ -160,6 +185,7 @@ def main() -> int:
         "total": len(entries),
         "videos": kinds.get("video", 0),
         "projects": kinds.get("project", 0),
+        "covers": sum(1 for entry in entries if entry.get("cover")),
         "simulation": environment.get("simulation", 0),
         "hardware": environment.get("hardware", 0),
         "outcomes": {key: outcomes.get(key, 0) for key in ("success", "partial", "unknown", "unlabeled")},
@@ -174,7 +200,7 @@ def main() -> int:
         json.dumps({"meta": meta, "stats": stats, "entries": entries}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"wrote {OUTPUT.relative_to(ROOT)} · {len(entries)} entries · {OUTPUT.stat().st_size} bytes")
+    print(f"wrote {OUTPUT.relative_to(ROOT)} · {len(entries)} entries · {stats['covers']} covers · {OUTPUT.stat().st_size} bytes")
     return 0
 
 

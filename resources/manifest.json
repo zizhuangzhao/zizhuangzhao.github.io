@@ -68,7 +68,8 @@
       "upstream": "https://github.com/LambdaHumanoid/Awesome-skydive-robotics",
       "fork": "https://github.com/zizhuangzhao/Awesome-skydive-robotics",
       "license": "CC0-1.0",
-      "records": 104
+      "records": 104,
+      "covers": 67
     }
   ],
   "integration": [
@@ -135,18 +136,18 @@
     },
     {
       "path": "resources/skydive-robotics/dashboard.js",
-      "bytes": 12868,
-      "sha256": "2bbb159f0e71d9c0a37edb6b143c36978402ac9651468908841d2aa750ca365d"
+      "bytes": 13699,
+      "sha256": "298235c6f11364258abc564740e0ea10e449bfddb2ddc672e7ee081fe98a7dc6"
     },
     {
       "path": "resources/skydive-robotics/data.json",
-      "bytes": 103322,
-      "sha256": "0ad97b4e2352861ed1ac2a0bef7277a9441b3fcd1c5db9131db5f7419c2d914e"
+      "bytes": 108503,
+      "sha256": "a9ec68bc9a64af6346be56c8a0796b1886eb78063fef1127c3787c9de76ecbb1"
     },
     {
       "path": "resources/skydive-robotics/index.html",
-      "bytes": 27167,
-      "sha256": "4b61ed1b7c4af1062cde362f8b651c035bad8ab3a83827f15891f423af5e8005"
+      "bytes": 28458,
+      "sha256": "d053099d590510e88d73f8c70c8e05e42eb0ca72b99027b09eb90f6521003cc6"
     },
     {
       "path": "resources/vla-guide/404.html",

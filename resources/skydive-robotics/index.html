@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="../../style.css?v=20261129-agent-layout2">
   <script src="../../theme.js" defer></script>
   <script src="../../disclosures.js?v=20261108-hover-intent1" defer></script>
-  <script src="dashboard.js?v=20261216-02" defer></script>
+  <script src="dashboard.js?v=20261216-03" defer></script>
   <style>
     :root {
       --paper: #f4efe5;
@@ -148,11 +148,20 @@
     .clear-filters[hidden] { display: none; }
 
     .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-top: 18px; }
-    .record-card { --tile-accent: var(--line); position: relative; display: flex; flex-direction: column; min-width: 0; padding: 15px; overflow: hidden; border: 1px solid var(--line); border-radius: 2px; background: var(--panel); animation: rise .45s ease both; animation-delay: calc(var(--i, 0) * 18ms); transition: transform .2s, border-color .2s, box-shadow .2s; }
-    .record-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--tile-accent); }
+    .record-card { --tile-accent: var(--line); position: relative; display: flex; flex-direction: column; min-width: 0; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 2px; background: var(--panel); animation: rise .45s ease both; animation-delay: calc(var(--i, 0) * 18ms); transition: transform .2s, border-color .2s, box-shadow .2s; }
+    .record-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: 2px; background: var(--tile-accent); pointer-events: none; }
     .record-card[data-env="simulation"] { --tile-accent: var(--signal); }
     .record-card[data-env="hardware"] { --tile-accent: var(--alert); }
     .record-card:hover { transform: translateY(-3px); border-color: var(--tile-accent); box-shadow: 0 14px 32px rgba(10,16,20,.13); }
+    .record-media { position: relative; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); background: #0a1014; }
+    .record-media img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.94) contrast(1.03); transition: transform .4s ease; }
+    .record-card:hover .record-media img { transform: scale(1.045); }
+    .record-media.is-fallback { display: grid; place-content: center; gap: 6px; background-color: #0b1318; background-image: linear-gradient(rgba(126,240,196,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(126,240,196,.08) 1px, transparent 1px); background-size: 22px 22px, 22px 22px; }
+    .record-media.is-fallback::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(126,240,196,.12), transparent 62%); }
+    .fallback-code, .fallback-text { position: relative; z-index: 1; text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .fallback-code { color: #7ef0c4; font-size: 10px; letter-spacing: .16em; }
+    .fallback-text { color: #8fa39a; font-size: 8px; letter-spacing: .18em; }
+    .record-body { display: flex; flex: 1; flex-direction: column; padding: 14px 15px 15px; }
     .record-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 10px; }
     .record-rank { margin-right: auto; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; letter-spacing: .06em; }
     .badge { display: inline-flex; align-items: center; padding: 3px 7px; border-radius: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 8px; line-height: 1.4; letter-spacing: .02em; white-space: nowrap; }
