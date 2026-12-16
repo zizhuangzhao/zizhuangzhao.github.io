@@ -58,6 +58,17 @@
       "description": "面向公众的具身智能科普长页：指令到动作、动作分块与真机评测三个互动小实验，解释机器人如何从示教中学习。",
       "source": "创享艺苑原创科普（基于公开 VLA 资料整理）",
       "rights": "Original explainer by Chuangxiang Yiyuan. Linked papers, projects and VLA Guide chapters retain their original rights."
+    },
+    {
+      "id": "skydive-robotics",
+      "title": "Skydive 机器人项目看板",
+      "href": "resources/skydive-robotics/",
+      "description": "把 Awesome Skydive Robotics 的 104 条公开演示、项目与失败记录整理成可筛选看板，按仿真/真机、本体形态、任务和作者报告的结果分类。",
+      "source": "Awesome Skydive Robotics (CC0 1.0)",
+      "upstream": "https://github.com/LambdaHumanoid/Awesome-skydive-robotics",
+      "fork": "https://github.com/zizhuangzhao/Awesome-skydive-robotics",
+      "license": "CC0-1.0",
+      "records": 104
     }
   ],
   "integration": [
@@ -66,7 +77,8 @@
     "Hover-open disclosure controller with a 1.2-second close delay",
     "Parent website return links",
     "Deployment-relative paths",
-    "Static chapter roadmap replaces optional Bento presentation"
+    "Static chapter roadmap replaces optional Bento presentation",
+    "Skydive dashboard uses local JSON and the shared theme/disclosure scripts."
   ],
   "excluded": [
     ".git",
@@ -81,7 +93,8 @@
     "Third-party links and technical claims are not exhaustively verified.",
     "Static snapshot; source updates require a new reviewed copy.",
     "Progress is saved in the current browser; it is not cloud-synced.",
-    "Optional Bento editor/runtime excluded; original license documents are retained."
+    "Optional Bento editor/runtime excluded; original license documents are retained.",
+    "Skydive dashboard data is a static snapshot; upstream links and heat scores are not live."
   ],
   "sourceFilesUnchanged": true,
   "files": [
@@ -119,6 +132,21 @@
       "path": "resources/robotics-explainer/index.html",
       "bytes": 40682,
       "sha256": "35c8a0545e6f0782b7643a58b955c38c2139945c65e20899b9415f44f5f093ea"
+    },
+    {
+      "path": "resources/skydive-robotics/dashboard.js",
+      "bytes": 12941,
+      "sha256": "f94b4dd665e1b692f800a67ada0009f9f4dd10ac2808100e2eb50866f18c6230"
+    },
+    {
+      "path": "resources/skydive-robotics/data.json",
+      "bytes": 103322,
+      "sha256": "0ad97b4e2352861ed1ac2a0bef7277a9441b3fcd1c5db9131db5f7419c2d914e"
+    },
+    {
+      "path": "resources/skydive-robotics/index.html",
+      "bytes": 24551,
+      "sha256": "c45f362d6ff4e1e4290bf483a3a1ace72d5688987354011918d0425047c8f884"
     },
     {
       "path": "resources/vla-guide/404.html",

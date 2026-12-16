@@ -1,0 +1,2881 @@
+{
+  "meta": {
+    "title": "Awesome Skydive Robotics · 项目看板",
+    "generated_at": "2026-12-16T06:15:08+00:00",
+    "source_checked": "2026-12-16T14:07:46+08:00",
+    "source_commit": "9dd97eeb0bca13b13fbeb66967a8a969d0328719",
+    "source_repo": "https://github.com/LambdaHumanoid/Awesome-skydive-robotics",
+    "fork_repo": "https://github.com/zizhuangzhao/Awesome-skydive-robotics",
+    "license": "CC0-1.0",
+    "total": 104
+  },
+  "stats": {
+    "total": 104,
+    "videos": 71,
+    "projects": 14,
+    "simulation": 66,
+    "hardware": 27,
+    "outcomes": {
+      "success": 16,
+      "partial": 2,
+      "unknown": 49,
+      "unlabeled": 37
+    },
+    "platforms": {
+      "小红书": 52,
+      "GitHub": 35,
+      "X": 13,
+      "Others": 4
+    },
+    "kinds": {
+      "video": 71,
+      "project": 14,
+      "tool": 7,
+      "benchmark": 5,
+      "guide": 3,
+      "prompt": 2,
+      "paper": 2
+    },
+    "tasks": {
+      "manipulation": 58,
+      "pick-and-place": 31,
+      "grasping": 27,
+      "stacking": 12,
+      "sorting": 7,
+      "locomotion": 5,
+      "assembly": 5,
+      "long-horizon": 5,
+      "reaching": 5,
+      "door-opening": 3,
+      "cloth-folding": 1,
+      "drawing": 1
+    },
+    "embodiment": {
+      "dual-arm": 40,
+      "single-arm": 27,
+      "humanoid": 7,
+      "dexterous-hand": 3,
+      "mobile-robot": 2,
+      "quadruped": 2,
+      "gripper": 1,
+      "wheeled": 1
+    }
+  },
+  "entries": [
+    {
+      "id": "mobile-bottle-pass",
+      "name": "Mobile dual-arm bottle handoff attempt",
+      "name_zh": "轮式双臂真机尝试左右手传瓶",
+      "author": "Gavin and Rachel",
+      "url": "https://www.xiaohongshu.com/explore/6b21523a0000000009015eb0",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [
+        "dual-arm",
+        "mobile-robot"
+      ],
+      "tasks": [
+        "grasping",
+        "manipulation"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 1,
+        "score": 93.6,
+        "count": 245,
+        "as_of": "2026-12-16"
+      },
+      "zh": "右爪在桌边夹住瓶身。任务要求把瓶子交给左爪再放回桌上，未确认全程完成。视频为真机，帖中所附提示词却将环境描述为仿真。",
+      "en": "The right gripper reaches around a bottle at the table edge. The requested handoff and return to the table remain unconfirmed. The recording shows hardware although the supplied prompt describes a simulation."
+    },
+    {
+      "id": "mobile-dual-arm",
+      "name": "Drive a mobile base while moving both arms",
+      "name_zh": "轮式双臂在家居环境中边走边操作",
+      "author": "3白",
+      "url": "https://www.xiaohongshu.com/explore/6b215b53000000000401aeea",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "locomotion",
+        "manipulation"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 2,
+        "score": 89.3,
+        "count": 503,
+        "as_of": "2026-12-16"
+      },
+      "zh": "作者在家居环境中用 Skydive 协调轮式底盘、躯干和双臂，报告了网络延迟和双臂逆运动学问题。",
+      "en": "The operator reports coordinating a wheeled base, torso and two arms with Skydive in a home setting. They note network delays and inverse kinematics issues."
+    },
+    {
+      "id": "robodojo-bowl-panel",
+      "name": "RoboDojo bowl stacking with on-screen controls",
+      "name_zh": "RoboDojo 按钮操控双臂叠碗",
+      "author": "穆尧_YaoMarkMu",
+      "url": "https://www.xiaohongshu.com/explore/6b2130e6000000000a03d9a3",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "stacking",
+        "manipulation"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 3,
+        "score": 87.8,
+        "count": 411,
+        "as_of": "2026-12-16"
+      },
+      "zh": "实验室用 Skydive 测试三碗堆叠，左右臂各有一组控制按钮。01:36，右侧夹爪位于碗的上方，录像未能确认最终是否叠好。",
+      "en": "The lab tests Skydive on a three-bowl task with separate controls for each arm. At 01:36 the right gripper is over a bowl. The clip does not establish a completed stack."
+    },
+    {
+      "id": "sonny-block",
+      "name": "Voice-guided pick and place",
+      "name_zh": "语音指令搬积木",
+      "author": "Josh Gruenstein",
+      "url": "https://x.com/joshgruenstein/status/2132690652102037679",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "pick-and-place"
+      ],
+      "outcome": "unknown",
+      "platform": "X",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 4,
+        "score": 86.2,
+        "count": 1050,
+        "as_of": "2026-12-16"
+      },
+      "zh": "从一句语音指令开始，通过多相机界面控制夹爪，把积木移向纸盒。",
+      "en": "A voice request starts a real-time pick-and-place attempt using a multi-camera interface."
+    },
+    {
+      "id": "ruabench-timing",
+      "name": "Grasping with and without a simulation pause",
+      "name_zh": "暂停仿真与实时抓取对照",
+      "author": "于超 THU",
+      "url": "https://www.xiaohongshu.com/explore/6b212a42000000000f02bc48",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [],
+      "tasks": [
+        "grasping",
+        "manipulation"
+      ],
+      "outcome": "partial",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 5,
+        "score": 86.1,
+        "count": 259,
+        "as_of": "2026-12-16"
+      },
+      "zh": "团队报告，仿真在动作间暂停时，Skydive 抓偏后松爪、抬起并切换腕部视角，重新对准后完成抓取。实时运行时，指令发出时目标已移走。",
+      "en": "The team reports that Skydive recovered a missed grasp by switching to the wrist view while simulation paused between actions. In real time the target moved away before the command arrived."
+    },
+    {
+      "id": "sphinx-cups-apple",
+      "name": "Three cups and a guided apple pickup",
+      "name_zh": "三杯堆叠失败与示教后的苹果入碗",
+      "author": "Sphinx",
+      "url": "https://www.xiaohongshu.com/explore/6b217037000000001b029905",
+      "kind": "video",
+      "category": "video",
+      "environment": [],
+      "embodiment": [],
+      "tasks": [
+        "stacking",
+        "pick-and-place"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 6,
+        "score": 83.4,
+        "count": 43,
+        "as_of": "2026-12-16"
+      },
+      "zh": "作者报告，多视角和深度图仍未帮助 Skydive 叠好三只杯子。人先示范对齐和移动，随后换了苹果的位置，Skydive 抓起苹果，并完成了未示范的放入碗中步骤。",
+      "en": "Sphinx reports that Skydive could not stack three cups despite multiple views and depth maps. After a person demonstrated alignment and motion, it picked up a repositioned apple and put it in a bowl."
+    },
+    {
+      "id": "server-assembly",
+      "name": "Assemble a server",
+      "name_zh": "按清单装服务器",
+      "author": "Yusenthebot",
+      "url": "https://www.xiaohongshu.com/explore/6b20c01f000000001203d729",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "single-arm"
+      ],
+      "tasks": [
+        "assembly",
+        "long-horizon"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 7,
+        "score": 83.3,
+        "count": 225,
+        "as_of": "2026-12-16"
+      },
+      "zh": "约 00:15，夹爪提起内存条，对准主板上的 B2 插槽。右侧清单同步显示装配进度。",
+      "en": "At 0:15 the gripper carries a RAM module toward slot B2. The checklist on the right shows which assembly steps remain."
+    },
+    {
+      "id": "hardware-box-retry",
+      "name": "Retrying a physical task with a cardboard box",
+      "name_zh": "纸箱场景中的真机失败重试",
+      "author": "藝",
+      "url": "https://www.xiaohongshu.com/explore/6b2110eb0000000010034c1a",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 8,
+        "score": 81.9,
+        "count": 219,
+        "as_of": "2026-12-16"
+      },
+      "zh": "作者拍下了真机工作台上的纸箱和电脑画面，并记录了 Skydive 在操作失败后再次尝试的过程。",
+      "en": "The recording shows a cardboard box on the worktable alongside the computer display. The author reports that Skydive tries again after a failed attempt on the real robot."
+    },
+    {
+      "id": "christmas-box",
+      "name": "Assemble a gift box",
+      "name_zh": "组装圣诞礼盒",
+      "author": "Nikhil Abraham",
+      "url": "https://x.com/nikhilabm/status/2132725993974743377",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "assembly",
+        "long-horizon"
+      ],
+      "outcome": "success",
+      "platform": "X",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 9,
+        "score": 80.1,
+        "count": 1041,
+        "as_of": "2026-12-16"
+      },
+      "zh": "作者称，Skydive 通过浏览器面板控制双臂组装好圣诞礼盒，途中还自行纠正了操作失误。",
+      "en": "The author reports that Skydive assembled a Christmas box by clicking controls in a browser, correcting a mistake along the way."
+    },
+    {
+      "id": "panda-color",
+      "name": "Sort colored blocks",
+      "name_zh": "按颜色搬方块",
+      "author": "Embodied Momo",
+      "url": "https://www.xiaohongshu.com/explore/6b20af66000000000c00c488",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "single-arm"
+      ],
+      "tasks": [
+        "sorting"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 10,
+        "score": 80.1,
+        "count": 144,
+        "as_of": "2026-12-16"
+      },
+      "zh": "约 00:15，Panda 夹起蓝色方块。左侧全景显示移动方向，右侧腕部相机能看清夹爪如何对齐。",
+      "en": "At 0:15 the Panda lifts the blue cube. Compare the wide view with the wrist camera to see how the fingers line up."
+    },
+    {
+      "id": "mujoco-tricolor",
+      "name": "Stack three colors with two arms",
+      "name_zh": "MuJoCo 双臂三色堆叠",
+      "author": "柠",
+      "url": "https://www.xiaohongshu.com/explore/6b20b6b1000000001100de51",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "stacking",
+        "manipulation"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 11,
+        "score": 78.3,
+        "count": 100,
+        "as_of": "2026-12-16"
+      },
+      "zh": "作者参照 RoboDojo 搭建了 MuJoCo 场景。00:35，右臂把蓝块移到红绿两块上方，腕部视角显示对齐情况。",
+      "en": "In a MuJoCo scene inspired by RoboDojo, the right arm brings the blue cube over the red and green pair. Wrist views show the remaining offset."
+    },
+    {
+      "id": "robodojo-stack",
+      "name": "Stack blocks in RoboDojo",
+      "name_zh": "RoboDojo 异材质堆叠",
+      "author": "荣花直辉",
+      "url": "https://www.xiaohongshu.com/explore/6b20ea2f000000000b0396fa",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "stacking"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 12,
+        "score": 74.1,
+        "count": 40,
+        "as_of": "2026-12-16"
+      },
+      "zh": "约 00:31，右爪正夹住浅色方块。自制面板同时展示头部和双腕视角，记录三种材质方块的堆叠尝试。",
+      "en": "At 0:31 the right gripper closes on the light block. The head and wrist cameras show the same attempt from three angles."
+    },
+    {
+      "id": "drawer-block",
+      "name": "Put a block in a drawer and close it",
+      "name_zh": "双臂拉开抽屉收积木",
+      "author": "Zheng Geng",
+      "url": "https://www.xiaohongshu.com/explore/6b210103000000002503bf82",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "pick-and-place",
+        "door-opening",
+        "long-horizon"
+      ],
+      "outcome": "success",
+      "platform": "小红书",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 13,
+        "score": 72.6,
+        "count": 37,
+        "as_of": "2026-12-16"
+      },
+      "zh": "01:10，一只夹爪拉开抽屉，另一只夹着红块。作者报告随后把方块放入并关上抽屉。",
+      "en": "At 01:10 one arm has opened the drawer while the other holds a red cube. The author reports putting the cube inside and closing the drawer."
+    },
+    {
+      "id": "jaka-bowl",
+      "name": "Skydive on a real JAKA arm",
+      "name_zh": "真机实验，skydive",
+      "author": "柠",
+      "url": "https://www.xiaohongshu.com/explore/6b20e0ee000000000901e750",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [
+        "single-arm"
+      ],
+      "tasks": [
+        "grasping",
+        "pick-and-place"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 14,
+        "score": 70.6,
+        "count": 36,
+        "as_of": "2026-12-16"
+      },
+      "zh": "三路相机记录 JAKA 机械臂搬碗的过程。00:35，夹爪提着碗移向右侧。到 02:29，碗已放在白盘上。",
+      "en": "Three camera views follow a JAKA arm as it moves a bowl. At 00:35 the bowl is in the air. By 02:29 it rests on the white plate."
+    },
+    {
+      "id": "robodojo-conveyor",
+      "name": "Arrange digits and match a moving object",
+      "name_zh": "RoboDojo 排数字与传送带抓取",
+      "author": "olivervia",
+      "url": "https://www.xiaohongshu.com/explore/6b21040d000000000e002a57",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "sorting",
+        "grasping"
+      ],
+      "outcome": "partial",
+      "platform": "小红书",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 15,
+        "score": 70.6,
+        "count": 36,
+        "as_of": "2026-12-16"
+      },
+      "zh": "作者用两条提示词分别测试数字排列和传送带抓取。最大数排列成功，移动中的匹配物体没抓到。",
+      "en": "The author reports arranging the digits into the largest number, then missing the matching object on a moving conveyor. The post includes both prompts."
+    },
+    {
+      "id": "panda-redirect",
+      "name": "Switch from red to yellow mid-stack",
+      "name_zh": "堆叠途中把红块换成黄块",
+      "author": "Aravind Rajeswaran",
+      "url": "https://x.com/aravindr93/status/2132662449820336511",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "single-arm"
+      ],
+      "tasks": [
+        "sorting",
+        "stacking"
+      ],
+      "outcome": "unknown",
+      "platform": "X",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 16,
+        "score": 69.4,
+        "count": 199,
+        "as_of": "2026-12-16"
+      },
+      "zh": "约 1 分 17 秒时，操作者在搭五层积木塔的途中要求把红块换成黄块。多数片段为两倍速。",
+      "en": "Around 1:17, the operator asks for yellow instead of red while building a five-block tower. Most of the footage runs at 2× speed."
+    },
+    {
+      "id": "galbot-case-apple",
+      "name": "Galbot G1 handles a glasses case and an apple",
+      "name_zh": "银河通用 G1 尝试依次搬放眼镜盒和苹果",
+      "author": "John Cat",
+      "url": "https://www.xiaohongshu.com/explore/6b217fe9000000001203b0a3",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [
+        "dual-arm",
+        "mobile-robot"
+      ],
+      "tasks": [
+        "grasping",
+        "pick-and-place"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 17,
+        "score": 68.6,
+        "count": 28,
+        "as_of": "2026-12-16"
+      },
+      "zh": "界面标有 SIM，作者称实际使用银河通用 G1 真机。语音任务是先把眼镜盒放上烤盘，再把苹果放进盘子。作者只展示了表现最好的一段，并报告多次抓空。",
+      "en": "The operator identifies the robot as a physical Galbot G1 despite the SIM label. Skydive was asked to put a glasses case on a baking tray, then an apple on a plate. The operator shared the best take and reported repeated missed grasps."
+    },
+    {
+      "id": "fr3-docking",
+      "name": "Dock a cylinder",
+      "name_zh": "圆柱精准对位",
+      "author": "吃不胖火柴人",
+      "url": "https://www.xiaohongshu.com/explore/6b20b3c3000000002a010c14",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "single-arm"
+      ],
+      "tasks": [
+        "pick-and-place"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 18,
+        "score": 67.7,
+        "count": 33,
+        "as_of": "2026-12-16"
+      },
+      "zh": "约 08:51，FR3 夹着橙色圆柱移向青色圆环。右上角的腕部视角能看出两者还差多少距离。",
+      "en": "Around 8:51 the FR3 grips the orange cylinder beside the teal target. The wrist view shows the gap to the center."
+    },
+    {
+      "id": "urai-two-point",
+      "name": "Two-point pick and place on a dual-arm robot with URAI",
+      "name_zh": "通过 URAI 两点抓放界面操作双臂真机",
+      "author": "具身人机",
+      "url": "https://www.xiaohongshu.com/explore/6b2131e1000000001003d7e9",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "pick-and-place"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 19,
+        "score": 67.7,
+        "count": 33,
+        "as_of": "2026-12-16"
+      },
+      "zh": "作者把三个月前搭建的控制界面用于 Skydive 真机测试。URAI 的俯视画面中可见双臂夹爪、数字积木和碗，两点抓放模式下显示了左臂的定位标记。",
+      "en": "The author reused a control interface built three months earlier for a Skydive test. The overhead view shows both grippers, numbered blocks and bowls, with a marker for the left arm in two-point pick-and-place mode."
+    },
+    {
+      "id": "dual-arm-tray-switch",
+      "name": "Switching tasks in a dual-arm tray simulation",
+      "name_zh": "双臂仿真中切换积木操作任务",
+      "author": "夏天喝可乐",
+      "url": "https://www.xiaohongshu.com/explore/6b21558a000000000f02be71",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 20,
+        "score": 65.6,
+        "count": 30,
+        "as_of": "2026-12-16"
+      },
+      "zh": "作者在自建仿真环境里用 Skydive 遥操双臂。右夹爪悬在托盘里的蓝色方块上方，橙色方块在托盘左侧。作者将切换任务时的停顿归因于网络延迟。",
+      "en": "In the author’s simulator, the right gripper hovers over a blue cube in a tray, with an orange cube to the left. The author attributes a pause when Skydive switches tasks to network latency."
+    },
+    {
+      "id": "piper-red-block",
+      "name": "PiPER gripper lifts a red block",
+      "name_zh": "PiPER 真机夹起红色方块",
+      "author": "Don Dominic",
+      "url": "https://www.xiaohongshu.com/explore/6b2128130000000016009261",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "grasping"
+      ],
+      "outcome": "success",
+      "platform": "小红书",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 21,
+        "score": 64.2,
+        "count": 29,
+        "as_of": "2026-12-16"
+      },
+      "zh": "03:12，一只夹爪把红色方块提离桌面。笔记本上能看到俯视画面和左右臂各自的控制面板。作者称首次尝试就完成了任务。",
+      "en": "At 03:12 one PiPER gripper holds a red block above the table. The laptop shows the overhead view and separate controls for each arm. The author reports completing the task on the first attempt."
+    },
+    {
+      "id": "robodojo-shirt",
+      "name": "Fold a shirt in RoboDojo",
+      "name_zh": "RoboDojo 双臂叠衣",
+      "author": "thinking",
+      "url": "https://www.xiaohongshu.com/explore/6b20dc9a000000000c00eec4",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "cloth-folding"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 22,
+        "score": 62.1,
+        "count": 28,
+        "as_of": "2026-12-16"
+      },
+      "zh": "两只夹爪靠近粉色上衣的袖口。主视角叠加了桌面网格，旁边的双腕画面可以观察布料随夹爪移动的变化。",
+      "en": "Two grippers approach the sleeves of a pink shirt. The main view shows a grid over the table, with both wrist views beside it."
+    },
+    {
+      "id": "skyrua",
+      "name": "SkyRUA",
+      "name_zh": "SkyRUA 双臂编程控制台",
+      "author": "HexaFuture",
+      "url": "https://github.com/HexaFuture/SkyRUA",
+      "kind": "project",
+      "category": "simulation",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "pick-and-place"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 23,
+        "score": 60.9,
+        "count": 6,
+        "as_of": "2026-12-16"
+      },
+      "zh": "网页并排显示 RoboDojo 相机画面和 Python 编辑器，操作者可编写代码控制双臂。代码执行间隙仿真暂停，便于观察场景。",
+      "en": "A browser shows RoboDojo camera views and a Python editor for controlling two arms. The simulation pauses between commands while the operator inspects the scene."
+    },
+    {
+      "id": "runtime-trunk",
+      "name": "Draw an elephant’s trunk",
+      "name_zh": "补画大象鼻子",
+      "author": "Runtime",
+      "url": "https://x.com/runtimesi/status/2132733325467082883",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [
+        "single-arm"
+      ],
+      "tasks": [
+        "drawing"
+      ],
+      "outcome": "success",
+      "platform": "X",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 24,
+        "score": 59.2,
+        "count": 97,
+        "as_of": "2026-12-16"
+      },
+      "zh": "据 Runtime 记录，机械臂用 106 秒补画了象鼻。原帖还对比了不同控制方法画出的线条。",
+      "en": "Runtime reports that the arm took 106 seconds to draw the trunk. The post compares strokes from several controllers."
+    },
+    {
+      "id": "dual-arm-depth",
+      "name": "Real dual-arm corrections from 2D views",
+      "name_zh": "双臂真机凭二维画面反复纠偏",
+      "author": "好运",
+      "url": "https://www.xiaohongshu.com/explore/6b21355d000000002503b681",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "reaching",
+        "manipulation"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 25,
+        "score": 58.5,
+        "count": 23,
+        "as_of": "2026-12-16"
+      },
+      "zh": "作者报告，测试未提供示教视频或额外工具。相机画面和双臂姿态图展示了夹爪在碗旁反复调整的过程，作者指出仅凭二维画面难以判断高度和纵深。",
+      "en": "The operator reports testing Skydive without demonstrations or extra tools. Camera views and an arm pose display accompany repeated adjustments near a bowl. The author notes difficulty judging height and depth."
+    },
+    {
+      "id": "so101-two-blocks",
+      "name": "SO-101 sorts two blocks in MuJoCo",
+      "name_zh": "SO-101 在 MuJoCo 中分拣双色方块",
+      "author": "电波Robot",
+      "url": "https://www.xiaohongshu.com/explore/6b212e8c000000000d0062cd",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "single-arm"
+      ],
+      "tasks": [
+        "pick-and-place",
+        "sorting"
+      ],
+      "outcome": "success",
+      "platform": "小红书",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 26,
+        "score": 57.1,
+        "count": 22,
+        "as_of": "2026-12-16"
+      },
+      "zh": "Skydive 操控 SO-101，先把橙块放到绿色区域，再把蓝块放到黄色区域。00:26，界面显示任务完成。作者记录了 18 步操作，用时 25.5 秒。",
+      "en": "Skydive guides the SO-101 arm to place the orange block on green and the blue block on yellow. The simulator shows completion at 00:26. The author reports 18 actions in 25.5 seconds."
+    },
+    {
+      "id": "skydive-in-robotics",
+      "name": "Skydive in Robotics",
+      "name_zh": "Skydive in Robotics",
+      "author": "619lyz",
+      "url": "https://github.com/619lyz/skydive-in-robotics",
+      "kind": "project",
+      "category": "simulation",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "single-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "grasping"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 27,
+        "score": 56.3,
+        "count": 5,
+        "as_of": "2026-12-16"
+      },
+      "zh": "浏览器中可选 5 个 MuJoCo 任务。对照主视角和腕部相机，用拖拽或按钮操控 Panda 机械臂，也可以用项目提供的提示词测试 Skydive。",
+      "en": "Try five MuJoCo tasks in a browser. Compare the main and wrist camera views as you guide a Panda arm with drag handles or buttons."
+    },
+    {
+      "id": "mesh-cup-grasp",
+      "name": "A robot arm lifts an orange object toward a mesh cup",
+      "name_zh": "真机夹爪提起橙色物体并移向网杯",
+      "author": "格子不吃蛋",
+      "url": "https://www.xiaohongshu.com/explore/6b21bab8000000000f029f91",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [],
+      "tasks": [
+        "grasping",
+        "pick-and-place"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 28,
+        "score": 56.0,
+        "count": 17,
+        "as_of": "2026-12-16"
+      },
+      "zh": "这段 Skydive 真机录像中，夹爪从绿色桌面提起橙色物体并移向网杯，笔记本同步显示夹爪视角。部分片段以三倍速播放。作者报告操作曾因安全限制中止，未确认物体最终放入杯中。",
+      "en": "In this Skydive hardware test, the gripper lifts an orange object from a green table and moves toward a mesh cup. The laptop shows the gripper camera. Parts play at 3× speed. The author reports safety stops. Final placement is unconfirmed."
+    },
+    {
+      "id": "piperx-visual-cues",
+      "name": "Stacking blocks on PiperX with and without visual cues",
+      "name_zh": "PiperX 真机叠方块，有无视觉提示对比",
+      "author": "舟舟不皱眉头",
+      "url": "https://www.xiaohongshu.com/explore/6b21169600000000040196a3",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "pick-and-place",
+        "stacking"
+      ],
+      "outcome": "success",
+      "platform": "小红书",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 29,
+        "score": 55.7,
+        "count": 21,
+        "as_of": "2026-12-16"
+      },
+      "zh": "00:48，作者并排展示两次真机尝试。没有视觉提示时绿块留在桌上，加入目标标记后绿块叠到了红块上。",
+      "en": "At 00:48 the author compares two PiperX runs. The green block stays on the table without visual cues and lands on the red block with cues."
+    },
+    {
+      "id": "libero-soup",
+      "name": "Pack soup and tomato sauce in LIBERO-10",
+      "name_zh": "LIBERO-10 汤罐与番茄酱入篮",
+      "author": "Kun Song",
+      "url": "https://www.xiaohongshu.com/explore/6b21064d000000000401a744",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "single-arm"
+      ],
+      "tasks": [
+        "pick-and-place",
+        "sorting"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 30,
+        "score": 53.6,
+        "count": 20,
+        "as_of": "2026-12-16"
+      },
+      "zh": "目标是把字母汤和番茄酱放进篮子。视频并排展示全景和腕部视角，可以看夹爪如何在多种包装中选取目标。",
+      "en": "The task calls for alphabet soup and tomato sauce. Compare the wrist camera with the scene view as the gripper selects an item among several packages."
+    },
+    {
+      "id": "relative-motion-teaching",
+      "name": "Hold-to-move control before and after a demonstration",
+      "name_zh": "按住移动、松开停止：示教前后的操作对比",
+      "author": "厂长李同学",
+      "url": "https://www.xiaohongshu.com/explore/6b214e23000000001100cd42",
+      "kind": "video",
+      "category": "video",
+      "environment": [],
+      "embodiment": [],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 31,
+        "score": 53.6,
+        "count": 20,
+        "as_of": "2026-12-16"
+      },
+      "zh": "作者去掉辅助线和数值步长，只允许按住按钮移动、松开停止。作者称，Skydive 在没有示范时很难完成操作，看过一次示范后，下一次尝试就成功了。",
+      "en": "The operator removed guide lines and numeric step sizes. Skydive had difficulty moving by holding and releasing buttons. The operator reports success on the next attempt after one demonstration."
+    },
+    {
+      "id": "hzjack-right-hand",
+      "name": "A real dexterous hand attempts to grasp a yellow cube",
+      "name_zh": "真机右侧灵巧手尝试抓取黄色方块",
+      "author": "hzJack",
+      "url": "https://www.xiaohongshu.com/explore/6b216f060000000015025f78",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [
+        "dexterous-hand"
+      ],
+      "tasks": [
+        "grasping"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 32,
+        "score": 52.9,
+        "count": 16,
+        "as_of": "2026-12-16"
+      },
+      "zh": "hzJack 将第一视角和双腕相机画面放在同一页面，让 Skydive 用右手抓取黄色方块。作者称，直接控制关节和指定指尖目标都难以灵活调节单根手指，手靠近方块时 Skydive 停止了操作。",
+      "en": "hzJack tested Skydive with a first-person view and two wrist cameras. The author reports difficulty controlling individual fingers with both joint commands and fingertip targets, and says Skydive stopped near the cube."
+    },
+    {
+      "id": "yam-two-objects",
+      "name": "Pack a brick, then a ball",
+      "name_zh": "先装积木，再装球",
+      "author": "Jiafei Duan",
+      "url": "https://x.com/DJiafei/status/2132760093397492181",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "pick-and-place"
+      ],
+      "outcome": "unknown",
+      "platform": "X",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 33,
+        "score": 52.4,
+        "count": 87,
+        "as_of": "2026-12-16"
+      },
+      "zh": "从俯视、侧视和双腕相机观察仿真双臂，看看如何用关节滑杆先装入积木，再装入小球。",
+      "en": "Watch a simulated pair of arms pack a brick, then a ball. Four camera views show each move alongside the joint controls."
+    },
+    {
+      "id": "dexjoco",
+      "name": "SkyDive × DexJoCo",
+      "name_zh": "DexJoCo 灵巧手控制台",
+      "author": "Liang-ZX",
+      "url": "https://github.com/Liang-ZX/SkyDive-RUA-DexJoCo",
+      "kind": "project",
+      "category": "simulation",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "single-arm",
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "grasping",
+        "assembly"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 34,
+        "score": 51.3,
+        "count": 3,
+        "as_of": "2026-12-16"
+      },
+      "zh": "项目提供浏览器控制台和提示词，供 Skydive 通过键盘操控仿真 Allegro 灵巧手。预览展示脚本抬起销钉，尚无 Skydive 完成插销的实测结果。",
+      "en": "A browser interface and prompts let Skydive control simulated Allegro hands with a keyboard. The preview shows a scripted peg lift, not a completed insertion by Skydive."
+    },
+    {
+      "id": "robodojo-bowls",
+      "name": "Stack three bowls in RoboDojo",
+      "name_zh": "RoboDojo 双臂叠三只碗",
+      "author": "樱花雪",
+      "url": "https://www.xiaohongshu.com/explore/6b212e30000000000d006196",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "stacking",
+        "pick-and-place"
+      ],
+      "outcome": "success",
+      "platform": "小红书",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 35,
+        "score": 50.7,
+        "count": 17,
+        "as_of": "2026-12-16"
+      },
+      "zh": "Skydive 在网页中编写并运行 Python 代码，控制仿真双臂把三只碗叠在一起。02:36，RoboDojo 显示任务成功，得分 100，共 203 个仿真步。",
+      "en": "Skydive writes and runs Python commands to stack three bowls with two simulated arms. At 02:36 RoboDojo reports success with a score of 100 after 203 simulation steps."
+    },
+    {
+      "id": "skydive-humanoid",
+      "name": "Skydive-Humanoid",
+      "name_zh": "Skydive-Humanoid 仿真 G1 搬运饮料罐",
+      "author": "ShengqianChen",
+      "url": "https://github.com/ShengqianChen/Skydive-Humanoid",
+      "kind": "project",
+      "category": "simulation",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "humanoid"
+      ],
+      "tasks": [
+        "grasping",
+        "pick-and-place"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 36,
+        "score": 49.1,
+        "count": 2,
+        "as_of": "2026-12-16"
+      },
+      "zh": "Skydive 通过网页控制仿真宇树 G1，任务是抓起饮料罐，放进打开的抽屉或放到蓝色盘子上。团队报告，经过五次试错，G1 用 37 秒将罐子放入抽屉，随后 118 秒内未能关上抽屉。",
+      "en": "Skydive uses a browser console to guide a simulated Unitree G1 as it picks up a soda can and moves it to an open drawer or a blue plate. After five attempts, the team reports that G1 placed the can in the drawer in 37 seconds but could not…"
+    },
+    {
+      "id": "wheeled-peg",
+      "name": "Wheeled quadruped aligns a peg with a ring",
+      "name_zh": "轮足机器人用机械臂对准插孔",
+      "author": "硅基漫步",
+      "url": "https://www.xiaohongshu.com/explore/6b214250000000000c00f382",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "quadruped",
+        "single-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "assembly"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 37,
+        "score": 47.9,
+        "count": 16,
+        "as_of": "2026-12-16"
+      },
+      "zh": "仿真轮足机器人背部的机械臂将红色销钉移到圆环上方。俯视与侧视画面显示对准过程，原帖未说明插入深度。",
+      "en": "A simulated arm mounted on a wheeled quadruped holds a red peg over a ring. Top and side views show the alignment attempt. The post does not establish insertion depth."
+    },
+    {
+      "id": "so101-paper-transfer",
+      "name": "SO-101 moves a paper ball between two dishes",
+      "name_zh": "SO-101 真机将纸团从一个浅碟移到另一个浅碟",
+      "author": "大果丁",
+      "url": "https://www.xiaohongshu.com/explore/6b21d458000000000902d992",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [
+        "single-arm"
+      ],
+      "tasks": [
+        "grasping",
+        "pick-and-place"
+      ],
+      "outcome": "success",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 38,
+        "score": 45.9,
+        "count": 12,
+        "as_of": "2026-12-16"
+      },
+      "zh": "这段五倍速录屏中，Skydive 通过 RUA Axis 关节面板操控 SO-101。侧面相机拍到机械臂在 00:23 提起纸团，到 00:27 已将纸团放入近处的浅碟。作者称直接控制真机舵机，未使用 ROS 2。",
+      "en": "In this 5× recording, Skydive uses the RUA Axis joint controls to move a crumpled paper ball between two dishes. The side camera shows the SO-101 lifting the ball at 00:23 and releasing it into the nearer dish by 00:27. The author reports…"
+    },
+    {
+      "id": "cola-bottle-grasp",
+      "name": "Grasping a cola bottle on a round table",
+      "name_zh": "真机在圆桌上尝试抓取可乐瓶",
+      "author": "王广聪",
+      "url": "https://www.xiaohongshu.com/explore/6b21380c0000000029010da5",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [],
+      "tasks": [
+        "grasping"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 39,
+        "score": 45.7,
+        "count": 14,
+        "as_of": "2026-12-16"
+      },
+      "zh": "作者用 Skydive 测试真机抓取圆桌上纸盒旁的可乐瓶。录像同时展示全景和两路腕部画面，作者报告三次尝试中成功两次。",
+      "en": "The Skydive test shows a cola bottle beside a cardboard box on a round table. Two wrist cameras complement the wide view. The author reports two successful grasps in three attempts."
+    },
+    {
+      "id": "skydive2robot",
+      "name": "skydive2robot",
+      "name_zh": "skydive2robot 双臂控制台",
+      "author": "Hooraydaydayup",
+      "url": "https://github.com/Hooraydaydayup/skydive2robot",
+      "kind": "project",
+      "category": "simulation",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "grasping"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 40,
+        "score": 44.5,
+        "count": 2,
+        "as_of": "2026-12-16"
+      },
+      "zh": "Skydive 通过单击或长按网页按钮控制 RoboDojo 中的 ARX X5 仿真双臂。控制台同步显示头部和双腕视角，作者公开的这次尝试未能完成抓取。",
+      "en": "Skydive uses clicks or sustained presses to move two simulated ARX X5 arms in RoboDojo. The console shows a head camera and two wrist views. The recorded attempt did not complete the pickup."
+    },
+    {
+      "id": "h2x-kitchen",
+      "name": "H2-X walks toward a kitchen island in simulation",
+      "name_zh": "H2-X 在仿真厨房中走向岛台",
+      "author": "Flood Sung",
+      "url": "https://www.xiaohongshu.com/explore/6b219275000000001600912d",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [],
+      "tasks": [
+        "locomotion"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 41,
+        "score": 44.3,
+        "count": 11,
+        "as_of": "2026-12-16"
+      },
+      "zh": "在 Water Plants 场景中，H2-X 人形机器人走向岛台上的盆栽。Skydive 界面同时显示运动规划指令、第一视角和外部视角。",
+      "en": "In the Water Plants scene, the H2-X humanoid walks toward a potted plant. The Skydive interface shows the planner command alongside first-person and external views."
+    },
+    {
+      "id": "dual-arm-four-cubes",
+      "name": "Four cubes flank a tray in a dual-arm simulation",
+      "name_zh": "双臂仿真挑战托盘两侧的四个方块",
+      "author": "夏天喝可乐",
+      "url": "https://www.xiaohongshu.com/explore/6b215d46000000001b0298a8",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 42,
+        "score": 43.7,
+        "count": 13,
+        "as_of": "2026-12-16"
+      },
+      "zh": "作者在第二次 Skydive 双臂仿真中增加了难度。两个橙色方块在左侧，两个蓝色方块在右侧，两臂之间放着一个空托盘。",
+      "en": "For a harder Skydive trial, the author places two orange cubes on the left and two blue cubes on the right. The simulated arms share an empty tray in the middle."
+    },
+    {
+      "id": "openarmx-stack",
+      "name": "OpenArmX picks and stacks blocks",
+      "name_zh": "OpenArmX 双臂真机抓取并堆叠方块",
+      "author": "ORIBOT原初智能R＆D",
+      "url": "https://www.xiaohongshu.com/explore/6b21747c000000002a005cc1",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "grasping",
+        "stacking"
+      ],
+      "outcome": "success",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 43,
+        "score": 42.6,
+        "count": 9,
+        "as_of": "2026-12-16"
+      },
+      "zh": "ORIBOT 团队报告，Skydive 结合多路相机画面和三维模型，通过笛卡尔控制界面操控 OpenArmX 双臂真机，完成方块抓取和堆叠。",
+      "en": "ORIBOT reports that Skydive used multiple camera views, a 3D model and a Cartesian control panel to pick up and stack physical blocks on OpenArmX."
+    },
+    {
+      "id": "xie-g1",
+      "name": "Walk and move a bottle with G1",
+      "name_zh": "G1 行走与搬瓶子",
+      "author": "Weiji Xie",
+      "url": "https://x.com/Shi_Soul/status/2132712395860762666",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "humanoid"
+      ],
+      "tasks": [
+        "locomotion",
+        "reaching",
+        "pick-and-place"
+      ],
+      "outcome": "success",
+      "platform": "X",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 44,
+        "score": 41.0,
+        "count": 42,
+        "as_of": "2026-12-16"
+      },
+      "zh": "作者称，Skydive 只看视频，用键盘指挥仿真 G1，无法读取本体感知数据或仿真器内部状态。行走由运动策略执行，手部由逆运动学控制。经过几次尝试后，G1 把瓶子移到了绿色区域。",
+      "en": "According to the author, Skydive steers a simulated G1 by keyboard using video alone, with no access to proprioception or privileged simulator data. A locomotion policy handles walking and inverse kinematics controls the hands. The author…"
+    },
+    {
+      "id": "dexmal-bowl",
+      "name": "Two grippers approach a bowl on a real table",
+      "name_zh": "双臂真机对准桌面上的碗",
+      "author": "这里是外卖员",
+      "url": "https://www.xiaohongshu.com/explore/6b215c6600000000060247a4",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "grasping"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 45,
+        "score": 36.5,
+        "count": 8,
+        "as_of": "2026-12-16"
+      },
+      "zh": "作者用 Skydive 尝试抓碗。面板同时显示俯视和夹爪近景，左右臂分别控制。作者注明面板由 Ethan Wu 制作。",
+      "en": "The operator tests a bowl grasp with Skydive. The panel shows an overhead view and close-ups of the grippers, with separate controls for each arm. The author credits Ethan Wu for the panel."
+    },
+    {
+      "id": "libero-basket",
+      "name": "Move butter into a basket in LIBERO",
+      "name_zh": "LIBERO 黄油入篮练习",
+      "author": "魂小人",
+      "url": "https://www.xiaohongshu.com/explore/6b20f6f1000000001b02a686",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "single-arm"
+      ],
+      "tasks": [
+        "pick-and-place"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 46,
+        "score": 36.5,
+        "count": 8,
+        "as_of": "2026-12-16"
+      },
+      "zh": "夹爪把黄油移向篮子。练习模式允许 500 步，视频后段已超过原任务的 280 步上限。",
+      "en": "The arm carries a butter packet toward a basket. The practice run allows 500 steps, and the display shows it passing the original 280-step limit."
+    },
+    {
+      "id": "cyrus-arx-gripper",
+      "name": "Adjusting the ARX right gripper with three camera views",
+      "name_zh": "三路相机下调节 ARX 右臂夹爪",
+      "author": "Cyrus",
+      "url": "https://www.xiaohongshu.com/explore/6b219a910000000028010b5c",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 47,
+        "score": 34.9,
+        "count": 6,
+        "as_of": "2026-12-16"
+      },
+      "zh": "Cyrus 的 Skydive 真机录屏同时展示了俯视和双腕相机画面。Robot Pilot 面板选中 ARX 右臂后，桌面上方的夹爪先收拢再张开。",
+      "en": "In this Skydive hardware test, Cyrus shows the overhead and wrist views side by side. With ARX-R selected in Robot Pilot, the operator interface shows the gripper closing and reopening above the worktable."
+    },
+    {
+      "id": "shaowei-mujoco-prism",
+      "name": "A MuJoCo arm places a purple hexagonal prism in the green zone",
+      "name_zh": "MuJoCo 机械臂将紫色六棱柱放入绿区",
+      "author": "少威shaowei",
+      "url": "https://www.xiaohongshu.com/explore/6b21deca000000001401b1e4",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "single-arm"
+      ],
+      "tasks": [
+        "grasping",
+        "pick-and-place"
+      ],
+      "outcome": "success",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 48,
+        "score": 34.9,
+        "count": 6,
+        "as_of": "2026-12-16"
+      },
+      "zh": "少威在 MuJoCo 多物体抓取实验台上测试 Skydive。机械臂从九个物体中抓起紫色六棱柱，放入绿区。面板确认放置成功后，机械臂又夹起了粉色胶囊。",
+      "en": "In Shaowei’s Skydive test, a simulated arm picks up a purple hexagonal prism from a grid of nine objects. The control panel confirms delivery to the green zone before the arm picks up a pink capsule."
+    },
+    {
+      "id": "skylive-so-arm101",
+      "name": "skylive-so-arm101",
+      "name_zh": "skylive-so-arm101 机械臂网页控制台",
+      "author": "monicaffy108-alt",
+      "url": "https://github.com/monicaffy108-alt/skylive-so-arm101",
+      "kind": "project",
+      "category": "simulation",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "single-arm"
+      ],
+      "tasks": [
+        "pick-and-place"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 49,
+        "score": 34.6,
+        "count": 1,
+        "as_of": "2026-12-16"
+      },
+      "zh": "作者给出的 Skydive 示例任务是点击网页上的机械臂和夹爪控件，将红色方块放入盒中。服务默认模拟机械臂。仓库已提供串口驱动，尚未展示 Skydive 真机实测。",
+      "en": "The guide asks Skydive to move a red block into a box using browser controls for the arm and gripper. The server defaults to a mock arm. The repository includes a serial driver but shows no Skydive hardware trial."
+    },
+    {
+      "id": "gripper-retries",
+      "name": "Real arm retries after empty grasps",
+      "name_zh": "真机夹爪抓空后反复下降重试",
+      "author": "汉英小词典",
+      "url": "https://www.xiaohongshu.com/explore/6b2161a00000000013005ff7",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [
+        "single-arm"
+      ],
+      "tasks": [
+        "grasping",
+        "reaching"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 50,
+        "score": 34.4,
+        "count": 7,
+        "as_of": "2026-12-16"
+      },
+      "zh": "作者自建的网页支持画轨迹和点击按钮控制末端。Skydive 对齐目标后下降、闭合夹爪、抬起检查，多次抓空后继续尝试。",
+      "en": "The operator built a web panel with trajectory drawing and end-effector buttons. Skydive aligns the gripper, closes it and lifts to check the grasp, repeating after misses."
+    },
+    {
+      "id": "tangram-rizon",
+      "name": "Fit tangram pieces with a Rizon 4s",
+      "name_zh": "Rizon 4s 拼七巧板",
+      "author": "Zane",
+      "url": "https://www.xiaohongshu.com/explore/6b210df5000000000202ea02",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "single-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "assembly",
+        "long-horizon"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 51,
+        "score": 31.6,
+        "count": 6,
+        "as_of": "2026-12-16"
+      },
+      "zh": "在 Isaac Sim 里，非夕 Rizon 4s 尝试将七巧板拼进方框。作者记录了 59 分 51 秒和 983 条命令，视频为 10 倍速。",
+      "en": "A simulated Rizon 4s moves colored tiles into a square frame. The author reports 983 commands in 59 min 51 s, shown at 10× speed."
+    },
+    {
+      "id": "embodied-rua-skydive",
+      "name": "Embodied RUA Skydive",
+      "name_zh": "行知多任务仿真平台",
+      "author": "FBddcz",
+      "url": "https://github.com/FBddcz/Embodied-RUA-Skydive",
+      "kind": "project",
+      "category": "simulation",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "single-arm",
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "grasping"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 52,
+        "score": 31.3,
+        "count": 1,
+        "as_of": "2026-12-16"
+      },
+      "zh": "行知为 Skydive 提供多视角画面、按钮和键盘控制，可在 Panda、LIBERO 和 DexJoCo 任务中记录每轮操作。作者尚未用官方 Skydive 客户端实测。",
+      "en": "A browser interface for Skydive with camera views, keyboard controls and per-run logs for Panda, LIBERO and DexJoCo tasks. The author has not tested the official Skydive client yet."
+    },
+    {
+      "id": "skydive-gui",
+      "name": "Skydive GUI",
+      "name_zh": "Skydive GUI 视触觉机械臂仿真台",
+      "author": "gulucaptain",
+      "url": "https://github.com/gulucaptain/skydive-GUI",
+      "kind": "project",
+      "category": "simulation",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "single-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "grasping"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 53,
+        "score": 31.3,
+        "count": 1,
+        "as_of": "2026-12-16"
+      },
+      "zh": "在 Skydive in Robotics 双相机画面旁加入双指接触热图，也可接入外部触觉图像流。取碗放盘测试使用鼠标操作回放，未调用 Skydive 客户端。",
+      "en": "This extension of Skydive in Robotics adds fingertip contact maps and external tactile image streams alongside two camera views. The bowl transfer used pointer replay without the Skydive client."
+    },
+    {
+      "id": "skydive-robot-use",
+      "name": "Skydive Robot Use",
+      "name_zh": "Skydive Robot Use",
+      "author": "MuQY1818",
+      "url": "https://github.com/MuQY1818/Skydive-Robot-Use",
+      "kind": "project",
+      "category": "simulation",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "single-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "sorting",
+        "door-opening"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 54,
+        "score": 31.3,
+        "count": 1,
+        "as_of": "2026-12-16"
+      },
+      "zh": "你和 Skydive 可以用同一套 MuJoCo 控制面板操控 Panda 机械臂，试试分拣方块或拉开微波炉门。",
+      "en": "Use the same MuJoCo control panel as Skydive to steer a Panda arm, sort cubes or pull open a microwave door."
+    },
+    {
+      "id": "gripper-pose-blocks",
+      "name": "Real gripper approaches an orange block",
+      "name_zh": "真机夹爪对准橙色积木",
+      "author": "我先睡一步",
+      "url": "https://www.xiaohongshu.com/explore/6b2189d1000000000d0385ba",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 55,
+        "score": 31.0,
+        "count": 5,
+        "as_of": "2026-12-16"
+      },
+      "zh": "画面中，夹爪靠近橙色积木，旁边的面板显示机械臂位姿和夹爪开度。作者称这次 Skydive 真机测试采用较低的运动速度，全程一镜到底，按原速播放。",
+      "en": "The recording shows the gripper approaching an orange block beside a panel for arm pose and gripper width. The author reports running Skydive at a conservative arm speed and showing the take at normal speed."
+    },
+    {
+      "id": "robotwin-cabinet",
+      "name": "Load a cabinet in RoboTwin",
+      "name_zh": "RoboTwin 开柜收纳",
+      "author": "实名上网",
+      "url": "https://www.xiaohongshu.com/explore/6b21044e000000002a0101fe",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "pick-and-place",
+        "long-horizon"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 56,
+        "score": 28.1,
+        "count": 5,
+        "as_of": "2026-12-16"
+      },
+      "zh": "下层抽屉拉开时，另一只夹爪靠近桌面上的物体。画面并排展示外部全景和头部视角。",
+      "en": "Watch the lower drawer slide open as the other gripper approaches a tabletop object. The recording combines a wide view with a head camera."
+    },
+    {
+      "id": "arm-parts-transfer",
+      "name": "Simulated arm between pickup and drop-off stations",
+      "name_zh": "仿真机械臂在取料点与放置点之间移动",
+      "author": "合目入梦(Cheng)",
+      "url": "https://www.xiaohongshu.com/explore/6b216a3e000000001201c867",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "single-arm"
+      ],
+      "tasks": [
+        "pick-and-place"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 57,
+        "score": 28.0,
+        "count": 4,
+        "as_of": "2026-12-16"
+      },
+      "zh": "作者录制了 Skydive 操作橙色仿真机械臂的取料过程。蓝色工件位于 A 取料点，界面将 B 标为放置点。",
+      "en": "The author shows Skydive controlling an orange arm in a simulated workcell. A blue part sits at station A and the panel marks station B as the drop-off point."
+    },
+    {
+      "id": "robodojo-memory",
+      "name": "Press buttons, play mahjong and turn a screw",
+      "name_zh": "RoboDojo 按键、麻将与拧螺丝",
+      "author": "wz7in",
+      "url": "https://www.xiaohongshu.com/explore/6b210fed000000000d007b2e",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "button-pressing",
+        "memory"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 58,
+        "score": 25.3,
+        "count": 4,
+        "as_of": "2026-12-16"
+      },
+      "zh": "作者用键盘控制夹爪，测试按数字按钮、麻将杠牌与拧螺丝。00:14，腕部视角能看到夹爪正对按钮。",
+      "en": "The author maps keyboard inputs to gripper motion and tests numbered buttons, a mahjong move and screw turning. At 00:14 the wrist view shows a button close up."
+    },
+    {
+      "id": "unitree-g1d-arm",
+      "name": "Fine adjustments to the right arm of a Unitree G1-D",
+      "name_zh": "宇树 G1-D 真机右臂微调",
+      "author": "汤尤宝",
+      "url": "https://www.xiaohongshu.com/explore/6b21d4e5000000000c00d89c",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [
+        "humanoid"
+      ],
+      "tasks": [
+        "manipulation",
+        "reaching"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 59,
+        "score": 24.1,
+        "count": 3,
+        "as_of": "2026-12-16"
+      },
+      "zh": "这段 Skydive 录屏同时显示宇树 G1-D 的头部和双腕相机画面。右臂通过双臂控制台小步微调，让手指对准圆桌上的绿色包装。",
+      "en": "In this Skydive recording, the Unitree G1-D dashboard shows the head and both wrist cameras. The right arm moves in small steps to align the fingers with a green package on a round table."
+    },
+    {
+      "id": "robotwin-keyboard",
+      "name": "Keyboard control of two arms in RoboTwin",
+      "name_zh": "RoboTwin 键盘操控双臂",
+      "author": "Jiawei Wang",
+      "url": "https://x.com/PLUS_W8VE/status/2132810554477867477",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "stacking"
+      ],
+      "outcome": "unknown",
+      "platform": "X",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 60,
+        "score": 22.8,
+        "count": 3,
+        "as_of": "2026-12-16"
+      },
+      "zh": "Skydive 通过键盘控制两只仿真机械臂。三段录像中的第一段要求把绿块叠到红块上，画面同时显示头部、正面和两个腕部视角。",
+      "en": "Skydive uses keyboard controls to move two simulated arms. The first of three clips shows a green-on-red stacking task from the head, front and both wrist cameras."
+    },
+    {
+      "id": "libero-web",
+      "name": "Steer a LIBERO arm in a browser",
+      "name_zh": "网页版 LIBERO 桌面操作",
+      "author": "这条鱼好咸啊",
+      "url": "https://www.xiaohongshu.com/explore/6b21071d000000001b029093",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "single-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "reaching"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 61,
+        "score": 21.8,
+        "count": 3,
+        "as_of": "2026-12-16"
+      },
+      "zh": "网页把桌面场景和末端位置控件放在一起。作者观察到，这次尝试中 Skydive 主要发出平移指令。",
+      "en": "The browser displays a tabletop, a gripper and position controls. The author reports that Skydive mostly issued translation commands during this attempt."
+    },
+    {
+      "id": "nero-peg-insertion",
+      "name": "NERO peg insertion in MuJoCo",
+      "name_zh": "NERO 机械臂在 MuJoCo 中插销",
+      "author": "123321123",
+      "url": "https://www.xiaohongshu.com/explore/6b212223000000001b028140",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "peg-insertion",
+        "pick-and-place"
+      ],
+      "outcome": "success",
+      "platform": "小红书",
+      "added": "2026-12-15",
+      "heat": {
+        "rank": 62,
+        "score": 21.8,
+        "count": 3,
+        "as_of": "2026-12-16"
+      },
+      "zh": "Skydive 控制 NERO 左臂，把直径 20 毫米的销钉插入 24 毫米的孔中。视频 00:39 处，仿真界面显示任务成功，共 18 次操作，用时 29.3 秒。",
+      "en": "Skydive guides the left NERO gripper to insert a 20 mm peg into a 24 mm hole. At 00:39 the simulator reports success in 18 actions and 29.3 seconds."
+    },
+    {
+      "id": "lucas-depth-stack",
+      "name": "Dual arms stack three blocks using color and depth views",
+      "name_zh": "双臂真机借助彩色图和深度图叠放三个方块",
+      "author": "Lucas亡命天涯",
+      "url": "https://www.xiaohongshu.com/explore/6b21bdd600000000150249e4",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "grasping",
+        "stacking"
+      ],
+      "outcome": "success",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 63,
+        "score": 20.9,
+        "count": 1,
+        "as_of": "2026-12-16"
+      },
+      "zh": "作者报告，Skydive 通过双臂控制面板用五分钟叠好三个方块。操作过程中，它会按需放大不同视角的彩色图和深度图，调整夹爪位置。",
+      "en": "Lucas reports that Skydive stacked three blocks in five minutes using a dual-arm control panel. It enlarged selected color and depth views to guide the gripper."
+    },
+    {
+      "id": "skydive-robot-harness",
+      "name": "Skydive Robot Harness · RoboDojo",
+      "name_zh": "Skydive Robot Harness 双臂仿真与回放",
+      "author": "by-luckk",
+      "url": "https://github.com/by-luckk/skydive-robot-harness",
+      "kind": "project",
+      "category": "simulation",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "grasping",
+        "stacking",
+        "pick-and-place",
+        "alignment"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 64,
+        "score": 20.0,
+        "count": 0,
+        "as_of": "2026-12-16"
+      },
+      "zh": "Skydive 观察头部和双腕画面，逐条输入指令控制 Isaac Sim 里的双 X5 机械臂。固定布局复测通过 7 项，共 10 项。仓库提供提示词、分版本控制器、失败记录和结果复算脚本。",
+      "en": "Skydive reads three camera views and types one command at a time to control two X5 arms in Isaac Sim. Seven of ten fixed-layout retests passed. The repository includes prompts, controller versions, failure traces and a script to recompute…"
+    },
+    {
+      "id": "bigym-teleop",
+      "name": "BiGym 2.0 Teleop",
+      "name_zh": "BiGym 2.0 仿真 G1 网页控制台",
+      "author": "swirl-uk",
+      "url": "https://github.com/swirl-uk/BiGym2",
+      "kind": "project",
+      "category": "simulation",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "humanoid"
+      ],
+      "tasks": [
+        "locomotion",
+        "manipulation"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-16",
+      "heat": {
+        "rank": 65,
+        "score": 0.1,
+        "count": 95,
+        "as_of": "2026-12-16"
+      },
+      "zh": "BiGym 提供让 Skydive 操作仿真 G1 关上厨房抽屉的提示词。网页并排展示多路相机画面和行走、双臂、夹爪控件。原项目的三倍速预览由脚本控制鼠标。",
+      "en": "BiGym provides a Skydive prompt for closing a kitchen drawer with a simulated G1. The browser shows camera views and controls for walking, arms and grippers. A script drives the mouse in the 3× preview."
+    },
+    {
+      "id": "robo-panda",
+      "name": "robo-panda",
+      "name_zh": "robo-panda 桌面与多机械臂仿真评测",
+      "author": "vegetabledogzy",
+      "url": "https://github.com/vegetabledogzy/robo-panda",
+      "kind": "project",
+      "category": "simulation",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "pick-and-place"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-15",
+      "heat": {
+        "score": 66.1,
+        "count": 9,
+        "as_of": "2026-12-16"
+      },
+      "zh": "这套 MuJoCo 基准现有 48 条指令，覆盖 28 种任务模板。Skydive 可通过 Mac 桌面操作机械臂。评测工具最多可并行运行 16 个浏览器环境。新增的六项家务任务单独计分，本地控制台还支持 Panda 和 Sawyer 等不同机械臂配对。",
+      "en": "The MuJoCo benchmark now covers 48 instructions across 28 task templates. Skydive can control the arms through the Mac desktop. The runner supports up to 16 browser workers. Six new household tasks are scored separately. The local console…"
+    },
+    {
+      "id": "skyrua-parallel",
+      "name": "Run two RoboDojo tasks side by side",
+      "name_zh": "双臂并行挑战揭杯和数字排序",
+      "author": "樱花雪",
+      "url": "https://www.xiaohongshu.com/explore/6b215b36000000000401c17b",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "pick-and-place"
+      ],
+      "outcome": "success",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "score": 59.9,
+        "count": 25,
+        "as_of": "2026-12-16"
+      },
+      "zh": "Skydive 在同一网页为两个仿真场景编写 Python，按红、绿、蓝顺序揭杯，并把数字排成最大数。RoboDojo 两项均给出 100 分。",
+      "en": "Skydive writes Python for two simulations on one page. It uncovers blocks in red, green, blue order and arranges digits into the largest number. RoboDojo scores both runs 100."
+    },
+    {
+      "id": "dexjoco-tablet",
+      "name": "DexJoCo hand reaches for a tablet keypad",
+      "name_zh": "DexJoCo 灵巧手点击虚拟平板数字键",
+      "author": "梁志烜 Zhixuan Liang",
+      "url": "https://www.xiaohongshu.com/explore/6b217a240000000013005f4c",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "dexterous-hand"
+      ],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": {
+        "score": 48.2,
+        "count": 13,
+        "as_of": "2026-12-16"
+      },
+      "zh": "仿真灵巧手伸向倾斜平板上的数字键。梁志烜报告，Skydive 还会自主选择观察视角。片段不足以确认解锁成功。",
+      "en": "A simulated hand reaches toward the number keys on a tilted tablet. Liang reports that Skydive also selects the camera view. The clip alone does not confirm an unlock."
+    },
+    {
+      "id": "awesome-skydive",
+      "name": "Awesome Skydive",
+      "name_zh": "Awesome Skydive",
+      "author": "",
+      "url": "https://github.com/Wanli-Lee/awesome-skydive",
+      "kind": "guide",
+      "category": "guide",
+      "environment": [],
+      "embodiment": [],
+      "tasks": [],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-15",
+      "heat": null,
+      "zh": "浏览社区分享的桌面演示和失败记录，看看用户如何发现偏差并引导 Skydive 纠错。",
+      "en": "Browse desktop demos and failure reports for examples of how people steer Skydive after a mistake."
+    },
+    {
+      "id": "gumi",
+      "name": "GUMI",
+      "name_zh": "GUMI",
+      "author": "",
+      "url": "https://github.com/showlab/Show-Harness/blob/main/gumi/README.md",
+      "kind": "tool",
+      "category": "building",
+      "environment": [],
+      "embodiment": [
+        "single-arm",
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "data-collection"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-15",
+      "heat": null,
+      "zh": "Show-Harness 的单臂和双臂网页面板将动作映射为按键或按钮，并逐步保存观察和动作，方便回看同一界面下人和智能体的操作差异。",
+      "en": "Show-Harness provides browser controls for one or two arms. Each key or button press records the camera observation and the corresponding action for later comparison."
+    },
+    {
+      "id": "meet-skydive",
+      "name": "Meet Skydive",
+      "name_zh": "Meet Skydive",
+      "author": "",
+      "url": "https://openai.com/index/meet-skydive/",
+      "kind": "guide",
+      "category": "guide",
+      "environment": [],
+      "embodiment": [],
+      "tasks": [],
+      "outcome": "unlabeled",
+      "platform": "Others",
+      "added": "2026-12-15",
+      "heat": null,
+      "zh": "跟着 OpenAI 的演示，用语音或文字指挥 Skydive 点击、输入和中途更改操作。",
+      "en": "OpenAI shows how to use voice or text to steer Skydive and change instructions mid-task."
+    },
+    {
+      "id": "mujoco",
+      "name": "MuJoCo",
+      "name_zh": "MuJoCo",
+      "author": "",
+      "url": "https://github.com/google-deepmind/mujoco",
+      "kind": "tool",
+      "category": "building",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [],
+      "tasks": [],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-15",
+      "heat": null,
+      "zh": "用物理引擎模拟接触和摩擦，排查方块为什么会滑落，或夹住把手后为什么拉不开门。",
+      "en": "A physics engine for studying how contact and friction affect a gripper’s hold on a block or handle."
+    },
+    {
+      "id": "mujoco-menagerie",
+      "name": "MuJoCo Menagerie",
+      "name_zh": "MuJoCo Menagerie",
+      "author": "",
+      "url": "https://github.com/google-deepmind/mujoco_menagerie",
+      "kind": "tool",
+      "category": "building",
+      "environment": [],
+      "embodiment": [],
+      "tasks": [],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-15",
+      "heat": null,
+      "zh": "提供可直接加载的 MuJoCo 模型和示例场景，方便换用不同机器人尝试同一任务。",
+      "en": "Try the same task on different robots using ready-to-run MuJoCo models and example scenes."
+    },
+    {
+      "id": "panda-blocks",
+      "name": "Sort two cubes",
+      "name_zh": "方块分拣",
+      "author": "",
+      "url": "https://github.com/MuQY1818/Skydive-Robot-Use/blob/main/prompts/blocks.txt",
+      "kind": "prompt",
+      "category": "prompt",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [],
+      "tasks": [
+        "manipulation",
+        "sorting"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-15",
+      "heat": null,
+      "zh": "把橙块放进绿框、蓝块放进黄框。等两块都完全入框，松开并抬起夹爪后停止。",
+      "en": "Put the orange cube in the green square and the blue cube in the yellow one. Stop once both are inside and the open gripper is clear."
+    },
+    {
+      "id": "panda-bowl-on-plate",
+      "name": "Move the black bowl onto the plate",
+      "name_zh": "Panda 将黑碗放上白盘",
+      "author": "619lyz",
+      "url": "https://github.com/619lyz/skydive-in-robotics/blob/main/docs/demos/bowl-on-plate.gif",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "single-arm"
+      ],
+      "tasks": [
+        "pick-and-place"
+      ],
+      "outcome": "unknown",
+      "platform": "GitHub",
+      "added": "2026-12-15",
+      "heat": null,
+      "zh": "仿真 Panda 把黑碗移到白盘上，腕部相机能看到碗落在盘沿内侧。作者以三倍速展示操作。",
+      "en": "The simulated Panda moves a black bowl onto a white plate. The wrist camera shows the bowl settling inside the rim. The author shows the run at 3× speed."
+    },
+    {
+      "id": "panda-cover",
+      "name": "Find the hidden colors",
+      "name_zh": "遮挡记忆",
+      "author": "vegetabledogzy",
+      "url": "https://vegetabledogzy.github.io/robo-panda/media/cover.mp4",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-15",
+      "heat": null,
+      "zh": "盖住三个色块，再按红、绿、蓝的顺序揭杯。",
+      "en": "Cover all three blocks, then reveal red, green and blue in order."
+    },
+    {
+      "id": "panda-microwave",
+      "name": "Open the microwave",
+      "name_zh": "拉开微波炉门",
+      "author": "",
+      "url": "https://github.com/MuQY1818/Skydive-Robot-Use/blob/main/prompts/microwave.txt",
+      "kind": "prompt",
+      "category": "prompt",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [],
+      "tasks": [
+        "manipulation",
+        "door-opening"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-15",
+      "heat": null,
+      "zh": "抓住竖把手，把门拉到接近 90°，再松开并退离。遇阻时根据画面调整手腕，不重置场景。",
+      "en": "Grip the vertical handle, pull the door open to about 90°, then release and back away. Adjust the wrist if the gripper gets stuck."
+    },
+    {
+      "id": "panda-ring-on-peg",
+      "name": "Slide the blue ring over the peg",
+      "name_zh": "Panda 蓝环套柱",
+      "author": "619lyz",
+      "url": "https://github.com/619lyz/skydive-in-robotics/blob/main/docs/demos/ring-on-peg.gif",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "single-arm"
+      ],
+      "tasks": [
+        "pick-and-place"
+      ],
+      "outcome": "unknown",
+      "platform": "GitHub",
+      "added": "2026-12-15",
+      "heat": null,
+      "zh": "Panda 提起蓝色圆环并将它套到橙色立柱上。腕部视角能看到柱头从环中露出，录像为三倍速。",
+      "en": "The Panda lifts a blue ring and lowers it over an orange peg. Watch the peg appear through the opening in the wrist view. The recording runs at 3× speed."
+    },
+    {
+      "id": "panda-stack",
+      "name": "Stack three cubes",
+      "name_zh": "三色堆叠",
+      "author": "vegetabledogzy",
+      "url": "https://vegetabledogzy.github.io/robo-panda/media/stack.mp4",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-15",
+      "heat": null,
+      "zh": "按指定色序把三个方块叠成塔。",
+      "en": "Build the tower in the requested color order."
+    },
+    {
+      "id": "panda-swap",
+      "name": "Swap the blocks",
+      "name_zh": "交换方块",
+      "author": "vegetabledogzy",
+      "url": "https://vegetabledogzy.github.io/robo-panda/media/swap.mp4",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-15",
+      "heat": null,
+      "zh": "借空垫交换红蓝方块，每搬一次按一次黄钮。",
+      "en": "Use the spare pad and press the button after each move."
+    },
+    {
+      "id": "panda-tubes",
+      "name": "Fill the rack",
+      "name_zh": "试管入架",
+      "author": "vegetabledogzy",
+      "url": "https://vegetabledogzy.github.io/robo-panda/media/tubes.mp4",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-15",
+      "heat": null,
+      "zh": "竖直夹住管帽，把三支试管逐一放入架孔。",
+      "en": "Keep each tube upright as it slides into the rack."
+    },
+    {
+      "id": "robodojo",
+      "name": "RoboDojo",
+      "name_zh": "RoboDojo",
+      "author": "",
+      "url": "https://github.com/RoboDojo-Benchmark/RoboDojo",
+      "kind": "benchmark",
+      "category": "research",
+      "environment": [
+        "simulation",
+        "hardware"
+      ],
+      "embodiment": [],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-15",
+      "heat": null,
+      "zh": "提供 42 项仿真任务和 18 项真机任务，方便按统一规则比较不同操作策略。",
+      "en": "Compare manipulation policies on 42 simulated and 18 real-world tasks under shared scoring rules."
+    },
+    {
+      "id": "roboprobe",
+      "name": "RoboProbe",
+      "name_zh": "RoboProbe",
+      "author": "",
+      "url": "https://github.com/RoboProbe/RoboProbe",
+      "kind": "benchmark",
+      "category": "research",
+      "environment": [],
+      "embodiment": [],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-15",
+      "heat": null,
+      "zh": "按场景布局查看 GPT-6 Astra 的结果，修改策略后可单独复测一项 RoboDojo 任务。",
+      "en": "Inspect GPT-6 Astra’s results by scene layout and rerun a single RoboDojo task to test a change."
+    },
+    {
+      "id": "show-harness",
+      "name": "Show-Harness: Just a VLM Agent Can Play Robots",
+      "name_zh": "Show-Harness: Just a VLM Agent Can Play Robots",
+      "author": "",
+      "url": "https://arxiv.org/abs/2609.10522",
+      "kind": "paper",
+      "category": "research",
+      "environment": [],
+      "embodiment": [],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "unlabeled",
+      "platform": "Others",
+      "added": "2026-12-15",
+      "heat": null,
+      "zh": "Show-Harness 将通用动作转换成不同机器人的控制指令。配套的 GUMI 图形界面可用来对比不同智能体如何通过界面操控机器人。",
+      "en": "Show-Harness translates a shared set of actions into commands for different robots. Its GUMI interface provides background for comparing GUI-based robot control with Skydive."
+    },
+    {
+      "id": "skydive-rua",
+      "name": "Robodive (formerly Skydive-RUA)",
+      "name_zh": "Robodive 仿真评测（原 Skydive-RUA）",
+      "author": "",
+      "url": "https://github.com/OpenDCAI/Robodive",
+      "kind": "benchmark",
+      "category": "research",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-15",
+      "heat": null,
+      "zh": "作者报告，GPT-6.2 Astra 在 LIBERO 完成 33/40，LIBERO-Plus 完成 19/28，LIBERO-Pro 完成 22/32，RoboTwin 2.0 完成 17/32，RoboDojo 完成 9/32。在 LIBERO Spatial 第一组相同初始状态的对照实验中，完整流式系统完成 10/10，单步基线完成 5/10。",
+      "en": "The authors report GPT-6.2 Astra results of 33/40 on LIBERO, 19/28 on LIBERO-Plus, 22/32 on LIBERO-Pro, 17/32 on RoboTwin 2.0 and 9/32 on RoboDojo. In the first LIBERO Spatial comparison with matched initial states, the full streaming syst…"
+    },
+    {
+      "id": "skydive-setup",
+      "name": "Skydive setup",
+      "name_zh": "Skydive setup",
+      "author": "",
+      "url": "https://learn.chatgpt.com/docs/features/skydive",
+      "kind": "guide",
+      "category": "guide",
+      "environment": [],
+      "embodiment": [],
+      "tasks": [],
+      "outcome": "unlabeled",
+      "platform": "Others",
+      "added": "2026-12-15",
+      "heat": null,
+      "zh": "检查 Mac 客户端和账号是否可用，按需配置录屏、电脑控制和麦克风权限。",
+      "en": "Check Mac app access, screen recording and control permissions, plus microphone access for voice."
+    },
+    {
+      "id": "unexpected-robot-policy",
+      "name": "An Unexpected Robot Policy",
+      "name_zh": "An Unexpected Robot Policy",
+      "author": "",
+      "url": "https://arxiv.org/abs/2609.24170",
+      "kind": "paper",
+      "category": "research",
+      "environment": [],
+      "embodiment": [],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "unlabeled",
+      "platform": "Others",
+      "added": "2026-12-15",
+      "heat": null,
+      "zh": "对比三种模型在 42 项 RoboDojo 任务上的表现，分析 GPT-6 Astra 的双臂协作难点。",
+      "en": "The paper tests three models on 42 RoboDojo tasks and analyzes failures in two-arm coordination."
+    },
+    {
+      "id": "arxbot-fruit",
+      "name": "ARXbot dual-arm fruit manipulation",
+      "name_zh": "ARXbot 双臂仿真操控水果",
+      "author": "ARX",
+      "url": "https://x.com/ARXrobotics/status/2132931639974273124",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation",
+        "grasping"
+      ],
+      "outcome": "unknown",
+      "platform": "X",
+      "added": "2026-12-16",
+      "heat": null,
+      "zh": "ARX 展示支持 Skydive 的双臂仿真平台。后半段切换到四路相机和左右臂独立控件，夹爪向白盘旁的橙子靠近。",
+      "en": "ARX introduces its Skydive-compatible simulator. The second half shows a gripper approaching an orange beside a plate, with four camera views and separate controls for each arm."
+    },
+    {
+      "id": "ashwin-pickup",
+      "name": "Skydive steers a simulated gripper to sort colored blocks",
+      "name_zh": "Skydive 操控仿真夹爪按颜色分拣积木",
+      "author": "Ashwin Mathews",
+      "url": "https://x.com/shw1nm/status/2133056982315946185",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "gripper"
+      ],
+      "tasks": [
+        "grasping",
+        "pick-and-place"
+      ],
+      "outcome": "unknown",
+      "platform": "X",
+      "added": "2026-12-16",
+      "heat": null,
+      "zh": "Mathews 用自建模拟器测试 Skydive，通过方向键和抓取、释放按钮操控夹爪。视频 00:28，黄色积木落入收纳箱，第二轮判定通过，此时前两轮共通过一轮。",
+      "en": "Mathews tests Skydive in a custom simulator with directional buttons and grab and release controls. At 00:28 the simulator marks the second trial as passed after the yellow block lands in the bin, with one pass in two attempts so far."
+    },
+    {
+      "id": "azatian-browser",
+      "name": "Skydive operates a physical arm through a browser",
+      "name_zh": "Skydive 通过浏览器操控真机机械臂",
+      "author": "Zak Azatian",
+      "url": "https://x.com/coksi_pella/status/2133070779948700012",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "unknown",
+      "platform": "X",
+      "added": "2026-12-16",
+      "heat": null,
+      "zh": "Azatian 用 Skydive 操作 Metal arms 网页控制台。画面同时显示桌面上笔旁的目标点、夹爪实时高度和两路腕部视角。",
+      "en": "Azatian tests Skydive on a physical robot using the Metal arms web interface. The dashboard shows a target near a pen on the table, live gripper height and two wrist views."
+    },
+    {
+      "id": "bigym-g1-drawer",
+      "name": "A simulated Unitree G1 closes the top drawer in BiGym 2.0",
+      "name_zh": "宇树 G1 在 BiGym 2.0 仿真中关上顶层抽屉",
+      "author": "Nagi-ovo",
+      "url": "https://www.xiaohongshu.com/explore/6b21f0e3000000000b0391dc",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "humanoid"
+      ],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "success",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": null,
+      "zh": "Skydive 根据头部和双腕相机的三路画面，通过网页控件操纵 G1 推上顶层抽屉。作者称，仿真以 50 Hz 实时运行，一句指令后约 40 秒完成任务。片尾 BiGym 显示成功。",
+      "en": "Skydive uses the head and wrist camera views to guide the G1 through browser controls. The author reports about 40 seconds from a single instruction in a real-time simulation running at 50 Hz. The video ends with BiGym marking the drawer t…"
+    },
+    {
+      "id": "compiler-can",
+      "name": "A simulated humanoid carries a red can in HUA Skydive",
+      "name_zh": "Skydive 操控仿真人形机器人搬运红罐",
+      "author": "Compiler",
+      "url": "https://www.xiaohongshu.com/explore/6b2221c000000000150272f5",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "humanoid"
+      ],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "unknown",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": null,
+      "zh": "Compiler 在 HUA Skydive 中展示仿真人形机器人手持红罐靠近桌子的过程，外部视角与机器人相机画面同步显示。作者注明 01:41 起为原速未剪辑录像。",
+      "en": "Compiler shows a simulated humanoid holding a red can beside a table in HUA Skydive. The external view runs alongside the robot’s camera feeds. The author says the uncut recording starts at 01:41."
+    },
+    {
+      "id": "graspdock",
+      "name": "GraspDock · G1 grasping workbench",
+      "name_zh": "GraspDock 仿真 G1 抓取实验台",
+      "author": "jinjjm",
+      "url": "https://github.com/jinjjm/graspdock",
+      "kind": "project",
+      "category": "simulation",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "humanoid"
+      ],
+      "tasks": [
+        "grasping"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-16",
+      "heat": null,
+      "zh": "作者报告，Skydive 操作网页控件，成功用仿真 G1 的双指夹爪抓起物体，五指灵巧手更难控制。调试模式回放预设轨迹，不计入 Skydive 的抓取表现。",
+      "en": "The author reports that Skydive used the browser controls to pick up an object with the simulated G1’s two-finger gripper. The five-finger hand is harder to control. The debug demos replay preset trajectories and do not measure Skydive per…"
+    },
+    {
+      "id": "nanoskydive",
+      "name": "NanoSkydive MuJoCo block sorting and stacking",
+      "name_zh": "NanoSkydive 在 MuJoCo 中分拣和堆叠方块",
+      "author": "TianyuCodings",
+      "url": "https://github.com/TianyuCodings/NanoSkydive",
+      "kind": "tool",
+      "category": "building",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "single-arm"
+      ],
+      "tasks": [
+        "pick-and-place",
+        "stacking"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-16",
+      "heat": null,
+      "zh": "NanoSkydive 是受 OpenAI Skydive 启发的独立开源实现。演示中，视觉模型在俯视图上发出拖拽指令，让 MuJoCo 仿真机械臂将三个方块放到同色区域，再叠成一摞。",
+      "en": "NanoSkydive is an independent open-source implementation inspired by OpenAI Skydive. Its vision model uses drag commands on an overhead view to sort three blocks onto matching pads and then stack them in MuJoCo."
+    },
+    {
+      "id": "piano-country-roads",
+      "name": "Two simulated arms play Country Roads",
+      "name_zh": "双臂十指在仿真钢琴上弹奏《乡村路带我回家》",
+      "author": "xiao hu",
+      "url": "https://x.com/huxiao93612565/status/2132895861688488004",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "dual-arm",
+        "dexterous-hand"
+      ],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "unknown",
+      "platform": "X",
+      "added": "2026-12-16",
+      "heat": null,
+      "zh": "Skydive 操控两只仿真机械臂的十根手指弹奏钢琴。作者说明，只有指尖在 MuJoCo 中实际按下琴键，才会触发对应的音符。",
+      "en": "Skydive guides two simulated arms at an 88-key piano. The author reports that each note sounds when a fingertip physically depresses a key in MuJoCo."
+    },
+    {
+      "id": "pyrua-pen-holder",
+      "name": "Skydive places a blue pen in a holder using PyRUA",
+      "name_zh": "Skydive 通过 PyRUA 操控真机将蓝笔放入笔筒",
+      "author": "DQZ",
+      "url": "https://www.xiaohongshu.com/explore/6b21fa1d000000001203b171",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [
+        "dual-arm"
+      ],
+      "tasks": [
+        "grasping",
+        "pick-and-place"
+      ],
+      "outcome": "success",
+      "platform": "小红书",
+      "added": "2026-12-16",
+      "heat": null,
+      "zh": "机械臂从桌上夹起蓝笔，竖直放入笔筒后回到初始位置。DQZ 报告，在这次使用同一套 PyRUA 机器人操作接口的对照演示中，Skydive 用时约 28 秒，PyRUA-Coder 1.0 用时约 30 秒。",
+      "en": "The robot picks up a blue pen, places it upright in the holder and returns to its home pose. DQZ reports about 28 seconds for Skydive and 30 seconds for PyRUA-Coder 1.0 in the runs shown. Both used the same PyRUA robot primitives."
+    },
+    {
+      "id": "pyrua-skydive",
+      "name": "PyRUA-Skydive · Multi-camera robot control",
+      "name_zh": "PyRUA-Skydive 多视角机械臂控制",
+      "author": "DAGroup-PKU",
+      "url": "https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Skydive",
+      "kind": "project",
+      "category": "simulation",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "single-arm",
+        "dual-arm"
+      ],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-16",
+      "heat": null,
+      "zh": "PyRUA 以 15 Hz 向 Skydive 传输多路相机画面，结合深度信息将点击位置映射到三维空间，并把文本与快捷键转换为机械臂指令。支持 LIBERO、RoboDojo 和 RoboCasa365。配图为项目的 RoboDojo 仿真环境。",
+      "en": "PyRUA streams multiple camera views to Skydive at 15 Hz. It uses depth to map clicks to 3D positions and turns text and hotkeys into robot commands in LIBERO, RoboDojo and RoboCasa365. The preview shows the project’s RoboDojo environment."
+    },
+    {
+      "id": "roboparty-rua",
+      "name": "RoboParty RUA 0.3",
+      "name_zh": "RoboParty RUA 0.3 仿真按键与中途改目标",
+      "author": "Roboparty",
+      "url": "https://github.com/Roboparty/skydive-RUA",
+      "kind": "tool",
+      "category": "building",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-16",
+      "heat": null,
+      "zh": "两段 MuJoCo 录像中，Skydive 一次依次按下红、蓝两键，另一次在操作员中途更改目标后改按黄、绿两键。RoboParty 在两种布局、多个版本上共尝试 9 次，3 次通过，5 次遇到连接或视频问题，1 次按下黄键后停滞。",
+      "en": "In two MuJoCo recordings, Skydive presses red then blue, or switches to yellow then green when the operator changes the goal mid-motion. RoboParty reports 3 passes in 9 development attempts across two layouts and several revisions. Five at…"
+    },
+    {
+      "id": "robosky",
+      "name": "RoboSky",
+      "name_zh": "RoboSky 双臂仿真工具",
+      "author": "phy17",
+      "url": "https://github.com/phy17/RoboSky",
+      "kind": "tool",
+      "category": "building",
+      "environment": [],
+      "embodiment": [],
+      "tasks": [],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-16",
+      "heat": null,
+      "zh": "RoboSky 将仿真双臂的相机画面和夹爪状态显示在屏幕上，让视觉语言模型通过按键控制双臂。作者说明设计受 Skydive 启发，演示使用了其他模型。",
+      "en": "RoboSky gives a vision-language model camera views and keyboard controls for two simulated arms. The author cites Skydive as inspiration. The demos use other models."
+    },
+    {
+      "id": "roompilot-rc",
+      "name": "Driving a simulated RC car in RoomPilot",
+      "name_zh": "Skydive 驾驶仿真遥控车寻找红球和书架",
+      "author": "Hideyoshi Moriya",
+      "url": "https://x.com/hm0429/status/2132888993708818762",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [
+        "wheeled"
+      ],
+      "tasks": [
+        "navigation"
+      ],
+      "outcome": "unknown",
+      "platform": "X",
+      "added": "2026-12-16",
+      "heat": null,
+      "zh": "Moriya 在模拟器里搭建了遥控车，先让 Skydive 驾车靠近客厅里的红球，随后将目标改为寻找书架。",
+      "en": "Moriya built a simulated RC car and asked Skydive to drive toward a red ball in a furnished room. The next instruction switches the goal to finding a bookshelf."
+    },
+    {
+      "id": "ruabench",
+      "name": "RUABench for time-sensitive robot manipulation",
+      "name_zh": "RUABench 机器人实时操作评测",
+      "author": "RLinf",
+      "url": "https://github.com/RLinf/RUABench",
+      "kind": "benchmark",
+      "category": "research",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [],
+      "tasks": [
+        "manipulation"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-16",
+      "heat": null,
+      "zh": "RLinf 在 Isaac Sim 中提供 65 个操作任务，支持从离线到实时的四种计时模式。于超将其介绍为面向 Skydive 等实时智能体的评测平台，预告未公布 Skydive 得分。",
+      "en": "RLinf provides 65 manipulation tasks in Isaac Sim with four timing modes from offline to real time. Yu Chao introduces the benchmark for agents such as Skydive. The announcement reports no Skydive score."
+    },
+    {
+      "id": "ruabench-timing-prototype",
+      "name": "Paused and real-time control with Qwen3-VL-4B",
+      "name_zh": "Qwen3-VL-4B 暂停与实时控制对照",
+      "author": "tzhazuma",
+      "url": "https://github.com/tzhazuma/agentic-sim2real-repro/blob/main/results/Skydive_RUABench_like/report.md",
+      "kind": "benchmark",
+      "category": "research",
+      "environment": [
+        "simulation"
+      ],
+      "embodiment": [],
+      "tasks": [
+        "grasping",
+        "manipulation"
+      ],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-16",
+      "heat": null,
+      "zh": "受于超 THU 的 Skydive 演示启发，作者在自建模拟器中用 Qwen3-VL-4B 测试移动目标抓取和连续触点选择。两项任务合计，暂停模式成功 9/10 次，实时模式成功 0/10 次。该实验未运行 Skydive 或完整的 RUABench 套件。",
+      "en": "Inspired by Yu Chao’s Skydive demo, the author tested Qwen3-VL-4B on moving targets in a custom simulator. Across two tasks, it succeeded in 9 of 10 trials with pauses and 0 of 10 in real time. The author did not run Skydive or the full RU…"
+    },
+    {
+      "id": "skydive-agent-interface",
+      "name": "SkyDive Robot Use Agent Interface",
+      "name_zh": "SkyDive Robot Use Agent Interface",
+      "author": "jimmy-h16",
+      "url": "https://github.com/jimmy-h16/skydive-robot-use-agent-interface",
+      "kind": "tool",
+      "category": "building",
+      "environment": [],
+      "embodiment": [],
+      "tasks": [],
+      "outcome": "unlabeled",
+      "platform": "GitHub",
+      "added": "2026-12-16",
+      "heat": null,
+      "zh": "Python 适配器为关节、夹爪和相机生成网页控制面板。默认模拟器自行生成反馈和相机画面。",
+      "en": "A Python adapter builds a browser dashboard for joints, grippers and camera views. The default simulator generates its own feedback and camera frames."
+    },
+    {
+      "id": "wheeled-quadruped",
+      "name": "Teleoperate a wheeled quadruped outdoors",
+      "name_zh": "户外遥操轮式四足机器人",
+      "author": "Taylor Hou",
+      "url": "https://x.com/taylorhou/status/2132929720824041853",
+      "kind": "video",
+      "category": "video",
+      "environment": [
+        "hardware"
+      ],
+      "embodiment": [
+        "quadruped"
+      ],
+      "tasks": [
+        "locomotion"
+      ],
+      "outcome": "unknown",
+      "platform": "X",
+      "added": "2026-12-16",
+      "heat": null,
+      "zh": "Taylor Hou 用 Skydive 遥操轮式四足机器人。机载相机记录了机器人在户外转向时，车道和车库门在视野中的变化。",
+      "en": "Taylor Hou reports using Skydive to teleoperate a wheeled quadruped. The onboard camera shows the driveway and a garage door as the robot turns."
+    }
+  ]
+}

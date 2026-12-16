@@ -29,7 +29,7 @@ Outfit is served locally under its SIL Open Font License on both hosts. Site nav
 - Learning: AI Agent study at Origin School and Origin Night School, plus a 6G and secure-data-flows training programme and its course paper. The course paper is not presented as a published journal article; a separate completion certificate is linked with the personal ID redacted.
 - Research & IP: one paper and four patent records; titles, identifiers, and source links, without author lists or dates.
 - Research & Reproduction: an ongoing Spirit V1.5 study plus ACT, Diffusion Policy, and OpenVLA reading and demo-reproduction entries. Each entry pairs a concise study note and keywords with official project/paper/code links; official demo videos use local poster images and respect the page's playback controls.
-- Projects: VLA Guide, an Agent Hub multi-robot commissioning workbench, intelligent parcel robot, steel surface defect detection, and model deployment explorations.
+- Projects: VLA Guide, an Agent Hub multi-robot commissioning workbench, intelligent parcel robot, reusable Agent Skills, a Skydive robotics dashboard, a public robotics explainer, and earlier research explorations.
 - Community: Chuangxiang Yiyuan, Youyu social practice, volunteering, and event coordination, with proposed embodied-intelligence and AI Agent/Skill directions.
 - Media: selected public reports and project stories from 2024–2026, linked to their original pages or a stable official-account search entry.
 - Knowledge Library: searchable competition and journal directories, plus VLA, AI networking and banking LLM learning resources.
@@ -71,6 +71,7 @@ The automated suite covers retrieval and conversation contracts, memory-stream c
 
 - GitHub: `https://github.com/zizhuangzhao`
 - VLA Guide: `https://zizhuangzhao.github.io/vla-guide/`
+- Skydive robotics dashboard: `https://zizhuangzhao.github.io/resources/skydive-robotics/`
 - Email: `zizhuang.zhao@spirit-ai.com`
 - WeChat: `Z02-Sept13` — 合作请备注来意
 
